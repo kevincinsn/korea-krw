@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KRW">
+<meta name="robots" content="noindex,nofollow">
+<title>Designed by Kevin</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#14213d;--sub:#5b6680;--line:#e3e7ef;--navy:#0f1b33;--gold:#f5c542;--good:#13855c;--bad:#c62f2f;--warn:#b26a00;--blue:#2459d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header.top{background:linear-gradient(160deg,#0f1b33,#1c2f57);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;border-radius:0 0 22px 22px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+.badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;letter-spacing:.3px}
+.mbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px}
+h1{font-size:19px;margin:10px 0 2px}
+.muted{color:var(--sub);font-size:13px}
+header .muted{color:#b8c2d9}
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.org{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:9px 11px}
+.org b{font-size:16px;white-space:nowrap}
+.org .t{font-size:11px;color:#b8c2d9}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;margin-right:4px;vertical-align:middle}
+.dot.ok{background:#2ecc71}.dot.stale{background:#f39c12}.dot.bad{background:#e74c3c}
+nav.tabs{position:sticky;top:0;z-index:500;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px}
+nav.tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;font-size:13px;font-weight:600}
+nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section.tab{display:none;padding:0 12px}
+section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 8px}
+.card h3{font-size:14px;margin:12px 0 6px}
+label.f{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
+.inp{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfd;font-size:17px}
+.inp.sm{font-size:15px;padding:8px 10px}
+.stepper{display:grid;grid-template-columns:52px 1fr 52px;gap:8px;align-items:center}
+.stepper button{height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:22px;font-weight:700}
+.stepper .val{text-align:center;font-size:22px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ratebox{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px dashed var(--line)}
+.ratebox:first-of-type{border-top:0}
+.ratebox .big{font-weight:800;font-size:16px;text-align:right}
+.quote{background:linear-gradient(160deg,#0f1b33,#22396b);color:#fff;border:0}
+.quote .muted{color:#c3cce0}
+.quote .total{font-size:28px;font-weight:800;color:var(--gold)}
+.qline{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:#dfe5f2}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:12px;font-weight:700;font-size:15px;background:var(--gold);color:#1b1b1b;margin-top:10px}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn.dark{background:var(--navy);color:#fff}
+.btn.red{background:var(--bad);color:#fff}
+.note{font-size:12px;color:var(--sub);margin-top:6px}
+.warnbox{background:#fff4f4;border:1px solid #f3c2c2;color:#8a1f1f;border-radius:12px;padding:10px;font-size:13px;margin-top:8px}
+.infobox{background:#f1f6ff;border:1px solid #cfdcf7;color:#1d3c7a;border-radius:12px;padding:10px;font-size:13px;margin-top:8px}
+table.rank{width:100%;border-collapse:collapse;font-size:13px}
+table.rank th{text-align:left;font-weight:600;color:var(--sub);font-size:12px;padding:6px 4px;border-bottom:1px solid var(--line)}
+table.rank td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.rank td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk{display:inline-block;min-width:22px;height:22px;border-radius:50%;background:#e9edf5;text-align:center;font-weight:700;font-size:12px;line-height:22px}
+.rk.r1{background:#ffd95a}.rk.r2{background:#dfe4ec}.rk.r3{background:#f0c9a0}
+.tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;background:#eef1f6;color:#3b4660}
+.tag.bank{background:#e5efff;color:#1d4fb8}.tag.atm{background:#e8f7ef;color:#11744d}.tag.cvs{background:#fff3df;color:#9a5a00}.tag.fx{background:#f6e9ff;color:#7a2bb0}.tag.kiosk{background:#ffe9ef;color:#b0234e}
+#map{height:330px;border-radius:14px;border:1px solid var(--line);z-index:1}
+.poi{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}
+.poi:first-child{border-top:0}
+.poi .nm{font-weight:700}
+.links a{font-size:12px;margin-right:12px;color:var(--blue);text-decoration:none;display:inline-block;padding:2px 0}
+.poi .right{text-align:right;font-size:13px;white-space:nowrap}
+select.inp{appearance:none;-webkit-appearance:none}
+.seg{display:grid;grid-auto-flow:column;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font-size:13px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+a.lnk{display:block;padding:10px 0;border-top:1px solid var(--line);color:var(--blue);text-decoration:none}
+a.lnk:first-of-type{border-top:0}
+.foot{text-align:center;color:var(--sub);font-size:12px;margin:18px 0}
+.legend span{margin-right:10px;font-size:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+/* maintenance overlay */
+#mz{position:fixed;inset:0;z-index:2000;background:#0b1223;color:#e9eef8;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+#mz.show{display:block}
+#mz .bar{position:sticky;top:0;z-index:2;background:#0b1223;border-bottom:1px solid #22304f;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center}
+#mz .lockbtn{background:var(--bad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px}
+#mz .body{max-width:560px;margin:0 auto;padding:12px}
+#mz .card{background:#131d36;border-color:#24345a;color:#e9eef8}
+#mz .muted,#mz .note,#mz label.f{color:#9fb0d4}
+#mz .inp{background:#0e172d;border-color:#2b3d66;color:#fff}
+#mz .chip,#mz .seg button,#mz .stepper button{background:#0e172d;border-color:#2b3d66;color:#e9eef8}
+#mz .chip.on,#mz .seg button.on{background:var(--gold);color:#1b1b1b;border-color:var(--gold)}
+#mz table.rank th{color:#9fb0d4;border-color:#24345a}
+#mz table.rank td{border-color:#24345a}
+#mz .rk{background:#24345a;color:#fff}
+#mz .rk.r1{background:#ffd95a;color:#1b1b1b}
+#mz .btn.ghost{background:#0e172d;border-color:#2b3d66;color:#e9eef8}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kpi div{background:#0e172d;border:1px solid #24345a;border-radius:12px;padding:8px 10px}
+.kpi b{display:block;font-size:20px}
+.pass{color:#3ddc97}.fail{color:#ff6b6b}
+.check{padding:5px 0;font-size:14px}
+.check.fx{display:flex;gap:8px;align-items:flex-start}
+#gate{max-width:360px;margin:12vh auto 0;padding:20px;text-align:center}
+#gate .pin{letter-spacing:12px;text-align:center;font-size:26px}
+#gate .pin::placeholder{letter-spacing:2px;font-size:16px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="row between">
+      <span class="badge">Designed by Kevin</span>
+      <button class="mbtn" id="mzOpen" type="button">⚙️ 維護專區</button>
+    </div>
+    <h1>2026 韓國釜慶邱旅遊工具</h1>
+    <div class="muted">12/24～12/28｜韓元換算・刷卡比較・行程提款地圖</div>
+    <div class="orgs">
+      <div class="org"><div class="t"><span class="dot" id="dVisa"></span>Visa 組織匯率</div><b id="hVisa">—</b><div class="t" id="tVisa">讀取中…</div></div>
+      <div class="org"><div class="t"><span class="dot" id="dMc"></span>Mastercard 組織匯率</div><b id="hMc">—</b><div class="t" id="tMc">讀取中…</div></div>
+    </div>
+    <div class="muted" style="margin-top:8px" id="hFetch">匯率每 10 分鐘自動更新</div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button type="button" data-tab="fx" class="on">💱 換韓元</button>
+    <button type="button" data-tab="pay">💳 刷卡比較</button>
+    <button type="button" data-tab="map">🗺️ 提款地圖</button>
+    <button type="button" data-tab="info">🏛️ 官方查</button>
+  </nav>
+
+  <!-- ===== 換韓元 ===== -->
+  <section class="tab on" id="tab-fx">
+    <div class="card">
+      <h2>🇰🇷 韓元現鈔兌換試算</h2>
+      <div class="muted">韓國 ATM 只出 ₩10,000 萬元鈔，兌換以「萬」為單位</div>
+      <label class="f">兌換韓元金額</label>
+      <div class="stepper">
+        <button type="button" id="memMinus" aria-label="減一萬">−</button>
+        <div class="val" id="memVal">₩100,000</div>
+        <button type="button" id="memPlus" aria-label="加一萬">＋</button>
+      </div>
+      <div class="chips" id="memChips"></div>
+      <div class="note" id="memNotes">共 10 張萬元鈔</div>
+    </div>
+
+    <div class="card">
+      <h2>銀行現鈔賣出牌告（即時）</h2>
+      <div class="ratebox"><div><b>臺灣銀行</b><div class="muted" id="botT">—</div></div><div class="big" id="botV">—</div></div>
+      <div class="ratebox"><div><b>兆豐銀行</b><div class="muted" id="megaT">—</div></div><div class="big" id="megaV">—</div></div>
+      <div class="ratebox"><div><b>群組台銀實換</b><div class="muted" id="grpT">—</div></div><div class="big" id="grpV">—</div></div>
+      <div class="row" style="margin-top:6px">
+        <input class="inp sm" id="grpNt" inputmode="numeric" placeholder="台幣">
+        <span>÷</span>
+        <input class="inp sm" id="grpKrw" inputmode="numeric" placeholder="韓元">
+      </div>
+      <div class="note">群組台銀＝群組已貼的實際換匯（台幣 ÷ 韓元），可修改。</div>
+      <div id="botManualBox" class="hidden">
+        <label class="f">臺灣銀行現鈔賣出（自動讀取失敗時手動輸入，例 0.02714）</label>
+        <input class="inp sm" id="botManual" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="card quote">
+      <div class="row between"><h2 style="margin:0">🇰🇷 韓元現鈔兌換</h2><span class="badge" id="qRateBadge">—</span></div>
+      <div class="qline"><span>臺灣銀行牌告</span><span id="qBot">—</span></div>
+      <div class="qline"><span>兆豐銀行牌告</span><span id="qMega">—</span></div>
+      <div class="qline"><span>群組台銀</span><span id="qGrp">—</span></div>
+      <div style="border-top:1px solid rgba(255,255,255,.2);margin:8px 0"></div>
+      <div class="qline"><span>兌換價</span><b id="qPrice" style="color:#fff">—</b></div>
+      <div class="row between" style="margin-top:6px">
+        <div><div class="muted">兌換金額</div><b style="font-size:20px" id="qKrw">—</b></div>
+        <div style="text-align:right"><div class="muted">應付台幣</div><div class="total" id="qNt">—</div></div>
+      </div>
+      <div class="qline" id="qSave" style="margin-top:6px">—</div>
+      <button class="btn" type="button" id="copyQuote">📋 複製兌換明細（貼群組）</button>
+    </div>
+
+    <div class="card">
+      <h2>韓國 ATM 提款 4 步驟</h2>
+      <div class="check">1️⃣ 找有「Global ATM」或 VISA / Mastercard / Cirrus / PLUS 標誌的機台</div>
+      <div class="check">2️⃣ 語言選「中文」→「海外卡 / Foreign Card」→「提款」→「儲蓄帳戶 Savings」</div>
+      <div class="check">3️⃣ 輸入台灣設定好的 4 位數國外提款密碼，金額以 ₩10,000 為單位</div>
+      <div class="check">4️⃣ 畫面若問要用「新台幣 TWD」還是「韓元 KRW」結算，一律選 <b>韓元 KRW（Without Conversion）</b>，選台幣會被多收 DCC 匯差</div>
+      <div class="infobox">機台手續費會在確認前顯示在畫面上，金額以畫面為準。</div>
+    </div>
+  </section>
+
+  <!-- ===== 刷卡比較 ===== -->
+  <section class="tab" id="tab-pay">
+    <div class="card">
+      <h2>💳 付款方式排行（最划算 → 最不划算）</h2>
+      <label class="f">消費金額（韓元）</label>
+      <input class="inp" id="spendKrw" inputmode="numeric">
+      <div class="chips" id="spendChips"></div>
+      <div class="note">比的是「每 1 台幣實際換到多少韓元」，已扣回饋、加計國外交易手續費。</div>
+    </div>
+    <div class="card">
+      <table class="rank" id="payRank"></table>
+      <div class="note" id="payFoot"></div>
+    </div>
+    <div class="card">
+      <h2>卡片條件（可自行調整）</h2>
+      <div id="cardCfg"></div>
+      <div class="note">回饋與手續費依各行官網／App 權益為準，出發前請在 App 切好權益（CUBE 切「趣旅行」、Richart 切「玩旅刷」或「Pay著刷」）。</div>
+    </div>
+    <div class="card">
+      <h2>刷卡防雷</h2>
+      <div class="check">✅ 結帳一律選<b>韓元 KRW</b>，拒絕以台幣結算（DCC）</div>
+      <div class="check">✅ 單筆滿 ₩15,000 出示護照可退稅</div>
+      <div class="check">✅ 小吃攤、市場、海女村多收現金，現鈔仍要備</div>
+    </div>
+  </section>
+
+  <!-- ===== 提款地圖 ===== -->
+  <section class="tab" id="tab-map">
+    <div class="card">
+      <h2>🗺️ 行程地點周邊提款</h2>
+      <label class="f">選擇行程地點（以地點為中心，半徑 800 公尺）</label>
+      <select class="inp sm" id="placeSel"></select>
+      <div class="chips" id="typeChips"></div>
+      <div class="row" style="margin-top:8px"><span class="muted">排序</span>
+        <div class="seg" id="sortSeg">
+          <button type="button" data-s="dist" class="on">距離近→遠</button>
+          <button type="button" data-s="fee">手續費低→高</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:8px">
+      <div id="map"></div>
+      <div class="legend" style="margin:8px 4px 0">
+        <span><i style="background:#1d4fb8"></i>銀行分行</span><span><i style="background:#11744d"></i>銀行 ATM</span><span><i style="background:#e08a00"></i>超商 ATM</span><span><i style="background:#7a2bb0"></i>換錢所／換匯機</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row between"><h2 style="margin:0" id="poiTitle">—</h2><span class="muted" id="poiCount"></span></div>
+      <div id="poiList"></div>
+      <div class="note">地點資料：© OpenStreetMap 貢獻者（ODbL）。OpenStreetMap 在韓國並非每家分行都有登錄（例如 BNK 釜山銀行多數未登錄），找不到時請用上方 NAVER 搜尋。超商內 ATM 多由 ATM 業者營運，不一定接受外國卡。儲蓄銀行、新村金庫、信協一般不收外國卡。</div>
+    </div>
+    <div class="card">
+      <h2>韓國各銀行外國卡提款手續費</h2>
+      <table class="rank" id="feeTable"></table>
+      <div class="warnbox">⚠️ 已查各行官網：韓國銀行<b>沒有在官網公告「外國卡」在其 ATM 提款的手續費</b>，費用由機台在確認前顯示。下表為旅遊指南彙整的參考值，實際以 ATM 畫面為準；「未知」者排序列在最後。</div>
+    </div>
+  </section>
+
+  <!-- ===== 官方查 ===== -->
+  <section class="tab" id="tab-info">
+    <div class="card">
+      <h2>匯率來源與報價時間</h2>
+      <div id="srcList"></div>
+      <button class="btn ghost" type="button" id="reloadRates">🔄 重新讀取匯率</button>
+    </div>
+    <div class="card">
+      <h2>官方查詢</h2>
+      <a class="lnk" target="_blank" rel="noopener" href="https://www.visa.com.tw/support/consumer/travel-support/exchange-rate-calculator.html">Visa 匯率計算器</a>
+      <a class="lnk" target="_blank" rel="noopener" href="https://www.mastercard.com/global/en/personal/get-support/convert-currency.html">Mastercard 匯率換算</a>
+      <a class="lnk" target="_blank" rel="noopener" href="https://rate.bot.com.tw/xrt?Lang=zh-TW">臺灣銀行牌告匯率</a>
+      <a class="lnk" target="_blank" rel="noopener" href="https://www.megabank.com.tw/personal/savings/foreign-service/forex">兆豐銀行牌告匯率</a>
+      <a class="lnk" target="_blank" rel="noopener" href="https://www.e-arrivalcard.go.kr/">韓國 e-Arrival Card 電子入境卡</a>
+    </div>
+    <div class="card">
+      <h2>2026 出入境提醒</h2>
+      <div class="check">🔋 行動電源禁止託運、須隨身，機上禁止使用及充電</div>
+      <div class="check">🔥 自韓國返台，暖暖包不可託運，須手提</div>
+      <div class="check">🥩 返台禁帶肉乾、肉類（含肉塊泡麵）及新鮮水果</div>
+      <div class="check">🧾 單筆滿 ₩15,000 可辦退稅（醫美療程不退稅）</div>
+    </div>
+  </section>
+
+  <div class="foot">Designed by Kevin</div>
+</div>
+
+<!-- ===== 維護專區 ===== -->
+<div id="mz" aria-hidden="true">
+  <div class="bar">
+    <b>⚙️ 維護專區</b>
+    <button class="lockbtn" type="button" id="mzLock">🔒 上鎖離開</button>
+  </div>
+  <div id="gate">
+    <div style="font-size:42px">🔐</div>
+    <h2 id="gateTitle">解鎖</h2>
+    <div class="muted" id="gateMsg"></div>
+    <button class="btn" type="button" id="faceBtn">使用 Face ID 解鎖</button>
+    <div id="pinBox" style="margin-top:14px">
+      <input class="inp pin" id="pinIn" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="••••">
+      <input class="inp pin hidden" id="pinIn2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="再輸入一次" style="margin-top:8px">
+      <button class="btn ghost" type="button" id="pinBtn">以密碼解鎖</button>
+    </div>
+    <div class="note" id="gateErr" style="color:#ff8a8a"></div>
+  </div>
+  <div class="body hidden" id="mzBody">
+    <div class="card hidden" id="faceHint" style="border-color:var(--gold)">
+      <h2>👉 綁定 Face ID</h2>
+      <div class="note">綁定後，下次點「維護專區」直接掃臉進入。</div>
+      <button class="btn" type="button" id="faceHintBtn">立即綁定 Face ID</button>
+    </div>
+    <div class="card">
+      <h2>報價設定（主頁同步）</h2>
+      <label class="f">每萬韓元售價（台幣，5 的倍數）</label>
+      <div class="stepper">
+        <button type="button" id="prMinus">−</button>
+        <div class="val" id="prVal">—</div>
+        <button type="button" id="prPlus">＋</button>
+      </div>
+      <div class="chips"><button type="button" class="chip" id="prSuggest">套用建議價</button></div>
+      <div class="note" id="prNote"></div>
+    </div>
+
+    <div class="card">
+      <h2>守門檢核</h2>
+      <div id="checks"></div>
+      <div class="kpi" style="margin-top:8px">
+        <div><span class="muted">每萬成本</span><b id="kCost">—</b></div>
+        <div><span class="muted">每萬利潤</span><b id="kProf">—</b></div>
+        <div><span class="muted">利潤率</span><b id="kPct">—</b></div>
+        <div><span class="muted">本筆（主頁金額）</span><b id="kDeal">—</b></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>我的提領成本</h2>
+      <label class="f">本次提領韓元（₩10,000 為單位）</label>
+      <div class="stepper">
+        <button type="button" id="wdMinus">−</button>
+        <div class="val" id="wdVal">—</div>
+        <button type="button" id="wdPlus">＋</button>
+      </div>
+      <div class="chips" id="wdChips"></div>
+      <label class="f">台灣提款卡</label>
+      <select class="inp sm" id="twCard"></select>
+      <div class="row" style="margin-top:6px">
+        <div style="flex:1"><label class="f">每筆固定費 NT$</label><input class="inp sm" id="twFix" inputmode="decimal"></div>
+        <div style="flex:1"><label class="f">國外手續費 %</label><input class="inp sm" id="twPct" inputmode="decimal"></div>
+      </div>
+      <div class="note" id="twNote"></div>
+      <label class="f">韓國 ATM 銀行</label>
+      <select class="inp sm" id="krBank"></select>
+      <label class="f">機台手續費 ₩（以 ATM 畫面為準）</label>
+      <input class="inp sm" id="krFee" inputmode="numeric">
+      <label class="f">清算組織</label>
+      <div class="seg" id="orgSeg"><button type="button" data-o="visa">Visa</button><button type="button" data-o="mc">Mastercard</button></div>
+      <div class="note" id="orgNote"></div>
+      <label class="f">利潤目標 %</label>
+      <input class="inp sm" id="target" inputmode="decimal">
+      <div class="infobox" id="costBreak" style="background:#0e172d;border-color:#2b3d66;color:#cfe0ff"></div>
+    </div>
+
+    <div class="card">
+      <h2>ATM 提領管道排行（最划算 → 最不划算）</h2>
+      <table class="rank" id="atmRank"></table>
+      <div class="note">依上方提領金額試算：台灣卡費用 × 韓國機台費 × 組織匯率；同卡不同銀行只差機台費。</div>
+    </div>
+
+    <div class="card">
+      <h2>兌換紀錄</h2>
+      <div class="row">
+        <input class="inp sm" id="ldName" placeholder="姓名" style="flex:1.3">
+        <input class="inp sm" id="ldKrw" inputmode="numeric" placeholder="韓元" style="flex:1">
+        <button class="btn dark" type="button" id="ldAdd" style="width:auto;margin:0;padding:9px 14px">記錄</button>
+      </div>
+      <div class="note">韓元預設帶入主頁金額；以目前每萬售價與成本記錄。</div>
+      <table class="rank" id="ledger" style="margin-top:8px"></table>
+    </div>
+
+    <div class="card">
+      <h2>安全設定</h2>
+      <button class="btn ghost" type="button" id="regFace">重新綁定 Face ID</button>
+      <button class="btn ghost" type="button" id="chgPin">修改密碼</button>
+      <div class="note">離開此頁、切換 App、鎖螢幕或 3 分鐘未操作會自動上鎖；下次解鎖回到原位置、資料保留。</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+'use strict';
+
+/* ---------- constants ---------- */
+var RATES_URL = 'https://raw.githubusercontent.com/kevincinsn/korea-krw/rates/rates.json';
+var ATM_URL = 'data/atm.json';
+var PUB_KEY = 'krwtool.pub.v1';
+var PRV_KEY = 'krwtool.prv.v1';
+var SEC_KEY = 'krwtool.sec.v1';
+var UNIT = 10000;
+
+// 韓國銀行：外國卡提款機台手續費參考值（非官網公告，以 ATM 畫面為準）
+var BANKS = {
+  KB:   { zh: 'KB 國民銀行', ko: 'KB국민은행', fee: 3500, global: true,  ui: '繁中' },
+  SH:   { zh: '新韓銀行',    ko: '신한은행',   fee: 3600, global: true,  ui: '簡中' },
+  WR:   { zh: '友利銀行',    ko: '우리은행',   fee: 3600, global: true,  ui: '簡中' },
+  HN:   { zh: '韓亞銀行',    ko: '하나은행',   fee: 3700, global: true,  ui: '中文' },
+  NH:   { zh: 'NH 農協銀行', ko: 'NH농협은행', fee: 3600, global: true,  ui: '簡中' },
+  NHL:  { zh: '地區農協',    ko: '지역농협',   fee: null, global: true,  ui: '' },
+  BNK:  { zh: 'BNK 釜山銀行', ko: 'BNK부산은행', fee: 3500, global: true, ui: '繁中' },
+  KN:   { zh: 'BNK 慶南銀行', ko: 'BNK경남은행', fee: null, global: true, ui: '' },
+  IM:   { zh: 'iM 銀行（原大邱銀行）', ko: 'iM뱅크', fee: null, global: true, ui: '' },
+  IBK:  { zh: 'IBK 企業銀行', ko: 'IBK기업은행', fee: null, global: true, ui: '' },
+  POST: { zh: '郵局',        ko: '우체국',     fee: null, global: true,  ui: '' },
+  SC:   { zh: 'SC 第一銀行', ko: 'SC제일은행', fee: null, global: true,  ui: '' },
+  CITI: { zh: '韓國花旗',    ko: '한국씨티은행', fee: null, global: true, ui: '' },
+  SU:   { zh: '水協銀行',    ko: '수협은행',   fee: null, global: false, ui: '' },
+  MG:   { zh: '新村金庫',    ko: '새마을금고', fee: null, global: false, ui: '' },
+  CU:   { zh: '信協',        ko: '신협',       fee: null, global: false, ui: '' },
+  KDB:  { zh: 'KDB 產業銀行', ko: 'KDB산업은행', fee: null, global: false, ui: '' },
+  SAV:  { zh: '儲蓄銀行',    ko: '저축은행',   fee: null, global: false, ui: '' },
+  CVS:  { zh: '超商 ATM',    ko: '편의점 ATM', fee: 4800, global: true,  ui: '' },
+  OTHER:{ zh: '其他／未標示', ko: '', fee: null, global: false, ui: '' }
+};
+var BANK_ORDER = ['KB','SH','WR','HN','NH','NHL','BNK','KN','IM','IBK','POST','SC','CITI','SU','MG','CU','KDB','SAV','CVS','OTHER'];
+
+// 台灣提款卡預設（可在維護專區修改）
+var TW_CARDS = {
+  next:  { name: '將來銀行 大將卡', fix: 0,  pct: 1.5,  note: '交接文件值（$0＋1.5%）；將來銀行宣傳海外 ATM 免手續費，國際組織費請以官網確認' },
+  ctbc:  { name: '中國信託 一般金融卡', fix: 70, pct: 1.0, note: '交接文件值（NT$70＋1.0%）；簽帳金融卡費率不同，請以中信官網確認。單筆上限 NT$20,000、每日 NT$120,000' },
+  ts:    { name: '台新 簽帳金融卡', fix: 70, pct: 1.5,  note: '台新官網：每筆提領金額 1.5% 加計 NT$70' },
+  fubon: { name: '富邦 實體帳戶金融卡', fix: 70, pct: 1.55, note: '富邦官網：每筆 NT$70 加計 1.55% 國際清算手續費' },
+  custom:{ name: '自訂', fix: 0, pct: 0, note: '自行輸入' }
+};
+
+// 付款方式（刷卡比較）
+var PAY_DEFAULT = [
+  { id: 'cube',   name: '國泰 CUBE（趣旅行 L2）', kind: 'card', org: 'visa', fee: 1.5, back: 3.0, note: 'L2：國泰自扣或 App 繳卡費；權益期限請以官網為準' },
+  { id: 'richart',name: '台新 Richart（玩旅刷）', kind: 'card', org: 'visa', fee: 1.5, back: 3.3, note: 'LEVEL 2：台新帳戶自動扣繳' },
+  { id: 'tspay',  name: '台新Pay+（Pay著刷）',  kind: 'card', org: 'visa', fee: 1.5, back: 3.8, note: '需商家支援台新Pay+；與玩旅刷擇一切換' },
+  { id: 'plain',  name: '一般信用卡（無回饋）', kind: 'card', org: 'visa', fee: 1.5, back: 0,   note: '基準' }
+];
+
+/* ---------- storage ---------- */
+function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v && typeof v === 'object' ? Object.assign({}, d, v) : Object.assign({}, d); } catch (e) { return Object.assign({}, d); } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+var P = load(PUB_KEY, {
+  tab: 'fx', memKrw: 100000, grpNt: 10094, grpKrw: 370000, botManual: '', price10k: null,
+  spendKrw: 100000, pay: null, place: 'hotel', sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
+});
+if (!Array.isArray(P.pay) || P.pay.length !== PAY_DEFAULT.length) P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT));
+var V = load(PRV_KEY, {
+  wdKrw: 500000, twCard: 'next', twFix: null, twPct: null, krBank: 'KB', krFee: null, org: 'visa',
+  target: 3.3, ledger: [], scroll: 0
+});
+var SEC = load(SEC_KEY, { credId: null, pinHash: null, pinSalt: null });
+function saveP() { save(PUB_KEY, P); }
+function saveV() { save(PRV_KEY, V); }
+function saveSec() { save(SEC_KEY, SEC); }
+
+/* ---------- helpers ---------- */
+var $ = function (id) { return document.getElementById(id); };
+function fmt(n, d) { if (n == null || !isFinite(n)) return '—'; return Number(n).toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+function won(n) { return '₩' + fmt(n); }
+function nt(n, d) { return 'NT$' + fmt(n, d || 0); }
+function num(v) { var n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : NaN; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function floor5(x) { return Math.floor(x / 5) * 5; }
+function ceil5(x) { return Math.ceil(x / 5) * 5; }
+function roundUnit(k) { k = Math.round(k / UNIT) * UNIT; return Math.max(UNIT, k); }
+function krwPer(twdPerKrw) { return twdPerKrw > 0 ? 1 / twdPerKrw : NaN; }
+function ago(iso) {
+  if (!iso) return '';
+  var t = Date.parse(iso); if (!isFinite(t)) return iso;
+  var m = Math.round((Date.now() - t) / 60000);
+  var d = new Date(t);
+  var s = (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  if (m < 1) return s + '（剛剛）';
+  if (m < 60) return s + '（' + m + ' 分鐘前）';
+  if (m < 1440) return s + '（' + Math.round(m / 60) + ' 小時前）';
+  return s + '（' + Math.round(m / 1440) + ' 天前）';
+}
+function copyText(txt) {
+  var ok = false;
+  var ta = document.createElement('textarea');
+  ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  try {
+    ta.select(); ta.setSelectionRange(0, txt.length);
+    ok = document.execCommand('copy');
+  } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (!ok && navigator.clipboard) { navigator.clipboard.writeText(txt).then(function () { toast('已複製'); }, function () { toast('複製失敗，請長按選取'); }); return; }
+  toast(ok ? '已複製' : '複製失敗，請長按選取');
+}
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 18px;border-radius:999px;z-index:3000;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.25)'; document.body.appendChild(el); }
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.style.display = 'none'; }, 1600);
+}
+
+/* ---------- rates ---------- */
+var R = { visa: null, mc: null, bot: null, mega: null, fetched: null };
+function rateOf(src) { if (!src) return NaN; return src.twd_per_krw || src.cash_sell_twd_per_krw || NaN; }
+function orgRate(o) {
+  // TWD per KRW for an organisation; Mastercard falls back to Visa (flagged)
+  var v = rateOf(R.visa), m = rateOf(R.mc);
+  if (o === 'mc') return { r: isFinite(m) ? m : v, fallback: !isFinite(m) && isFinite(v) };
+  return { r: v, fallback: false };
+}
+function botRate() {
+  var a = rateOf(R.bot);
+  if (isFinite(a)) return { r: a, manual: false };
+  var m = num(P.botManual);
+  return { r: isFinite(m) && m > 0 ? m : NaN, manual: true };
+}
+function megaRate() { return rateOf(R.mega); }
+function grpRate() { var a = num(P.grpNt), b = num(P.grpKrw); return a > 0 && b > 0 ? a / b : NaN; }
+
+function loadRates(manual) {
+  $('hFetch').textContent = '讀取匯率中…';
+  fetch(RATES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function (j) {
+    var s = j.sources || {};
+    R.visa = s.visa || null; R.mc = s.mastercard || null; R.bot = s.bot || null; R.mega = s.mega || null; R.fetched = j.fetched_at;
+    try { localStorage.setItem('krwtool.rates.cache', JSON.stringify(j)); } catch (e) {}
+    $('hFetch').textContent = '伺服器最後抓取：' + ago(j.fetched_at) + '（每 10 分鐘自動）';
+    if (manual) toast('匯率已更新');
+    renderAll();
+  }).catch(function (e) {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('krwtool.rates.cache')); } catch (x) {}
+    if (c && c.sources) {
+      R.visa = c.sources.visa; R.mc = c.sources.mastercard; R.bot = c.sources.bot; R.mega = c.sources.mega; R.fetched = c.fetched_at;
+      $('hFetch').textContent = '⚠️ 離線，使用上次資料：' + ago(c.fetched_at);
+    } else {
+      $('hFetch').textContent = '⚠️ 匯率讀取失敗（' + e.message + '），請稍後重試';
+    }
+    renderAll();
+  });
+}
+function srcState(s) { if (!s || (!s.twd_per_krw && !s.cash_sell_twd_per_krw)) return 'bad'; if (s.ok) return 'ok'; return 'stale'; }
+
+/* ---------- header ---------- */
+function renderHeader() {
+  var v = R.visa, m = R.mc;
+  $('dVisa').className = 'dot ' + srcState(v);
+  $('dMc').className = 'dot ' + srcState(m);
+  $('hVisa').textContent = isFinite(rateOf(v)) ? '1台幣≈' + fmt(krwPer(rateOf(v)), 2) + '韓元' : '—';
+  $('tVisa').textContent = v && v.rate_date ? 'Visa 每日公告｜適用日 ' + v.rate_date + (v.ok ? '' : '（舊資料）') : (v && v.error ? '讀取失敗' : '');
+  if (isFinite(rateOf(m))) {
+    $('hMc').textContent = '1台幣≈' + fmt(krwPer(rateOf(m)), 2) + '韓元';
+    $('tMc').textContent = '報價日 ' + (m.rate_date || '') + (m.ok ? '' : '（舊資料）');
+  } else {
+    $('hMc').textContent = '暫無法取得';
+    $('tMc').textContent = 'Mastercard 官網拒絕自動讀取，比較時暫以 Visa 代入';
+  }
+}
+
+/* ---------- 換韓元 ---------- */
+function bankMin10k() {
+  var a = botRate().r, b = megaRate();
+  var arr = [a, b].filter(function (x) { return isFinite(x); });
+  return arr.length ? Math.min.apply(null, arr) * UNIT : NaN;
+}
+function suggestedPrice() {
+  var lim = [bankMin10k(), grpRate() * UNIT].filter(function (x) { return isFinite(x); });
+  if (!lim.length) return NaN;
+  return floor5(Math.min.apply(null, lim));
+}
+function price10k() {
+  var p = num(P.price10k);
+  if (isFinite(p) && p > 0) return p;
+  return suggestedPrice();
+}
+function rateLine(twdPerKrw) {
+  if (!isFinite(twdPerKrw)) return '—';
+  return '1台幣≈' + fmt(1 / twdPerKrw, 2) + '韓元（每萬 ' + nt(twdPerKrw * UNIT, 1) + '）';
+}
+function renderFx() {
+  P.memKrw = roundUnit(P.memKrw);
+  $('memVal').textContent = won(P.memKrw);
+  $('memNotes').textContent = '共 ' + (P.memKrw / UNIT) + ' 張萬元鈔';
+  var chips = [10000, 50000, 100000, 200000, 300000, 500000];
+  $('memChips').innerHTML = chips.map(function (c) { return '<button type="button" class="chip' + (P.memKrw === c ? ' on' : '') + '" data-v="' + c + '">' + (c / UNIT) + '萬</button>'; }).join('');
+
+  var b = botRate(), mg = megaRate(), g = grpRate();
+  $('botV').textContent = isFinite(b.r) ? '1台幣≈' + fmt(1 / b.r, 2) + '韓元' : '—';
+  $('botT').textContent = isFinite(b.r) ? ('每萬 ' + nt(b.r * UNIT, 1) + '｜' + (b.manual ? '手動輸入' : '報價 ' + ago(R.bot && R.bot.rate_time) + (R.bot && !R.bot.ok ? '（舊資料）' : ''))) : '自動讀取失敗，請於下方輸入';
+  $('botManualBox').classList.toggle('hidden', !(R.bot == null || !R.bot.ok));
+  $('megaV').textContent = isFinite(mg) ? '1台幣≈' + fmt(1 / mg, 2) + '韓元' : '—';
+  $('megaT').textContent = isFinite(mg) ? '每萬 ' + nt(mg * UNIT, 1) + '｜報價 ' + ago(R.mega && R.mega.rate_time) + (R.mega && !R.mega.ok ? '（舊資料）' : '') : '讀取失敗';
+  $('grpV').textContent = isFinite(g) ? '1台幣≈' + fmt(1 / g, 2) + '韓元' : '—';
+  $('grpT').textContent = isFinite(g) ? '每萬 ' + nt(g * UNIT, 1) + '｜' + nt(P.grpNt) + ' ÷ ' + won(P.grpKrw) : '請輸入';
+
+  var p = price10k();
+  var pay = isFinite(p) ? p * P.memKrw / UNIT : NaN;
+  $('qBot').textContent = rateLine(b.r);
+  $('qMega').textContent = rateLine(mg);
+  $('qGrp').textContent = rateLine(g);
+  $('qPrice').textContent = isFinite(p) ? '1台幣≈' + fmt(UNIT / p, 2) + '韓元（每萬 ' + nt(p) + '）' : '—';
+  $('qRateBadge').textContent = isFinite(p) ? '每萬 ' + nt(p) : '—';
+  $('qKrw').textContent = won(P.memKrw) + '（' + (P.memKrw / UNIT) + ' 張）';
+  $('qNt').textContent = isFinite(pay) ? nt(pay) : '—';
+  var ref = isFinite(b.r) ? b.r * UNIT : NaN;
+  if (isFinite(ref) && isFinite(p)) {
+    var sv = (ref - p) * P.memKrw / UNIT;
+    $('qSave').textContent = sv > 0 ? '比臺灣銀行牌告省 ' + nt(sv) : '與臺灣銀行牌告相同或更高';
+  } else { $('qSave').textContent = ''; }
+}
+function quoteText() {
+  var b = botRate().r, mg = megaRate(), g = grpRate(), p = price10k();
+  var lines = ['🇰🇷 韓元現鈔兌換'];
+  if (isFinite(b)) lines.push('• 台銀牌告：' + rateLine(b));
+  if (isFinite(mg)) lines.push('• 兆豐牌告：' + rateLine(mg));
+  if (isFinite(g)) lines.push('• 群組台銀：' + rateLine(g));
+  if (isFinite(p)) {
+    lines.push('👉 兌換價：1台幣≈' + fmt(UNIT / p, 2) + '韓元（每萬 ' + nt(p) + '）');
+    lines.push('兌換 ' + won(P.memKrw) + '（' + (P.memKrw / UNIT) + '張萬鈔）＝ 應付 ' + nt(p * P.memKrw / UNIT));
+    if (isFinite(b) && b * UNIT > p) lines.push('比台銀每萬省 ' + nt(b * UNIT - p, 1) + '，這筆共省 ' + nt((b * UNIT - p) * P.memKrw / UNIT));
+  }
+  return lines.join('\n');
+}
+
+/* ---------- 刷卡比較 ---------- */
+function payRows() {
+  var rows = [];
+  P.pay.forEach(function (c) {
+    var o = orgRate(c.org);
+    if (!isFinite(o.r)) return;
+    var eff = o.r * (1 + num(c.fee) / 100) * (1 - num(c.back) / 100); // TWD per KRW, net
+    rows.push({ name: c.name, eff: eff, sub: (c.org === 'mc' ? 'Mastercard' : 'Visa') + (o.fallback ? '（暫以 Visa 匯率）' : '') + '｜手續費 ' + c.fee + '%｜回饋 ' + c.back + '%' });
+  });
+  var b = botRate();
+  if (isFinite(b.r)) rows.push({ name: '臺灣銀行 現鈔', eff: b.r, sub: '出發前在台灣換好的現鈔' });
+  var mg = megaRate();
+  if (isFinite(mg)) rows.push({ name: '兆豐銀行 現鈔', eff: mg, sub: '出發前在台灣換好的現鈔' });
+  var p = price10k();
+  if (isFinite(p)) rows.push({ name: '團內韓元現鈔兌換', eff: p / UNIT, sub: '每萬 ' + nt(p) });
+  rows.sort(function (a, b2) { return a.eff - b2.eff; });
+  return rows;
+}
+function renderPay() {
+  var k = num(P.spendKrw); if (!(k > 0)) k = 100000;
+  if (document.activeElement !== $('spendKrw')) $('spendKrw').value = fmt(k);
+  $('spendChips').innerHTML = [30000, 100000, 300000, 1000000].map(function (c) { return '<button type="button" class="chip' + (k === c ? ' on' : '') + '" data-v="' + c + '">' + won(c) + '</button>'; }).join('');
+  var rows = payRows();
+  if (!rows.length) { $('payRank').innerHTML = '<tr><td>匯率讀取中…</td></tr>'; return; }
+  var worst = rows[rows.length - 1].eff;
+  var h = '<tr><th>#</th><th>方式</th><th style="text-align:right">1台幣≈韓元</th><th style="text-align:right">實付台幣</th></tr>';
+  rows.forEach(function (r, i) {
+    var cost = r.eff * k;
+    var save = (worst - r.eff) * k;
+    h += '<tr><td><span class="rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td><b>' + esc(r.name) + '</b><div class="muted" style="font-size:11px">' + esc(r.sub) + '</div></td><td class="num">' + fmt(1 / r.eff, 2) + '</td><td class="num">' + nt(cost) + (save > 0.5 ? '<div class="muted" style="font-size:11px">省 ' + nt(save) + '</div>' : '') + '</td></tr>';
+  });
+  $('payRank').innerHTML = h;
+  $('payFoot').textContent = '回饋以點數等值計算（實付＝組織匯率×（1＋手續費）×（1－回饋））。' + (orgRate('mc').fallback ? ' Mastercard 匯率暫無法自動取得，MC 卡暫以 Visa 匯率代入。' : '');
+}
+function renderCardCfg() {
+  var h = '';
+  P.pay.forEach(function (c, i) {
+    h += '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + esc(c.name) + '</b><div class="muted" style="font-size:12px">' + esc(c.note) + '</div>' +
+      '<div class="row" style="margin-top:6px"><select class="inp sm" data-i="' + i + '" data-k="org" style="flex:1.2"><option value="visa"' + (c.org === 'visa' ? ' selected' : '') + '>Visa</option><option value="mc"' + (c.org === 'mc' ? ' selected' : '') + '>Mastercard</option></select>' +
+      '<input class="inp sm" data-i="' + i + '" data-k="fee" inputmode="decimal" value="' + esc(c.fee) + '" style="flex:1" aria-label="手續費%">' +
+      '<input class="inp sm" data-i="' + i + '" data-k="back" inputmode="decimal" value="' + esc(c.back) + '" style="flex:1" aria-label="回饋%"></div>' +
+      '<div class="muted" style="font-size:11px">卡別｜國外手續費 %｜回饋 %</div></div>';
+  });
+  h += '<button class="btn ghost" type="button" id="payReset">恢復預設</button>';
+  $('cardCfg').innerHTML = h;
+}
+
+/* ---------- 提款地圖 ---------- */
+var ATM = null, map = null, layer = null, circle = null;
+var TYPE_LABEL = { bank: '銀行分行', atm: '銀行 ATM', cvs: '超商 ATM', fx: '換錢所／換匯機' };
+var TYPE_COLOR = { bank: '#1d4fb8', atm: '#11744d', cvs: '#e08a00', fx: '#7a2bb0' };
+function feeOf(p) {
+  if (p.t === 'fx') return null;
+  if (p.t === 'cvs') return BANKS.CVS.fee;
+  var b = BANKS[p.bank] || BANKS.OTHER;
+  return b.fee;
+}
+function loadAtm() {
+  fetch(ATM_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+    ATM = j;
+    var sel = $('placeSel');
+    var groups = {};
+    j.places.forEach(function (pl) { (groups[pl.day] = groups[pl.day] || []).push(pl); });
+    var h = '';
+    Object.keys(groups).forEach(function (d) {
+      h += '<optgroup label="' + esc(d) + '">';
+      groups[d].forEach(function (pl) { h += '<option value="' + esc(pl.id) + '">' + esc(pl.zh) + '</option>'; });
+      h += '</optgroup>';
+    });
+    sel.innerHTML = h;
+    if (!j.places.some(function (x) { return x.id === P.place; })) P.place = j.places[0].id;
+    sel.value = P.place;
+    renderMap();
+  }).catch(function () { $('poiList').textContent = '地點資料讀取失敗'; });
+}
+function initMap() {
+  if (map || typeof L === 'undefined') return;
+  map = L.map('map', { zoomControl: true, attributionControl: true });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+}
+function renderMap() {
+  if (!ATM) return;
+  var pl = ATM.places.filter(function (x) { return x.id === P.place; })[0];
+  if (!pl) return;
+  $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_LABEL[t] + '</button>'; }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#sortSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === P.sort); });
+  var list = (pl.pois || []).filter(function (p) { return P.types[p.t]; });
+  list.sort(function (a, b) {
+    if (P.sort === 'fee') {
+      var fa = feeOf(a), fb = feeOf(b);
+      if (fa == null && fb != null) return 1;
+      if (fb == null && fa != null) return -1;
+      if (fa !== fb) return (fa || 0) - (fb || 0);
+    }
+    return a.d - b.d;
+  });
+  $('poiTitle').textContent = pl.zh;
+  $('poiCount').textContent = list.length + ' 處';
+  var h = '';
+  if (pl.note) h += '<div class="infobox" style="margin:0 0 8px">' + esc(pl.note) + '</div>';
+  h += '<div class="links" style="margin:0 0 8px;font-size:13px"><span class="muted">NAVER 以此地點為中心搜尋：</span><br>' +
+    [['ATM', 'ATM'], ['글로벌ATM', 'Global ATM'], ['BNK부산은행', 'BNK釜山'], ['KB국민은행', 'KB國民'], ['환전소', '換錢所']].map(function (q) {
+      return '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(q[0]) + '?c=' + pl.lon + ',' + pl.lat + ',16,0,0,0,dh">' + q[1] + '</a>';
+    }).join('') + '</div>';
+  if (!list.length) h += '<div class="muted">800 公尺內 OpenStreetMap 沒有登錄這類地點。</div>';
+  list.forEach(function (p) {
+    var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER;
+    var fee = feeOf(p);
+    var title = p.zh || p.name || p.ko || b.zh;
+    var sub = [p.ko && p.ko !== title ? p.ko : '', p.en || ''].filter(Boolean).join(' / ');
+    var feeTxt = p.t === 'fx' ? '依現場牌價' : (fee != null ? '約 ' + won(fee) : '手續費未知');
+    var warn = (p.t !== 'fx' && p.t !== 'cvs' && b.global === false) ? '<span class="tag" style="background:#fff0f0;color:#b02323">外國卡多半不可用</span>' : '';
+    var nameForLink = encodeURIComponent(p.ko || p.name || b.ko || title);
+    h += '<div class="poi"><div><div class="nm">' + esc(title) + '</div>' +
+      '<div><span class="tag ' + p.t + '">' + TYPE_LABEL[p.t] + '</span>' + (p.t !== 'fx' && p.t !== 'cvs' ? '<span class="tag">' + esc(b.zh) + '</span>' : '') + (b.ui ? '<span class="tag">' + esc(b.ui) + '介面</span>' : '') + warn + '</div>' +
+      (sub ? '<div class="muted" style="font-size:12px">' + esc(sub) + '</div>' : '') +
+      '<div class="links"><a target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + nameForLink + ',' + p.lat + ',' + p.lon + '">Kakao</a>' +
+      '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + nameForLink + '?c=' + p.lon + ',' + p.lat + ',17,0,0,0,dh">NAVER</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google</a></div></div>' +
+      '<div class="right"><b>' + fmt(p.d) + ' m</b><div class="muted">步行約 ' + Math.max(1, Math.round(p.d / 70)) + ' 分</div><div>' + feeTxt + '</div></div></div>';
+  });
+  $('poiList').innerHTML = h;
+  if (!$('tab-map').classList.contains('on')) return;
+  initMap();
+  if (!map) return;
+  map.invalidateSize();
+  layer.clearLayers();
+  L.circle([pl.lat, pl.lon], { radius: 800, color: '#14213d', weight: 1, fillOpacity: 0.04 }).addTo(layer);
+  L.circleMarker([pl.lat, pl.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#c62f2f', fillOpacity: 1 }).bindPopup('<b>' + esc(pl.zh) + '</b><br>' + esc(pl.ko)).addTo(layer);
+  list.forEach(function (p) {
+    var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER;
+    var fee = feeOf(p);
+    L.circleMarker([p.lat, p.lon], { radius: 7, color: '#fff', weight: 2, fillColor: TYPE_COLOR[p.t], fillOpacity: 0.95 })
+      .bindPopup('<b>' + esc(p.zh || p.name || b.zh) + '</b><br>' + TYPE_LABEL[p.t] + '｜' + fmt(p.d) + ' m' + (fee != null ? '<br>手續費約 ' + won(fee) : ''))
+      .addTo(layer);
+  });
+  map.setView([pl.lat, pl.lon], 15);
+}
+function renderFeeTable() {
+  var keys = BANK_ORDER.filter(function (k) { return k !== 'OTHER'; });
+  keys.sort(function (a, b) {
+    var fa = BANKS[a].fee, fb = BANKS[b].fee;
+    if (fa == null && fb != null) return 1;
+    if (fb == null && fa != null) return -1;
+    return (fa || 0) - (fb || 0);
+  });
+  var h = '<tr><th>銀行</th><th style="text-align:right">機台手續費</th><th>外國卡</th></tr>';
+  keys.forEach(function (k) {
+    var b = BANKS[k];
+    h += '<tr><td><b>' + esc(b.zh) + '</b><div class="muted" style="font-size:11px">' + esc(b.ko) + '</div></td><td class="num">' + (b.fee != null ? '約 ' + won(b.fee) : '未知') + '</td><td>' + (b.global ? '通常可' : '多半不可') + (b.ui ? '｜' + b.ui : '') + '</td></tr>';
+  });
+  $('feeTable').innerHTML = h;
+}
+
+/* ---------- 官方查 ---------- */
+function renderSrc() {
+  var items = [
+    ['Visa', R.visa, function (s) { return '1台幣≈' + fmt(krwPer(s.twd_per_krw), 4) + '韓元｜適用日 ' + s.rate_date + '｜Visa 更新 ' + ago(s.rate_time); }],
+    ['Mastercard', R.mc, function (s) { return '1台幣≈' + fmt(krwPer(s.twd_per_krw), 4) + '韓元｜報價日 ' + s.rate_date; }],
+    ['臺灣銀行 現鈔賣出', R.bot, function (s) { return s.cash_sell_twd_per_krw + '｜報價 ' + ago(s.rate_time); }],
+    ['兆豐銀行 現鈔賣出', R.mega, function (s) { return s.cash_sell_twd_per_krw + '｜報價 ' + ago(s.rate_time); }]
+  ];
+  $('srcList').innerHTML = items.map(function (it) {
+    var s = it[1], st = srcState(s);
+    var txt = st === 'bad' ? ('無法自動讀取' + (s && s.error ? '（' + esc(s.error) + '）' : '')) : esc(it[2](s)) + (st === 'stale' ? '（本次失敗，顯示上次資料）' : '');
+    return '<div class="ratebox"><div><span class="dot ' + st + '"></span><b>' + it[0] + '</b><div class="muted">' + txt + '</div></div><div class="muted">' + (s && s.fetched_at ? '抓取 ' + ago(s.fetched_at) : '') + '</div></div>';
+  }).join('');
+}
+
+/* ---------- 維護專區 calc ---------- */
+function twCardCfg() {
+  var c = TW_CARDS[V.twCard] || TW_CARDS.next;
+  var fix = num(V.twFix), pct = num(V.twPct);
+  return { name: c.name, note: c.note, fix: isFinite(fix) ? fix : c.fix, pct: isFinite(pct) ? pct : c.pct };
+}
+function krFee() { var f = num(V.krFee); if (isFinite(f)) return f; var b = BANKS[V.krBank]; return b && b.fee != null ? b.fee : 3600; }
+function costPer10k(wd, fix, pct, fee, r) {
+  var ntTotal = (wd + fee) * r * (1 + pct / 100) + fix;
+  return { ntTotal: ntTotal, per10k: ntTotal / wd * UNIT };
+}
+function myCost() {
+  var c = twCardCfg(), o = orgRate(V.org), wd = roundUnit(V.wdKrw), fee = krFee();
+  if (!isFinite(o.r)) return null;
+  var x = costPer10k(wd, c.fix, c.pct, fee, o.r);
+  return { wd: wd, fee: fee, card: c, org: o, ntTotal: x.ntTotal, per10k: x.per10k };
+}
+function renderMz() {
+  if (!unlocked) return;
+  $('faceHint').classList.toggle('hidden', !!SEC.credId || !webauthnOk());
+  V.wdKrw = roundUnit(V.wdKrw);
+  var p = price10k(), sug = suggestedPrice(), mc = myCost();
+  $('prVal').textContent = isFinite(p) ? nt(p) : '—';
+  $('prNote').textContent = '建議價（不高於台銀／兆豐／群組最低，取 5 的倍數）：' + (isFinite(sug) ? nt(sug) : '—') + (num(P.price10k) > 0 ? '｜目前為手動價' : '｜目前跟隨建議價');
+
+  $('wdVal').textContent = won(V.wdKrw);
+  $('wdChips').innerHTML = [300000, 390000, 500000, 700000, 1000000].map(function (c) { return '<button type="button" class="chip' + (V.wdKrw === c ? ' on' : '') + '" data-v="' + c + '">' + (c / UNIT) + '萬</button>'; }).join('');
+  var tw = $('twCard');
+  if (!tw.options.length) tw.innerHTML = Object.keys(TW_CARDS).map(function (k) { return '<option value="' + k + '">' + esc(TW_CARDS[k].name) + '</option>'; }).join('');
+  tw.value = V.twCard;
+  var c = twCardCfg();
+  if (document.activeElement !== $('twFix')) $('twFix').value = c.fix;
+  if (document.activeElement !== $('twPct')) $('twPct').value = c.pct;
+  $('twNote').textContent = c.note;
+  var kb = $('krBank');
+  if (!kb.options.length) kb.innerHTML = BANK_ORDER.filter(function (k) { return k !== 'OTHER'; }).map(function (k) { return '<option value="' + k + '">' + esc(BANKS[k].zh) + (BANKS[k].fee != null ? '（約 ' + won(BANKS[k].fee) + '）' : '（未知）') + '</option>'; }).join('');
+  kb.value = V.krBank;
+  if (document.activeElement !== $('krFee')) $('krFee').value = krFee();
+  Array.prototype.forEach.call(document.querySelectorAll('#orgSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-o') === V.org); });
+  $('orgNote').textContent = V.org === 'mc' && orgRate('mc').fallback ? 'Mastercard 匯率目前無法自動取得，暫以 Visa 匯率計算。' : '';
+  if (document.activeElement !== $('target')) $('target').value = V.target;
+
+  if (!mc) { $('costBreak').textContent = '組織匯率讀取中…'; return; }
+  $('costBreak').innerHTML = '請款韓元 ' + won(mc.wd) + ' ＋ 機台費 ' + won(mc.fee) + ' ＝ ' + won(mc.wd + mc.fee) +
+    '<br>× 組織匯率 ' + mc.org.r.toFixed(6) + ' × (1＋' + mc.card.pct + '%) ＋ ' + nt(mc.card.fix) +
+    '<br>＝ 台幣實扣 <b>' + nt(mc.ntTotal, 0) + '</b>｜實質 1台幣≈' + fmt(mc.wd / mc.ntTotal, 2) + '韓元';
+
+  var cost = mc.per10k, tgt = num(V.target) || 0;
+  var prof = p - cost, pct = prof / cost * 100;
+  var bmin = bankMin10k(), g = grpRate() * UNIT;
+  var checks = [
+    [isFinite(p) && p % 5 === 0, '售價為 5 的倍數（' + nt(p) + '）'],
+    [isFinite(bmin) ? p <= bmin + 1e-9 : false, '不高於台銀／兆豐最低（' + (isFinite(bmin) ? nt(bmin, 1) : '—') + '）'],
+    [isFinite(g) ? p <= g + 1e-9 : false, '不高於群組台銀（' + (isFinite(g) ? nt(g, 1) : '—') + '）'],
+    [pct >= tgt, '利潤率 ≥ ' + tgt + '%（目前 ' + fmt(pct, 2) + '%）']
+  ];
+  $('checks').innerHTML = checks.map(function (x) { return '<div class="check fx"><b class="' + (x[0] ? 'pass' : 'fail') + '">' + (x[0] ? '✔' : '✘') + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('');
+  $('kCost').textContent = nt(cost, 1);
+  $('kProf').textContent = nt(prof, 1);
+  $('kProf').className = prof >= 0 ? 'pass' : 'fail';
+  $('kPct').textContent = fmt(pct, 2) + '%';
+  $('kPct').className = pct >= tgt ? 'pass' : 'fail';
+  $('kDeal').textContent = nt(prof * P.memKrw / UNIT) + '／' + won(P.memKrw);
+
+  // ATM ranking: every Taiwan card x every Korean bank with known fee
+  var rows = [];
+  Object.keys(TW_CARDS).forEach(function (ck) {
+    if (ck === 'custom') return;
+    var cc = TW_CARDS[ck];
+    var fix = ck === V.twCard ? c.fix : cc.fix, pc = ck === V.twCard ? c.pct : cc.pct;
+    BANK_ORDER.forEach(function (bk) {
+      var b = BANKS[bk];
+      if (b.fee == null) return;
+      var x = costPer10k(mc.wd, fix, pc, b.fee, mc.org.r);
+      rows.push({ name: cc.name, bank: b.zh + '（' + won(b.fee) + '）', per10k: x.per10k, nt: x.ntTotal });
+    });
+  });
+  rows.sort(function (a, b) { return a.per10k - b.per10k; });
+  var h = '<tr><th>#</th><th>台灣卡＋韓國 ATM</th><th style="text-align:right">每萬成本</th><th style="text-align:right">1台幣≈</th></tr>';
+  rows.slice(0, 15).forEach(function (r, i) {
+    h += '<tr><td><span class="rk' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span></td><td><b>' + esc(r.name) + '</b><div class="muted" style="font-size:11px">' + esc(r.bank) + '｜實扣 ' + nt(r.nt) + '</div></td><td class="num">' + nt(r.per10k, 1) + '</td><td class="num">' + fmt(UNIT / r.per10k, 2) + '</td></tr>';
+  });
+  $('atmRank').innerHTML = h;
+
+  // ledger
+  var lh = '<tr><th>時間</th><th>姓名</th><th style="text-align:right">韓元</th><th style="text-align:right">收台幣</th><th style="text-align:right">利潤</th><th></th></tr>';
+  var tk = 0, tn = 0, tp = 0;
+  V.ledger.forEach(function (e, i) {
+    tk += e.krw; tn += e.nt; tp += e.profit;
+    lh += '<tr><td style="font-size:11px">' + esc(e.time) + '</td><td>' + esc(e.name) + '</td><td class="num">' + fmt(e.krw) + '</td><td class="num">' + fmt(e.nt) + '</td><td class="num">' + fmt(e.profit) + '</td><td><button type="button" class="chip" data-del="' + i + '">刪</button></td></tr>';
+  });
+  lh += '<tr><td colspan="2"><b>合計</b></td><td class="num"><b>' + fmt(tk) + '</b></td><td class="num"><b>' + fmt(tn) + '</b></td><td class="num"><b>' + fmt(tp) + '</b></td><td></td></tr>';
+  $('ledger').innerHTML = lh;
+  if (document.activeElement !== $('ldKrw') && !$('ldKrw').value) $('ldKrw').placeholder = fmt(P.memKrw);
+}
+
+/* ---------- render all ---------- */
+function renderAll() {
+  renderHeader(); renderFx(); renderPay(); renderSrc(); renderMz();
+  saveP();
+}
+
+/* ---------- tabs ---------- */
+function setTab(t) {
+  P.tab = t;
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === t); });
+  Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function (s) { s.classList.toggle('on', s.id === 'tab-' + t); });
+  saveP();
+  if (t === 'map') setTimeout(renderMap, 30);
+}
+$('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTab(b.getAttribute('data-tab')); });
+
+/* ---------- events: public ---------- */
+$('memMinus').addEventListener('click', function () { P.memKrw = Math.max(UNIT, P.memKrw - UNIT); renderAll(); });
+$('memPlus').addEventListener('click', function () { P.memKrw += UNIT; renderAll(); });
+$('memChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.memKrw = +b.getAttribute('data-v'); renderAll(); } });
+$('grpNt').value = P.grpNt; $('grpKrw').value = P.grpKrw; $('botManual').value = P.botManual;
+$('grpNt').addEventListener('input', function () { P.grpNt = num(this.value); renderAll(); });
+$('grpKrw').addEventListener('input', function () { P.grpKrw = num(this.value); renderAll(); });
+$('botManual').addEventListener('input', function () { P.botManual = this.value; renderAll(); });
+$('copyQuote').addEventListener('click', function () { copyText(quoteText()); });
+$('spendKrw').addEventListener('input', function () { var v = num(this.value); if (v > 0) { P.spendKrw = v; renderPay(); saveP(); } });
+$('spendKrw').addEventListener('blur', function () { renderPay(); });
+$('spendChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.spendKrw = +b.getAttribute('data-v'); renderPay(); saveP(); } });
+$('cardCfg').addEventListener('input', function (e) {
+  var el = e.target, i = el.getAttribute('data-i'), k = el.getAttribute('data-k');
+  if (i == null) return;
+  P.pay[+i][k] = k === 'org' ? el.value : (isFinite(num(el.value)) ? num(el.value) : 0);
+  renderPay(); saveP();
+});
+$('cardCfg').addEventListener('change', function (e) { if (e.target.getAttribute('data-k') === 'org') { P.pay[+e.target.getAttribute('data-i')].org = e.target.value; renderPay(); saveP(); } });
+$('cardCfg').addEventListener('click', function (e) { if (e.target.id === 'payReset') { P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT)); renderCardCfg(); renderPay(); saveP(); } });
+$('placeSel').addEventListener('change', function () { P.place = this.value; saveP(); renderMap(); });
+$('typeChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var t = b.getAttribute('data-t'); P.types[t] = !P.types[t]; saveP(); renderMap(); } });
+$('sortSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.sort = b.getAttribute('data-s'); saveP(); renderMap(); } });
+$('reloadRates').addEventListener('click', function () { loadRates(true); });
+
+/* ---------- 維護專區: lock / unlock ---------- */
+var unlocked = false, idleTimer = null;
+var IDLE_MS = 3 * 60 * 1000;
+function b64u(buf) { var s = ''; var a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s); var a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; }
+function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+function sha(s) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)).then(b64u); }
+function webauthnOk() { return !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext); }
+
+function openMz() {
+  $('mz').classList.add('show'); $('mz').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  showGate();
+}
+function showGate() {
+  unlocked = false;
+  $('mzBody').classList.add('hidden'); $('gate').classList.remove('hidden');
+  $('gateErr').textContent = ''; $('pinIn').value = ''; $('pinIn2').value = '';
+  var first = !SEC.pinHash;
+  $('gateTitle').textContent = first ? '首次設定' : '解鎖';
+  $('gateMsg').textContent = first ? '請設定 4～6 位數密碼（備援用），設定後可綁定 Face ID。' : (SEC.credId ? '' : '尚未綁定 Face ID，請先用密碼解鎖，再於「安全設定」綁定。');
+  $('pinIn2').classList.toggle('hidden', !first);
+  $('pinBtn').textContent = first ? '設定密碼並進入' : '以密碼解鎖';
+  $('faceBtn').classList.toggle('hidden', first || !SEC.credId || !webauthnOk());
+}
+function lockMz() {
+  unlocked = false;
+  clearTimeout(idleTimer);
+  if ($('mz').classList.contains('show')) V.scroll = $('mz').scrollTop;
+  saveV();
+  $('mzBody').classList.add('hidden');
+  $('mz').classList.remove('show'); $('mz').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  // wipe sensitive text from DOM
+  ['checks', 'atmRank', 'ledger', 'costBreak'].forEach(function (id) { $(id).innerHTML = ''; });
+  ['kCost', 'kProf', 'kPct', 'kDeal', 'prVal', 'prNote'].forEach(function (id) { $(id).textContent = '—'; });
+}
+function enterMz() {
+  unlocked = true;
+  $('gate').classList.add('hidden'); $('mzBody').classList.remove('hidden');
+  renderMz();
+  setTimeout(function () { $('mz').scrollTop = V.scroll || 0; }, 20);
+  bumpIdle();
+}
+function bumpIdle() { clearTimeout(idleTimer); if (unlocked) idleTimer = setTimeout(lockMz, IDLE_MS); }
+function faceGet() {
+  if (!SEC.credId || !webauthnOk()) return Promise.reject(new Error('未綁定'));
+  return navigator.credentials.get({ publicKey: {
+    challenge: rnd(32), timeout: 60000, userVerification: 'required', rpId: location.hostname,
+    allowCredentials: [{ type: 'public-key', id: unb64u(SEC.credId), transports: ['internal', 'hybrid'] }]
+  } });
+}
+function faceRegister() {
+  if (!webauthnOk()) { toast('此瀏覽器不支援 Face ID 驗證'); return Promise.resolve(false); }
+  return navigator.credentials.create({ publicKey: {
+    challenge: rnd(32), rp: { name: 'KRW Tool', id: location.hostname },
+    user: { id: rnd(16), name: 'owner', displayName: 'Owner' },
+    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+    timeout: 60000, attestation: 'none'
+  } }).then(function (cred) {
+    SEC.credId = b64u(cred.rawId); saveSec(); toast('Face ID 已綁定'); return true;
+  }).catch(function (e) { toast('綁定未完成：' + (e && e.name ? e.name : e)); return false; });
+}
+$('mzOpen').addEventListener('click', function () {
+  openMz();
+  if (SEC.pinHash && SEC.credId && webauthnOk()) {
+    faceGet().then(enterMz).catch(function () { $('gateErr').textContent = 'Face ID 未通過，可再試或用密碼。'; });
+  }
+});
+$('faceBtn').addEventListener('click', function () {
+  faceGet().then(enterMz).catch(function () { $('gateErr').textContent = 'Face ID 未通過，可再試或用密碼。'; });
+});
+$('pinBtn').addEventListener('click', function () {
+  var a = $('pinIn').value.trim();
+  if (!/^\d{4,6}$/.test(a)) { $('gateErr').textContent = '請輸入 4～6 位數字'; return; }
+  if (!SEC.pinHash) {
+    if (a !== $('pinIn2').value.trim()) { $('gateErr').textContent = '兩次輸入不同'; return; }
+    SEC.pinSalt = b64u(rnd(16));
+    sha(SEC.pinSalt + a).then(function (h) {
+      SEC.pinHash = h; saveSec(); enterMz();
+    });
+    return;
+  }
+  sha(SEC.pinSalt + a).then(function (h) {
+    if (h === SEC.pinHash) enterMz(); else { $('gateErr').textContent = '密碼錯誤'; $('pinIn').value = ''; }
+  });
+});
+$('pinIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('pinBtn').click(); });
+$('mzLock').addEventListener('click', lockMz);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('mz').classList.contains('show')) lockMz(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden) lockMz(); else loadRates(false); });
+window.addEventListener('pagehide', lockMz);
+window.addEventListener('blur', function () { if ($('mz').classList.contains('show')) lockMz(); });
+['touchstart', 'click', 'input', 'scroll'].forEach(function (ev) { $('mz').addEventListener(ev, bumpIdle, { passive: true }); });
+$('mz').addEventListener('scroll', function () { if (unlocked) V.scroll = $('mz').scrollTop; }, { passive: true });
+
+/* ---------- events: 維護專區 ---------- */
+$('prMinus').addEventListener('click', function () { var p = price10k(); if (isFinite(p)) { P.price10k = ceil5(p) - 5; renderAll(); } });
+$('prPlus').addEventListener('click', function () { var p = price10k(); if (isFinite(p)) { P.price10k = floor5(p) + 5; renderAll(); } });
+$('prSuggest').addEventListener('click', function () { P.price10k = null; renderAll(); toast('已改為跟隨建議價'); });
+$('wdMinus').addEventListener('click', function () { V.wdKrw = Math.max(UNIT, V.wdKrw - UNIT); saveV(); renderMz(); });
+$('wdPlus').addEventListener('click', function () { V.wdKrw += UNIT; saveV(); renderMz(); });
+$('wdChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { V.wdKrw = +b.getAttribute('data-v'); saveV(); renderMz(); } });
+$('twCard').addEventListener('change', function () { V.twCard = this.value; V.twFix = null; V.twPct = null; saveV(); renderMz(); });
+$('twFix').addEventListener('input', function () { V.twFix = this.value === '' ? null : num(this.value); saveV(); renderMz(); });
+$('twPct').addEventListener('input', function () { V.twPct = this.value === '' ? null : num(this.value); saveV(); renderMz(); });
+$('krBank').addEventListener('change', function () { V.krBank = this.value; V.krFee = null; saveV(); renderMz(); });
+$('krFee').addEventListener('input', function () { V.krFee = this.value === '' ? null : num(this.value); saveV(); renderMz(); });
+$('orgSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { V.org = b.getAttribute('data-o'); saveV(); renderMz(); } });
+$('target').addEventListener('input', function () { V.target = num(this.value) || 0; saveV(); renderMz(); });
+$('ldAdd').addEventListener('click', function () {
+  var name = $('ldName').value.trim() || '未命名';
+  var k = num($('ldKrw').value); if (!(k > 0)) k = P.memKrw;
+  k = roundUnit(k);
+  var p = price10k(), mc = myCost();
+  if (!isFinite(p) || !mc) { toast('匯率未就緒'); return; }
+  var ntv = p * k / UNIT;
+  var d = new Date();
+  V.ledger.push({ time: (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), name: name, krw: k, nt: Math.round(ntv), profit: Math.round(ntv - mc.per10k * k / UNIT) });
+  $('ldName').value = ''; $('ldKrw').value = '';
+  saveV(); renderMz(); toast('已記錄');
+});
+$('ledger').addEventListener('click', function (e) {
+  var i = e.target.getAttribute('data-del');
+  if (i == null) return;
+  if (confirm('刪除這筆紀錄？')) { V.ledger.splice(+i, 1); saveV(); renderMz(); }
+});
+$('regFace').addEventListener('click', function () { faceRegister().then(renderMz); });
+$('faceHintBtn').addEventListener('click', function () { faceRegister().then(renderMz); });
+$('chgPin').addEventListener('click', function () {
+  var a = prompt('輸入新密碼（4～6 位數字）');
+  if (a == null) return;
+  if (!/^\d{4,6}$/.test(a)) { toast('格式不符'); return; }
+  SEC.pinSalt = b64u(rnd(16));
+  sha(SEC.pinSalt + a).then(function (h) { SEC.pinHash = h; saveSec(); toast('密碼已更新'); });
+});
+
+/* ---------- boot ---------- */
+try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; } } catch (e) {}
+renderCardCfg();
+renderFeeTable();
+setTab(P.tab || 'fx');
+renderAll();
+loadRates(false);
+loadAtm();
+setInterval(function () { if (!document.hidden) loadRates(false); }, 5 * 60 * 1000);
+})();
+</script>
+</body>
+</html>

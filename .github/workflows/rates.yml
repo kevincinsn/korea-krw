@@ -1,0 +1,42 @@
+name: rates
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rates
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+      - name: Check out rates branch
+        run: |
+          git clone --depth 1 --branch rates "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
+            || (mkdir out && cd out && git init -b rates && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python main/scripts/fetch_rates.py out/rates.json
+      - name: Commit
+        run: |
+          # Keep the rates branch at a single commit so it never grows.
+          cd out
+          rm -rf .git
+          git init -q -b rates
+          git config user.name "rates-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rates.json
+          git commit -q -m "rates $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rates
