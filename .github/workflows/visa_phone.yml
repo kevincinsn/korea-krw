@@ -14,36 +14,61 @@ jobs:
     steps:
       - name: Parse and validate
         env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           RAW: ${{ github.event.client_payload.raw }}
           DATE: ${{ github.event.client_payload.date }}
           RATE: ${{ github.event.client_payload.rate }}
           UPDATED: ${{ github.event.client_payload.updated }}
+          MC_RATE: ${{ github.event.client_payload.mc_rate }}
+          MC_DATE: ${{ github.event.client_payload.mc_date }}
         run: |
           mkdir out
+          # keep the last good values of a source the phone could not read this time
+          curl -sf -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw"             "https://api.github.com/repos/$REPO/contents/visa.json?ref=visa" -o prev.json || echo '{}' > prev.json
           python3 - <<'PY'
           import json, os, datetime as dt, re, sys
-          raw, date = os.environ.get("RAW", ""), os.environ.get("DATE", "").strip()
+          E = lambda k: (os.environ.get(k) or "").strip()
+          num = lambda v: float(str(v).replace(",", "."))
           try:
-              if raw:
-                  ov = json.loads(raw)["originalValues"]
-                  rate, updated = ov["fxRateVisa"], ov["lastUpdatedVisaRate"]
-              else:  # the Shortcut sends the two values it picked from Visa's reply
-                  rate, updated = os.environ["RATE"], os.environ["UPDATED"]
-              twd_per_krw = float(str(rate).replace(",", "."))   # reply is KRW -> TWD: TWD per 1 KRW
-              upd = dt.datetime.fromtimestamp(int(float(str(updated).replace(",", "."))), dt.timezone.utc)
-          except Exception as e:
-              sys.exit(f"bad Visa reply: {e}: {raw[:200]}")
-          if not (1 / 80 < twd_per_krw < 1 / 20):
-              sys.exit(f"rate out of range: {twd_per_krw}")
-          if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", date):
-              date = upd.strftime("%m/%d/%Y")
+              prev = json.load(open("prev.json"))
+          except Exception:
+              prev = {}
           now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-          out = {"saved_at": now, "visa": {
-              "ok": True, "twd_per_krw": twd_per_krw, "krw_per_twd": 1 / twd_per_krw,
-              "rate_date": date, "rate_time": upd.isoformat(timespec="seconds"),
-              "via": "iphone", "note": "Visa 官方公告（iPhone 捷徑每日自動讀取）"}}
+          out = {"saved_at": now, "visa": prev.get("visa"), "mastercard": prev.get("mastercard")}
+          got = []
+          # Visa: reply is KRW -> TWD, i.e. TWD per 1 KRW
+          try:
+              if E("RAW"):
+                  ov = json.loads(E("RAW"))["originalValues"]
+                  rate, updated = ov["fxRateVisa"], ov["lastUpdatedVisaRate"]
+              else:
+                  rate, updated = E("RATE"), E("UPDATED")
+              if rate:
+                  r = num(rate)
+                  assert 1 / 80 < r < 1 / 20, f"visa rate out of range {r}"
+                  upd = dt.datetime.fromtimestamp(int(num(updated)), dt.timezone.utc)
+                  date = E("DATE") if re.fullmatch(r"\d{2}/\d{2}/\d{4}", E("DATE")) else upd.strftime("%m/%d/%Y")
+                  out["visa"] = {"ok": True, "twd_per_krw": r, "krw_per_twd": 1 / r, "rate_date": date,
+                                 "rate_time": upd.isoformat(timespec="seconds"), "checked_at": now, "via": "iphone"}
+                  got.append("visa")
+          except Exception as e:
+              print("visa skipped:", e)
+          # Mastercard: conversionRate for KRW spend billed in TWD = TWD per 1 KRW
+          try:
+              if E("MC_RATE"):
+                  r = num(E("MC_RATE"))
+                  assert 1 / 80 < r < 1 / 20, f"mc rate out of range {r}"
+                  out["mastercard"] = {"ok": True, "twd_per_krw": r, "krw_per_twd": 1 / r, "rate_date": E("MC_DATE"),
+                                       "checked_at": now, "via": "iphone"}
+                  got.append("mastercard")
+          except Exception as e:
+              print("mastercard skipped:", e)
+          if not got:
+              sys.exit("nothing usable in this request")
+          out = {k: v for k, v in out.items() if v}
           json.dump(out, open("out/visa.json", "w"), ensure_ascii=False, indent=1)
-          print(out)
+          print("saved", got, out)
           PY
       - name: Push to visa branch
         run: |

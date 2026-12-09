@@ -513,11 +513,13 @@ function loadRates(manual, quiet) {
   }).then(function (j) {
     // Visa 官方公告：GitHub 伺服器被擋時，改用 iPhone 捷徑每日讀取後寫入的 visa.json
     return fetch(VISA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) {
-      var own = j.sources.visa;
-      if (v && v.visa && v.visa.ok && v.visa.twd_per_krw && !(own && own.ok)) {
-        var age = (Date.now() - Date.parse(v.saved_at || 0)) / 3600000;
-        if (age < 72) j.sources.visa = Object.assign({}, v.visa, { ok: age < 36 });
-      }
+      // phone-read official figures (iPhone Shortcut): used when the server could not read the source
+      [['visa', 'visa'], ['mastercard', 'mastercard']].forEach(function (k) {
+        var x = v && v[k[0]], own = j.sources[k[1]];
+        if (!x || !x.ok || !x.twd_per_krw || (own && own.ok)) return;
+        var age = (Date.now() - Date.parse(x.checked_at || v.saved_at || 0)) / 3600000;
+        if (age < 72) j.sources[k[1]] = Object.assign({}, x, { ok: age < 36 });
+      });
       return j;
     });
   }).then(function (j) {
@@ -556,7 +558,8 @@ function renderHeader() {
     if (isFinite(r) && (!manualOrg(name) || src.ok)) {
       $(dotId).className = 'dot ' + srcState(src);
       $(valId).textContent = '1台幣≈' + fmt(krwPer(r), 2) + '韓元';
-      $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') + (src.via === 'iphone' ? '（手機每日自動）' : '') : '報價日 ' + (src.rate_date || '')) + (src.ok ? '' : '（舊資料）');
+      var phone = src.via === 'iphone' ? '（手機查詢 ' + ago(src.checked_at) + '）' : '';
+      $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') : 'Mastercard 官方｜報價日 ' + (src.rate_date || '')) + phone + (src.ok ? '' : '（舊資料）');
     } else if (manualOrg(name)) {
       var mo = manualOrg(name);
       $(dotId).className = 'dot ok';
