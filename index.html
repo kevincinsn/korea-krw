@@ -497,6 +497,53 @@ function hms(d) { return [d.getHours(), d.getMinutes(), d.getSeconds()].map(func
 function flash(ids) {
   ids.forEach(function (id) { var el = $(id); if (!el) return; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
 }
+/* ---------- 官方匯率：iPhone 捷徑查詢後帶入（網址 #d=…） ---------- */
+var PHONE_KEY = 'krwtool.phone.v1';
+function phoneRates() { try { return JSON.parse(localStorage.getItem(PHONE_KEY)) || {}; } catch (e) { return {}; } }
+// pull every balanced {...} JSON object out of a text
+function jsonObjects(t) {
+  var out = [], depth = 0, start = -1, inStr = false, esc = false;
+  for (var i = 0; i < t.length; i++) {
+    var c = t[i];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') { if (depth) inStr = true; continue; }
+    if (c === '{') { if (!depth) start = i; depth++; }
+    else if (c === '}' && depth) { depth--; if (!depth) { try { out.push(JSON.parse(t.slice(start, i + 1))); } catch (e) {} } }
+  }
+  return out;
+}
+function takePhoneHash() {
+  var h = location.hash || '';
+  if (h.indexOf('#d=') !== 0) return;
+  var txt = '';
+  try { txt = decodeURIComponent(h.slice(3).replace(/\+/g, ' ')); } catch (e) { txt = h.slice(3); }
+  history.replaceState(null, '', location.pathname + location.search);
+  var now = new Date().toISOString(), ph = phoneRates(), got = [];
+  jsonObjects(txt).forEach(function (o) {
+    var ov = o && o.originalValues, d = o && o.data;
+    // Visa: reply for KRW spend billed in TWD
+    if (ov && ov.fromCurrency === 'KRW' && ov.toCurrency === 'TWD') {
+      var r = parseFloat(ov.fxRateVisa);
+      if (r > 1 / 80 && r < 1 / 20) {
+        var up = new Date(parseInt(ov.lastUpdatedVisaRate, 10) * 1000);
+        var ad = new Date(parseInt(ov.asOfDate, 10) * 1000);
+        ph.visa = { ok: true, twd_per_krw: r, krw_per_twd: 1 / r, rate_time: isFinite(up) ? up.toISOString() : null,
+          rate_date: isFinite(ad) ? ad.toISOString().slice(0, 10) : '', checked_at: now, via: 'iphone' };
+        got.push('Visa');
+      }
+    }
+    // Mastercard: KRW transaction billed in TWD
+    if (d && d.transCurr === 'KRW' && d.crdhldBillCurr === 'TWD') {
+      var m = parseFloat(d.conversionRate);
+      if (m > 1 / 80 && m < 1 / 20) {
+        ph.mastercard = { ok: true, twd_per_krw: m, krw_per_twd: 1 / m, rate_date: d.fxDate || '', checked_at: now, via: 'iphone' };
+        got.push('Mastercard');
+      }
+    }
+  });
+  try { localStorage.setItem(PHONE_KEY, JSON.stringify(ph)); } catch (e) {}
+  setTimeout(function () { toast(got.length ? '已帶入官方匯率：' + got.join('、') : '這次官網沒有回傳可用的匯率'); }, 800);
+}
 function loadRates(manual, quiet) {
   if (!quiet) $('hFetch').textContent = '讀取匯率中…';
   fetch(RATES_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
@@ -514,8 +561,10 @@ function loadRates(manual, quiet) {
     // Visa 官方公告：GitHub 伺服器被擋時，改用 iPhone 捷徑每日讀取後寫入的 visa.json
     return fetch(VISA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) {
       // phone-read official figures (iPhone Shortcut): used when the server could not read the source
+      var ph = phoneRates();
       [['visa', 'visa'], ['mastercard', 'mastercard']].forEach(function (k) {
-        var x = v && v[k[0]], own = j.sources[k[1]];
+        var x = v && v[k[0]], own = j.sources[k[1]], loc = ph[k[0]];
+        if (loc && (!x || Date.parse(loc.checked_at) > Date.parse(x.checked_at || v.saved_at || 0))) x = loc;
         if (!x || !x.ok || !x.twd_per_krw || (own && own.ok)) return;
         var age = (Date.now() - Date.parse(x.checked_at || v.saved_at || 0)) / 3600000;
         if (age < 72) j.sources[k[1]] = Object.assign({}, x, { ok: age < 36 });
@@ -1272,6 +1321,7 @@ window.addEventListener('storage', function (e) {
 });
 /* ---------- boot ---------- */
 try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; R.mid = cached.sources.mid; } } catch (e) {}
+takePhoneHash();
 renderCardCfg();
 renderFeeTable();
 setTab(P.tab || 'fx');
