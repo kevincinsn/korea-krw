@@ -69,7 +69,31 @@ table.rank td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabul
 .rk.r1{background:#ffd95a}.rk.r2{background:#dfe4ec}.rk.r3{background:#f0c9a0}
 .tag{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin:1px 2px 1px 0;background:#eef1f6;color:#3b4660}
 .tag.bank{background:#e5efff;color:#1d4fb8}.tag.atm{background:#e8f7ef;color:#11744d}.tag.cvs{background:#fff3df;color:#9a5a00}.tag.fx{background:#f6e9ff;color:#7a2bb0}.tag.kiosk{background:#ffe9ef;color:#b0234e}
-#map{height:330px;border-radius:14px;border:1px solid var(--line);z-index:1}
+#map{height:300px;border-radius:14px;border:1px solid var(--line);z-index:1}
+.daybar{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 2px 10px;scrollbar-width:none}
+.daybar::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-height:40px;border:1.5px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.pill.on{background:var(--c);color:#fff}
+.daycard{background:linear-gradient(160deg,#0f1b33,#22396b);color:#fff;border:0}
+.daycard .dd{font-weight:800;font-size:16px;color:var(--gold)}
+.daycard .route{margin:8px 0;line-height:2}
+.daycard .rt{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;white-space:nowrap}
+.daycard .rt i{font-style:normal;display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--c);margin-right:4px;font-size:12px;font-weight:800}
+.daycard .arr{margin:0 4px;color:#9fb0d4}
+.daycard .meal,.daycard .cash{font-size:13px;color:#dfe5f2;margin-top:4px}
+.mk{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.mk.stop{width:28px;height:28px;color:#fff;font-weight:800;font-size:14px}
+.maplegend{background:rgba(255,255,255,.92);border-radius:10px;padding:4px 7px;font-size:10px;line-height:1.7;box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.maplegend .mk{display:inline-flex;width:15px;height:15px;font-size:9px;margin-right:4px;vertical-align:middle;border-width:1px}
+.ck{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;min-height:36px}
+.ck input{width:20px;height:20px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px;transition:box-shadow .2s,border-color .2s}
+.pcard.hl{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,197,66,.45)}
+.pcard .nm{font-weight:800;font-size:15px}
+.pcard .right{text-align:right;font-size:13px;white-space:nowrap;padding-left:8px}
+.pbtns{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:8px}
+.pbtns button,.pbtns a{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none;text-align:center;padding:0 4px}
+html,body{overflow-x:hidden}
 .poi{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}
 .poi:first-child{border-top:0}
 .poi .nm{font-weight:700}
@@ -220,27 +244,25 @@ a.lnk:first-of-type{border-top:0}
 
   <!-- ===== 提款地圖 ===== -->
   <section class="tab" id="tab-map">
-    <div class="card">
-      <h2>🗺️ 行程地點周邊提款</h2>
-      <label class="f">選擇行程地點（以地點為中心，半徑 800 公尺）</label>
-      <select class="inp sm" id="placeSel"></select>
-      <div class="chips" id="typeChips"></div>
-      <div class="row" style="margin-top:8px"><span class="muted">排序</span>
-        <div class="seg" id="sortSeg">
-          <button type="button" data-s="dist" class="on">距離近→遠</button>
-          <button type="button" data-s="fee">手續費低→高</button>
-        </div>
-      </div>
-    </div>
+    <div class="daybar" id="dayBar"></div>
+    <div class="card daycard" id="dayCard"></div>
     <div class="card" style="padding:8px">
       <div id="map"></div>
-      <div class="legend" style="margin:8px 4px 0">
-        <span><i style="background:#1d4fb8"></i>銀行分行</span><span><i style="background:#11744d"></i>銀行 ATM</span><span><i style="background:#e08a00"></i>超商 ATM</span><span><i style="background:#7a2bb0"></i>換錢所／換匯機</span>
-      </div>
+      <div class="note" style="margin:6px 4px 0">編號圓點＝當天活動地點（依行程順序以虛線連接），淡色圈＝800 公尺範圍。點標記會開名稱並捲到下方卡片；點卡片地圖會移過去。</div>
     </div>
     <div class="card">
-      <div class="row between"><h2 style="margin:0" id="poiTitle">—</h2><span class="muted" id="poiCount"></span></div>
-      <div id="poiList"></div>
+      <input class="inp sm" id="poiSearch" type="search" placeholder="搜尋：銀行名、韓文、GS25、換錢…" autocomplete="off">
+      <label class="ck"><input type="checkbox" id="onlyBank"> 只看銀行直營（分行／銀行 ATM）</label>
+      <div class="seg" id="sortSeg" style="margin-top:8px">
+        <button type="button" data-s="dist" class="on">距離近→遠</button>
+        <button type="button" data-s="fee">手續費低→高</button>
+      </div>
+      <div class="chips" id="typeChips"></div>
+    </div>
+    <div class="row between" style="padding:0 4px 6px"><b id="poiTitle">—</b><span class="muted" id="poiCount"></span></div>
+    <div id="poiList"></div>
+    <div class="card">
+      <div id="naverBox"></div>
       <div class="note">地點資料：© OpenStreetMap 貢獻者（ODbL）。OpenStreetMap 在韓國並非每家分行都有登錄（例如 BNK 釜山銀行多數未登錄），找不到時請用上方 NAVER 搜尋。超商內 ATM 多由 ATM 業者營運，不一定接受外國卡。儲蓄銀行、新村金庫、信協一般不收外國卡。</div>
     </div>
     <div class="card">
@@ -439,7 +461,7 @@ function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch 
 
 var P = load(PUB_KEY, {
   tab: 'fx', memKrw: 100000, grpNt: 10094, grpKrw: 370000, botManual: '', price10k: null,
-  spendKrw: 100000, pay: null, place: 'hotel', sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
+  spendKrw: 100000, pay: null, day: 'pus', onlyBank: false, sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
 });
 if (!Array.isArray(P.pay) || P.pay.length !== PAY_DEFAULT.length) P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT));
 var V = load(PRV_KEY, {
@@ -678,46 +700,125 @@ function renderCardCfg() {
 }
 
 /* ---------- 提款地圖 ---------- */
-var ATM = null, map = null, layer = null, circle = null;
+var ATM = null, map = null, layer = null, markers = {};
 var TYPE_LABEL = { bank: '銀行分行', atm: '銀行 ATM', cvs: '超商 ATM', fx: '換錢所／換匯機' };
 var TYPE_COLOR = { bank: '#1d4fb8', atm: '#11744d', cvs: '#e08a00', fx: '#7a2bb0' };
+var TYPE_ICON = { bank: '🏦', atm: '🏧', cvs: '🏪', fx: '💱' };
+var NON_DIRECT = { SAV: 1, MG: 1, CU: 1, KDB: 1, OTHER: 1 };
+var DAYS = [
+  { id: 'pus', label: '12/24 機場', color: '#c62f2f', date: '12/24（四）06:10 抵達', route: ['pus'],
+    meals: '—', cash: '第一站補給：入境大廳 BNK 釜山銀行（繁中）、新韓銀行（簡中）Global ATM，24 小時。先領當天＋明天用量。' },
+  { id: 'hotel', label: '龜浦飯店', color: '#8a5a00', date: '12/24～12/28 四晚連住', route: ['hotel'],
+    meals: '早餐：飯店', cash: '往南約 6～7 分到龜浦站一帶；往北約 8～9 分到德川站圓環（KB、BNK、新韓）。周邊 1 公里內沒有收台幣的換錢所。' },
+  { id: 'd1', label: '12/24 慶州', color: '#d6336c', date: 'Day 1｜12/24（四）慶州', route: ['bulguksa', 'woljeong', 'cheomseong', 'hwangni'],
+    meals: '早：紫菜飯捲＋香蕉牛奶｜午：慶州南瓜鴨｜晚：皇理團路自理', cash: '古蹟區幾乎沒有銀行 ATM；皇理團路一帶有 NH 農協與 KB 國民。' },
+  { id: 'd2', label: '12/25 大邱', color: '#2b8a3e', date: 'Day 2｜12/25（五）大邱', route: ['eworld', 'cheongna', 'dongseong'],
+    meals: '早：飯店｜午：樂園自理｜晚：大邱燉排骨', cash: '聖誕節銀行臨櫃休息，ATM 照常；東城路有 KB、新韓及換錢所。' },
+  { id: 'd3', label: '12/26 海線', color: '#1971c2', date: 'Day 3｜12/26（六）釜山海線', route: ['mipo', 'cheongsapo', 'yonggung', 'lotte'],
+    meals: '早：飯店｜午：豬肉湯飯｜晚：烤五花', cash: '刷卡＋退稅主戰場（樂天 Outlet），結帳一律選韓元；寺區攤販多收現金。' },
+  { id: 'd4', label: '12/27 市區', color: '#e8590c', date: 'Day 4｜12/27（日）釜山市區', route: ['gamcheon', 'history', 'yongdusan', 'gukje', 'biff'],
+    meals: '早：飯店｜午：人蔘雞湯｜晚：南浦洞自理', cash: '現金需求最高的一天；南浦洞一帶銀行 ATM 與換錢所集中，週日 ATM 照常。' },
+  { id: 'd5', label: '12/28 回程', color: '#7048e8', date: 'Day 5｜12/28（一）21:50 返台', route: ['jangnim', 'haenyeo', 'gaya', 'pus'],
+    meals: '早：飯店｜午：海女現撈海鮮＋拉麵｜晚：伽倻園區套餐', cash: '郊區 ATM 少、海女村多收現金，前一天先領齊；機場出境大廳有 BNK ATM。' },
+  { id: 'all', label: '全部', color: '#14213d', date: '全行程 12/24～12/28', route: [], meals: '', cash: '依日期分色顯示所有活動地點。' }
+];
+function placeById(id) { return ATM ? ATM.places.filter(function (x) { return x.id === id; })[0] : null; }
+function dayById(id) { return DAYS.filter(function (d) { return d.id === id; })[0] || DAYS[0]; }
 function feeOf(p) {
   if (p.t === 'fx') return null;
   if (p.t === 'cvs') return BANKS.CVS.fee;
   var b = BANKS[p.bank] || BANKS.OTHER;
   return b.fee;
 }
+function poiKey(p) { return p.osm || (p.lat.toFixed(5) + ',' + p.lon.toFixed(5)); }
+function hav(a, b, c, d) {
+  var R = 6371000, p1 = a * Math.PI / 180, p2 = c * Math.PI / 180, dp = p2 - p1, dl = (d - b) * Math.PI / 180;
+  var h = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+  return Math.round(2 * R * Math.asin(Math.sqrt(h)));
+}
+// activity points of the selected day, each with its day colour
+function dayStops() {
+  var d = dayById(P.day), out = [];
+  var days = d.id === 'all' ? DAYS.filter(function (x) { return x.id !== 'all'; }) : [d];
+  var seen = {};
+  days.forEach(function (dd) {
+    dd.route.forEach(function (pid, i) {
+      var pl = placeById(pid);
+      if (!pl) return;
+      if (d.id === 'all' && seen[pid]) return;
+      seen[pid] = 1;
+      out.push({ pl: pl, n: i + 1, color: dd.color, day: dd });
+    });
+  });
+  return out;
+}
+// POIs around the day's stops, deduped, each tied to its nearest stop
+function dayPois(stops) {
+  var byKey = {};
+  stops.forEach(function (s) {
+    (s.pl.pois || []).forEach(function (p) {
+      var k = poiKey(p);
+      var d = hav(s.pl.lat, s.pl.lon, p.lat, p.lon);
+      if (!byKey[k] || d < byKey[k].d) byKey[k] = Object.assign({}, p, { d: d, stop: s, key: k });
+    });
+  });
+  return Object.keys(byKey).map(function (k) { return byKey[k]; });
+}
+function poiTitle(p) { var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER; return p.zh || p.name || p.ko || (p.t === 'fx' ? '換錢所' : b.zh); }
+function poiKo(p) { var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER; return p.ko || p.name || (p.chain ? p.chain : b.ko) || ''; }
 function loadAtm() {
   fetch(ATM_URL, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
     ATM = j;
-    var sel = $('placeSel');
-    var groups = {};
-    j.places.forEach(function (pl) { (groups[pl.day] = groups[pl.day] || []).push(pl); });
-    var h = '';
-    Object.keys(groups).forEach(function (d) {
-      h += '<optgroup label="' + esc(d) + '">';
-      groups[d].forEach(function (pl) { h += '<option value="' + esc(pl.id) + '">' + esc(pl.zh) + '</option>'; });
-      h += '</optgroup>';
-    });
-    sel.innerHTML = h;
-    if (!j.places.some(function (x) { return x.id === P.place; })) P.place = j.places[0].id;
-    sel.value = P.place;
     renderMap();
   }).catch(function () { $('poiList').textContent = '地點資料讀取失敗'; });
 }
 function initMap() {
   if (map || typeof L === 'undefined') return;
-  map = L.map('map', { zoomControl: true, attributionControl: true });
+  map = L.map('map', { zoomControl: true, attributionControl: true, tap: true });
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
   layer = L.layerGroup().addTo(map);
+  var legend = L.control({ position: 'topright' });
+  legend.onAdd = function () {
+    var div = L.DomUtil.create('div', 'maplegend');
+    div.innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<div><span class="mk" style="background:' + TYPE_COLOR[t] + '">' + TYPE_ICON[t] + '</span>' + TYPE_LABEL[t] + '</div>'; }).join('') +
+      '<div><span class="mk stop" style="background:#c62f2f">1</span>活動地點</div>';
+    return div;
+  };
+  legend.addTo(map);
+}
+function renderDayBar() {
+  $('dayBar').innerHTML = DAYS.map(function (d) { return '<button type="button" class="pill' + (P.day === d.id ? ' on' : '') + '" data-d="' + d.id + '" style="--c:' + d.color + '">' + d.label + '</button>'; }).join('');
+  var on = $('dayBar').querySelector('.on');
+  if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function renderDayCard(stops) {
+  var d = dayById(P.day);
+  var route = d.id === 'all' ? DAYS.filter(function (x) { return x.id !== 'all'; }).map(function (x) { return '<span class="rt" style="--c:' + x.color + '"><i>●</i>' + esc(x.label) + '</span>'; }).join(' ')
+    : stops.map(function (s) { return '<span class="rt" style="--c:' + d.color + '"><i>' + s.n + '</i>' + esc(s.pl.zh) + '</span>'; }).join('<span class="arr">→</span>');
+  $('dayCard').innerHTML = '<div class="dd">' + esc(d.date) + '</div><div class="route">' + route + '</div>' +
+    (d.meals ? '<div class="meal">🍽 ' + esc(d.meals) + '</div>' : '') +
+    '<div class="cash">💴 ' + esc(d.cash) + '</div>';
 }
 function renderMap() {
   if (!ATM) return;
-  var pl = ATM.places.filter(function (x) { return x.id === P.place; })[0];
-  if (!pl) return;
-  $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_LABEL[t] + '</button>'; }).join('');
+  if (!dayById(P.day) || DAYS.every(function (d) { return d.id !== P.day; })) P.day = 'pus';
+  renderDayBar();
+  var stops = dayStops();
+  renderDayCard(stops);
   Array.prototype.forEach.call(document.querySelectorAll('#sortSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === P.sort); });
-  var list = (pl.pois || []).filter(function (p) { return P.types[p.t]; });
+  $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_ICON[t] + ' ' + TYPE_LABEL[t] + '</button>'; }).join('');
+  $('onlyBank').checked = !!P.onlyBank;
+  var q = ($('poiSearch').value || '').trim().toLowerCase();
+  var list = dayPois(stops).filter(function (p) {
+    if (!P.types[p.t]) return false;
+    if (P.onlyBank && (!(p.t === 'bank' || p.t === 'atm') || NON_DIRECT[p.bank])) return false;
+    if (q) {
+      var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER;
+      var hay = [poiTitle(p), p.name, p.ko, p.en, p.chain, b.zh, b.ko, TYPE_LABEL[p.t], p.stop.pl.zh].join(' ').toLowerCase();
+      if (hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  });
   list.sort(function (a, b) {
     if (P.sort === 'fee') {
       var fa = feeOf(a), fb = feeOf(b);
@@ -727,47 +828,71 @@ function renderMap() {
     }
     return a.d - b.d;
   });
-  $('poiTitle').textContent = pl.zh;
+  var d = dayById(P.day);
+  $('poiTitle').textContent = d.label + ' 周邊提款點';
   $('poiCount').textContent = list.length + ' 處';
   var h = '';
-  if (pl.note) h += '<div class="infobox" style="margin:0 0 8px">' + esc(pl.note) + '</div>';
-  h += '<div class="links" style="margin:0 0 8px;font-size:13px"><span class="muted">NAVER 以此地點為中心搜尋：</span><br>' +
-    [['ATM', 'ATM'], ['글로벌ATM', 'Global ATM'], ['BNK부산은행', 'BNK釜山'], ['KB국민은행', 'KB國民'], ['환전소', '換錢所']].map(function (q) {
-      return '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(q[0]) + '?c=' + pl.lon + ',' + pl.lat + ',16,0,0,0,dh">' + q[1] + '</a>';
-    }).join('') + '</div>';
-  if (!list.length) h += '<div class="muted">800 公尺內 OpenStreetMap 沒有登錄這類地點。</div>';
+  if (!list.length) h = '<div class="card muted">沒有符合的地點（OpenStreetMap 800 公尺內未登錄）。請用下方 NAVER 搜尋。</div>';
   list.forEach(function (p) {
     var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER;
     var fee = feeOf(p);
-    var title = p.zh || p.name || p.ko || b.zh;
-    var sub = [p.ko && p.ko !== title ? p.ko : '', p.en || ''].filter(Boolean).join(' / ');
+    var title = poiTitle(p), ko = poiKo(p);
     var feeTxt = p.t === 'fx' ? '依現場牌價' : (fee != null ? '約 ' + won(fee) : '手續費未知');
-    var warn = (p.t !== 'fx' && p.t !== 'cvs' && b.global === false) ? '<span class="tag" style="background:#fff0f0;color:#b02323">外國卡多半不可用</span>' : '';
-    var nameForLink = encodeURIComponent(p.ko || p.name || b.ko || title);
-    h += '<div class="poi"><div><div class="nm">' + esc(title) + '</div>' +
-      '<div><span class="tag ' + p.t + '">' + TYPE_LABEL[p.t] + '</span>' + (p.t !== 'fx' && p.t !== 'cvs' ? '<span class="tag">' + esc(b.zh) + '</span>' : '') + (b.ui ? '<span class="tag">' + esc(b.ui) + '介面</span>' : '') + warn + '</div>' +
-      (sub ? '<div class="muted" style="font-size:12px">' + esc(sub) + '</div>' : '') +
-      '<div class="links"><a target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + nameForLink + ',' + p.lat + ',' + p.lon + '">Kakao</a>' +
-      '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + nameForLink + '?c=' + p.lon + ',' + p.lat + ',17,0,0,0,dh">NAVER</a>' +
-      '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google</a></div></div>' +
-      '<div class="right"><b>' + fmt(p.d) + ' m</b><div class="muted">步行約 ' + Math.max(1, Math.round(p.d / 70)) + ' 分</div><div>' + feeTxt + '</div></div></div>';
+    var ui = b.ui ? b.ui + '介面' : (p.t === 'fx' ? '' : '介面未知');
+    var warn = (p.t === 'bank' || p.t === 'atm') && b.global === false ? '<span class="tag" style="background:#fff0f0;color:#b02323">外國卡多半不可用</span>' : '';
+    var walk = Math.max(1, Math.round(p.d / 70));
+    h += '<div class="pcard" id="pc-' + esc(p.key) + '" data-k="' + esc(p.key) + '">' +
+      '<div class="row between" style="align-items:flex-start"><div><div class="nm">' + TYPE_ICON[p.t] + ' ' + esc(title) + '</div>' +
+      (ko && ko !== title ? '<div class="muted" style="font-size:13px">' + esc(ko) + '</div>' : '') + '</div>' +
+      '<div class="right"><b>' + fmt(p.d) + ' m</b><div class="muted">步行約 ' + walk + ' 分</div></div></div>' +
+      '<div style="margin-top:4px"><span class="tag ' + p.t + '">' + TYPE_LABEL[p.t] + '</span>' + ((p.t === 'bank' || p.t === 'atm') ? '<span class="tag">' + esc(b.zh) + '</span>' : '') + (ui ? '<span class="tag">' + ui + '</span>' : '') + warn + '</div>' +
+      '<div class="muted" style="font-size:13px;margin-top:2px">📍 近「' + esc(p.stop.pl.zh) + '」｜手續費 ' + feeTxt + (p.t !== 'fx' ? '（參考值，以 ATM 畫面為準）' : '') + '</div>' +
+      '<div class="pbtns"><button type="button" data-copy="' + esc(ko || title) + '">複製韓文貼 NAVER</button>' +
+      '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google 地圖</a>' +
+      '<a target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + encodeURIComponent(ko || title) + ',' + p.lat + ',' + p.lon + '">Kakao</a></div></div>';
   });
   $('poiList').innerHTML = h;
+  // NAVER nearby search around each stop
+  $('naverBox').innerHTML = '<b>NAVER 以活動地點為中心搜尋</b>' + stops.map(function (s) {
+    return '<div class="links" style="margin-top:6px"><span class="muted">' + esc(s.pl.zh) + '：</span>' +
+      [['ATM', 'ATM'], ['BNK부산은행', 'BNK'], ['KB국민은행', 'KB'], ['환전소', '換錢所']].map(function (x) {
+        return '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(x[0]) + '?c=' + s.pl.lon + ',' + s.pl.lat + ',16,0,0,0,dh">' + x[1] + '</a>';
+      }).join('') + '</div>';
+  }).join('');
+
   if (!$('tab-map').classList.contains('on')) return;
   initMap();
   if (!map) return;
   map.invalidateSize();
   layer.clearLayers();
-  L.circle([pl.lat, pl.lon], { radius: 800, color: '#14213d', weight: 1, fillOpacity: 0.04 }).addTo(layer);
-  L.circleMarker([pl.lat, pl.lon], { radius: 9, color: '#fff', weight: 3, fillColor: '#c62f2f', fillOpacity: 1 }).bindPopup('<b>' + esc(pl.zh) + '</b><br>' + esc(pl.ko)).addTo(layer);
-  list.forEach(function (p) {
-    var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER;
-    var fee = feeOf(p);
-    L.circleMarker([p.lat, p.lon], { radius: 7, color: '#fff', weight: 2, fillColor: TYPE_COLOR[p.t], fillOpacity: 0.95 })
-      .bindPopup('<b>' + esc(p.zh || p.name || b.zh) + '</b><br>' + TYPE_LABEL[p.t] + '｜' + fmt(p.d) + ' m' + (fee != null ? '<br>手續費約 ' + won(fee) : ''))
-      .addTo(layer);
+  markers = {};
+  var pts = [];
+  // route lines (per day, in order)
+  var lines = {};
+  stops.forEach(function (s) { (lines[s.day.id] = lines[s.day.id] || { c: s.color, ll: [] }).ll.push([s.pl.lat, s.pl.lon]); });
+  Object.keys(lines).forEach(function (k) { if (lines[k].ll.length > 1) L.polyline(lines[k].ll, { color: lines[k].c, weight: 3, dashArray: '6 8', opacity: 0.8 }).addTo(layer); });
+  stops.forEach(function (s) {
+    L.circle([s.pl.lat, s.pl.lon], { radius: 800, color: s.color, weight: 1, fillOpacity: 0.05, interactive: false }).addTo(layer);
+    var ic = L.divIcon({ className: '', html: '<div class="mk stop" style="background:' + s.color + '">' + (d.id === 'all' ? '•' : s.n) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+    L.marker([s.pl.lat, s.pl.lon], { icon: ic, zIndexOffset: 1000 }).bindPopup('<b>' + (d.id === 'all' ? esc(s.day.label) + '｜' : s.n + '. ') + esc(s.pl.zh) + '</b><br>' + esc(s.pl.ko)).addTo(layer);
+    pts.push([s.pl.lat, s.pl.lon]);
   });
-  map.setView([pl.lat, pl.lon], 15);
+  list.forEach(function (p) {
+    var fee = feeOf(p);
+    var ic = L.divIcon({ className: '', html: '<div class="mk" style="background:' + TYPE_COLOR[p.t] + '">' + TYPE_ICON[p.t] + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] });
+    var m = L.marker([p.lat, p.lon], { icon: ic })
+      .bindPopup('<b>' + esc(poiTitle(p)) + '</b><br>' + TYPE_LABEL[p.t] + '｜' + fmt(p.d) + ' m' + (fee != null ? '<br>手續費約 ' + won(fee) : ''))
+      .addTo(layer);
+    m.on('click', function () { focusCard(p.key); });
+    markers[p.key] = m;
+  });
+  if (pts.length === 1) map.setView(pts[0], 15);
+  else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
+}
+function focusCard(k) {
+  Array.prototype.forEach.call(document.querySelectorAll('.pcard.hl'), function (e) { e.classList.remove('hl'); });
+  var el = document.getElementById('pc-' + k);
+  if (el) { el.classList.add('hl'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 }
 function renderFeeTable() {
   var keys = BANK_ORDER.filter(function (k) { return k !== 'OTHER'; });
@@ -934,7 +1059,24 @@ $('cardCfg').addEventListener('input', function (e) {
 });
 $('cardCfg').addEventListener('change', function (e) { if (e.target.getAttribute('data-k') === 'org') { P.pay[+e.target.getAttribute('data-i')].org = e.target.value; renderPay(); saveP(); } });
 $('cardCfg').addEventListener('click', function (e) { if (e.target.id === 'payReset') { P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT)); renderCardCfg(); renderPay(); saveP(); } });
-$('placeSel').addEventListener('change', function () { P.place = this.value; saveP(); renderMap(); });
+$('dayBar').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.day = b.getAttribute('data-d'); saveP(); renderMap(); } });
+var searchTimer = null;
+$('poiSearch').addEventListener('input', function () { clearTimeout(searchTimer); searchTimer = setTimeout(renderMap, 200); });
+$('onlyBank').addEventListener('change', function () { P.onlyBank = this.checked; saveP(); renderMap(); });
+$('poiList').addEventListener('click', function (e) {
+  var cp = e.target.closest('[data-copy]');
+  if (cp) { copyText(cp.getAttribute('data-copy')); return; }
+  if (e.target.closest('a')) return;
+  var card = e.target.closest('.pcard');
+  if (!card || !map) return;
+  var m = markers[card.getAttribute('data-k')];
+  if (!m) return;
+  Array.prototype.forEach.call(document.querySelectorAll('.pcard.hl'), function (x) { x.classList.remove('hl'); });
+  card.classList.add('hl');
+  $('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  map.setView(m.getLatLng(), 17);
+  m.openPopup();
+});
 $('typeChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var t = b.getAttribute('data-t'); P.types[t] = !P.types[t]; saveP(); renderMap(); } });
 $('sortSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.sort = b.getAttribute('data-s'); saveP(); renderMap(); } });
 $('reloadRates').addEventListener('click', function () { loadRates(true); });

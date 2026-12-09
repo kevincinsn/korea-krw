@@ -56,7 +56,7 @@ BANK_RULES = [
     ("CU", r"신협|credit ?union"),
     ("KDB", r"산업은행|KDB"),
 ]
-CVS_RULES = [("GS25", r"GS ?25"), ("CU", r"^CU$|씨유|CU\b"), ("7-Eleven", r"세븐|7-?eleven"),
+CVS_RULES = [("GS25", r"GS ?25"), ("CU", r"^CU$|씨유|CU\b"), ("7-Eleven", r"세븐 ?일레븐|세븐|7-?eleven"),
              ("emart24", r"이마트 ?24|emart ?24"), ("MINISTOP", r"미니스톱|ministop")]
 CVS_ZH = {"GS25": "GS25", "CU": "CU", "7-Eleven": "7-ELEVEN", "emart24": "emart24", "MINISTOP": "MINISTOP"}
 
@@ -119,7 +119,11 @@ def main():
                 c = cvs_of(p)
                 if not c:
                     continue  # small independent shops: no reliable ATM
-                item.update(t="cvs", chain=c, zh=CVS_ZH[c] + (" " + p["name"] if p.get("name") and CVS_ZH[c] not in p["name"] else ""))
+                nm = (p.get("name") or "").strip()
+                rx = dict(CVS_RULES)[c]
+                # keep a branch name (e.g. "GS25 황남점"), drop a bare repeat of the brand
+                suffix = re.sub(rx, "", nm, flags=re.I).strip(" -") if nm else ""
+                item.update(t="cvs", chain=c, zh=CVS_ZH[c] + (" " + suffix if suffix else ""))
             if re.search(r"환전기|무인환전|exchange machine|kiosk", text_of(p), re.I):
                 item["t"] = "fx"
             k = (item["t"], round(item["lat"], 4), round(item["lon"], 4))
