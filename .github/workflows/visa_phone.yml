@@ -1,0 +1,50 @@
+name: visa-from-iphone
+# The iPhone Shortcut reads Visa's official rate over the phone's own connection
+# and sends the raw reply here (repository_dispatch, event "visa").
+# This job checks it and stores visa.json on the "visa" branch.
+on:
+  repository_dispatch:
+    types: [visa]
+permissions:
+  contents: write
+concurrency: visa-phone
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Parse and validate
+        env:
+          RAW: ${{ github.event.client_payload.raw }}
+          DATE: ${{ github.event.client_payload.date }}
+        run: |
+          mkdir out
+          python3 - <<'PY'
+          import json, os, datetime as dt, re, sys
+          raw, date = os.environ.get("RAW", ""), os.environ.get("DATE", "").strip()
+          try:
+              ov = json.loads(raw)["originalValues"]
+              twd_per_krw = float(ov["fxRateVisa"])   # Visa's naming is inverted: TWD per KRW
+              upd = dt.datetime.fromtimestamp(int(ov["lastUpdatedVisaRate"]), dt.timezone.utc)
+          except Exception as e:
+              sys.exit(f"bad Visa reply: {e}: {raw[:200]}")
+          if not (1 / 80 < twd_per_krw < 1 / 20):
+              sys.exit(f"rate out of range: {twd_per_krw}")
+          if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", date):
+              date = upd.strftime("%m/%d/%Y")
+          now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+          out = {"saved_at": now, "visa": {
+              "ok": True, "twd_per_krw": twd_per_krw, "krw_per_twd": 1 / twd_per_krw,
+              "rate_date": date, "rate_time": upd.isoformat(timespec="seconds"),
+              "via": "iphone", "note": "Visa 官方公告（iPhone 捷徑每日自動讀取）"}}
+          json.dump(out, open("out/visa.json", "w"), ensure_ascii=False, indent=1)
+          print(out)
+          PY
+      - name: Push to visa branch
+        run: |
+          cd out
+          git init -q -b visa
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visa.json
+          git commit -q -m "visa $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" visa

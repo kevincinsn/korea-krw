@@ -359,6 +359,7 @@ a.lnk:first-of-type{border-top:0}
 
 /* ---------- constants ---------- */
 var RATES_URL = 'https://raw.githubusercontent.com/kevincinsn/korea-krw/rates/rates.json';
+var VISA_URL = 'https://raw.githubusercontent.com/kevincinsn/korea-krw/visa/visa.json';
 var BOT_URL = 'https://raw.githubusercontent.com/kevincinsn/korea-krw/bot/bot.json';
 var ATM_URL = 'data/atm.json';
 var PUB_KEY = 'krwtool.pub.v1';
@@ -510,6 +511,16 @@ function loadRates(manual, quiet) {
       return j;
     });
   }).then(function (j) {
+    // Visa 官方公告：GitHub 伺服器被擋時，改用 iPhone 捷徑每日讀取後寫入的 visa.json
+    return fetch(VISA_URL + '?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) {
+      var own = j.sources.visa;
+      if (v && v.visa && v.visa.ok && v.visa.twd_per_krw && !(own && own.ok)) {
+        var age = (Date.now() - Date.parse(v.saved_at || 0)) / 3600000;
+        if (age < 72) j.sources.visa = Object.assign({}, v.visa, { ok: age < 36 });
+      }
+      return j;
+    });
+  }).then(function (j) {
     var s = j.sources || {};
     var sig = JSON.stringify(s);
     var head = '最後確認 ' + hms(new Date()) + '｜伺服器抓取 ' + ago(j.fetched_at) + '（每 5 分鐘）';
@@ -545,7 +556,7 @@ function renderHeader() {
     if (isFinite(r) && (!manualOrg(name) || src.ok)) {
       $(dotId).className = 'dot ' + srcState(src);
       $(valId).textContent = '1台幣≈' + fmt(krwPer(r), 2) + '韓元';
-      $(timeId).textContent = (name === 'visa' ? 'Visa 每日公告｜適用日 ' + (src.rate_date || '') : '報價日 ' + (src.rate_date || '')) + (src.ok ? '' : '（舊資料）');
+      $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') + (src.via === 'iphone' ? '（手機每日自動）' : '') : '報價日 ' + (src.rate_date || '')) + (src.ok ? '' : '（舊資料）');
     } else if (manualOrg(name)) {
       var mo = manualOrg(name);
       $(dotId).className = 'dot ok';
