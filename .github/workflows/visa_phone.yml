@@ -16,15 +16,21 @@ jobs:
         env:
           RAW: ${{ github.event.client_payload.raw }}
           DATE: ${{ github.event.client_payload.date }}
+          RATE: ${{ github.event.client_payload.rate }}
+          UPDATED: ${{ github.event.client_payload.updated }}
         run: |
           mkdir out
           python3 - <<'PY'
           import json, os, datetime as dt, re, sys
           raw, date = os.environ.get("RAW", ""), os.environ.get("DATE", "").strip()
           try:
-              ov = json.loads(raw)["originalValues"]
-              twd_per_krw = float(ov["fxRateVisa"])   # Visa's naming is inverted: TWD per KRW
-              upd = dt.datetime.fromtimestamp(int(ov["lastUpdatedVisaRate"]), dt.timezone.utc)
+              if raw:
+                  ov = json.loads(raw)["originalValues"]
+                  rate, updated = ov["fxRateVisa"], ov["lastUpdatedVisaRate"]
+              else:  # the Shortcut sends the two values it picked from Visa's reply
+                  rate, updated = os.environ["RATE"], os.environ["UPDATED"]
+              twd_per_krw = float(str(rate).replace(",", "."))   # reply is KRW -> TWD: TWD per 1 KRW
+              upd = dt.datetime.fromtimestamp(int(float(str(updated).replace(",", "."))), dt.timezone.utc)
           except Exception as e:
               sys.exit(f"bad Visa reply: {e}: {raw[:200]}")
           if not (1 / 80 < twd_per_krw < 1 / 20):

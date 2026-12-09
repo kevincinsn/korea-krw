@@ -1011,9 +1011,10 @@ document.querySelector('.orgs').addEventListener('click', function (e) {
   var b = e.target.closest('[data-man]'); if (!b) return;
   var o = b.getAttribute('data-man'), nm = o === 'mc' ? 'Mastercard' : 'Visa';
   var cur = o === 'mc' ? P.mcManual : P.visaManual;
-  var v = prompt('輸入 ' + nm + ' 官網顯示的「1 TWD = ? KRW」（例如 40.6185）；清空＝取消手動', cur || '');
+  var v = prompt('在 ' + nm + ' 官網把「從／來自」設 KRW（韓元）、「到／至」設 TWD（台幣），手續費填 0，輸入它顯示的「1 TWD = ? KRW」（約 39～40）；清空＝取消手動', cur || '');
   if (v == null) return;
   var x = num(v);
+  if (x > 0.0125 && x < 0.05) x = 1 / x; // 輸入的是「1 KRW = ? TWD」也接受
   if (v.trim() === '') x = NaN; else if (!(x > 20 && x < 80)) { toast('數字不合理，請輸入 1 台幣換多少韓元'); return; }
   if (o === 'mc') { P.mcManual = isFinite(x) ? x : null; P.mcManualAt = nowStr(); } else { P.visaManual = isFinite(x) ? x : null; P.visaManualAt = nowStr(); }
   renderAll(); toast(isFinite(x) ? nm + ' 已改用手動數字' : '已取消手動');
