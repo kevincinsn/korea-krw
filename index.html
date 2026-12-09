@@ -495,13 +495,16 @@ function toast(msg) {
 }
 
 /* ---------- rates ---------- */
-var R = { visa: null, mc: null, bot: null, mega: null, fetched: null };
+var R = { visa: null, mc: null, bot: null, mega: null, mid: null, fetched: null };
 function rateOf(src) { if (!src) return NaN; return src.twd_per_krw || src.cash_sell_twd_per_krw || NaN; }
 function orgRate(o) {
-  // TWD per KRW for an organisation; Mastercard falls back to Visa (flagged)
-  var v = rateOf(R.visa), m = rateOf(R.mc);
-  if (o === 'mc') return { r: isFinite(m) ? m : v, fallback: !isFinite(m) && isFinite(v) };
-  return { r: v, fallback: false };
+  // TWD per KRW for an organisation. Missing org rate -> other org (flagged) -> market mid (flagged).
+  var v = rateOf(R.visa), m = rateOf(R.mc), md = rateOf(R.mid);
+  var own = o === 'mc' ? m : v, other = o === 'mc' ? v : m;
+  if (isFinite(own)) return { r: own, fallback: false, via: '' };
+  if (isFinite(other)) return { r: other, fallback: true, via: o === 'mc' ? 'Visa 匯率' : 'Mastercard 匯率' };
+  if (isFinite(md)) return { r: md, fallback: true, via: '市場中價估算' };
+  return { r: NaN, fallback: false, via: '' };
 }
 function botRate() {
   var a = rateOf(R.bot);
@@ -519,7 +522,7 @@ function loadRates(manual) {
     return r.json();
   }).then(function (j) {
     var s = j.sources || {};
-    R.visa = s.visa || null; R.mc = s.mastercard || null; R.bot = s.bot || null; R.mega = s.mega || null; R.fetched = j.fetched_at;
+    R.visa = s.visa || null; R.mc = s.mastercard || null; R.bot = s.bot || null; R.mega = s.mega || null; R.mid = s.mid || null; R.fetched = j.fetched_at;
     try { localStorage.setItem('krwtool.rates.cache', JSON.stringify(j)); } catch (e) {}
     $('hFetch').textContent = '伺服器最後抓取：' + ago(j.fetched_at) + '（每 10 分鐘自動）';
     if (manual) toast('匯率已更新');
@@ -528,7 +531,7 @@ function loadRates(manual) {
     var c = null;
     try { c = JSON.parse(localStorage.getItem('krwtool.rates.cache')); } catch (x) {}
     if (c && c.sources) {
-      R.visa = c.sources.visa; R.mc = c.sources.mastercard; R.bot = c.sources.bot; R.mega = c.sources.mega; R.fetched = c.fetched_at;
+      R.visa = c.sources.visa; R.mc = c.sources.mastercard; R.bot = c.sources.bot; R.mega = c.sources.mega; R.mid = c.sources.mid; R.fetched = c.fetched_at;
       $('hFetch').textContent = '⚠️ 離線，使用上次資料：' + ago(c.fetched_at);
     } else {
       $('hFetch').textContent = '⚠️ 匯率讀取失敗（' + e.message + '），請稍後重試';
@@ -540,18 +543,25 @@ function srcState(s) { if (!s || (!s.twd_per_krw && !s.cash_sell_twd_per_krw)) r
 
 /* ---------- header ---------- */
 function renderHeader() {
-  var v = R.visa, m = R.mc;
-  $('dVisa').className = 'dot ' + srcState(v);
-  $('dMc').className = 'dot ' + srcState(m);
-  $('hVisa').textContent = isFinite(rateOf(v)) ? '1台幣≈' + fmt(krwPer(rateOf(v)), 2) + '韓元' : '—';
-  $('tVisa').textContent = v && v.rate_date ? 'Visa 每日公告｜適用日 ' + v.rate_date + (v.ok ? '' : '（舊資料）') : (v && v.error ? '讀取失敗' : '');
-  if (isFinite(rateOf(m))) {
-    $('hMc').textContent = '1台幣≈' + fmt(krwPer(rateOf(m)), 2) + '韓元';
-    $('tMc').textContent = '報價日 ' + (m.rate_date || '') + (m.ok ? '' : '（舊資料）');
-  } else {
-    $('hMc').textContent = '暫無法取得';
-    $('tMc').textContent = 'Mastercard 官網拒絕自動讀取，比較時暫以 Visa 代入';
+  var v = R.visa, m = R.mc, md = R.mid;
+  function one(src, dotId, valId, timeId, name) {
+    var r = rateOf(src);
+    if (isFinite(r)) {
+      $(dotId).className = 'dot ' + srcState(src);
+      $(valId).textContent = '1台幣≈' + fmt(krwPer(r), 2) + '韓元';
+      $(timeId).textContent = (name === 'visa' ? 'Visa 每日公告｜適用日 ' + (src.rate_date || '') : '報價日 ' + (src.rate_date || '')) + (src.ok ? '' : '（舊資料）');
+    } else if (isFinite(rateOf(md))) {
+      $(dotId).className = 'dot stale';
+      $(valId).textContent = '1台幣≈' + fmt(krwPer(rateOf(md)), 2) + '韓元';
+      $(timeId).textContent = '⚠️ 官網暫無法讀取，暫以市場中價估算（' + ago(md.rate_time) + '），非 ' + (name === 'visa' ? 'Visa' : 'Mastercard') + ' 實際匯率';
+    } else {
+      $(dotId).className = 'dot bad';
+      $(valId).textContent = '暫無法取得';
+      $(timeId).textContent = '官網拒絕自動讀取';
+    }
   }
+  one(v, 'dVisa', 'hVisa', 'tVisa', 'visa');
+  one(m, 'dMc', 'hMc', 'tMc', 'mc');
 }
 
 /* ---------- 換韓元 ---------- */
@@ -626,7 +636,7 @@ function payRows() {
     var o = orgRate(c.org);
     if (!isFinite(o.r)) return;
     var eff = o.r * (1 + num(c.fee) / 100) * (1 - num(c.back) / 100); // TWD per KRW, net
-    rows.push({ name: c.name, eff: eff, sub: (c.org === 'mc' ? 'Mastercard' : 'Visa') + (o.fallback ? '（暫以 Visa 匯率）' : '') + '｜手續費 ' + c.fee + '%｜回饋 ' + c.back + '%' });
+    rows.push({ name: c.name, eff: eff, sub: (c.org === 'mc' ? 'Mastercard' : 'Visa') + (o.fallback ? '（暫以' + o.via + '）' : '') + '｜手續費 ' + c.fee + '%｜回饋 ' + c.back + '%' });
   });
   var b = botRate();
   if (isFinite(b.r)) rows.push({ name: '臺灣銀行 現鈔', eff: b.r, sub: '出發前在台灣換好的現鈔' });
@@ -651,7 +661,8 @@ function renderPay() {
     h += '<tr><td><span class="rk' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span></td><td><b>' + esc(r.name) + '</b><div class="muted" style="font-size:11px">' + esc(r.sub) + '</div></td><td class="num">' + fmt(1 / r.eff, 2) + '</td><td class="num">' + nt(cost) + (save > 0.5 ? '<div class="muted" style="font-size:11px">省 ' + nt(save) + '</div>' : '') + '</td></tr>';
   });
   $('payRank').innerHTML = h;
-  $('payFoot').textContent = '回饋以點數等值計算（實付＝組織匯率×（1＋手續費）×（1－回饋））。' + (orgRate('mc').fallback ? ' Mastercard 匯率暫無法自動取得，MC 卡暫以 Visa 匯率代入。' : '');
+  var fv = orgRate('visa'), fm = orgRate('mc');
+  $('payFoot').textContent = '回饋以點數等值計算（實付＝組織匯率×（1＋手續費）×（1－回饋））。' + (fv.fallback ? ' Visa 匯率暫無法自動取得，以' + fv.via + '代入。' : '') + (fm.fallback ? ' Mastercard 匯率暫無法自動取得，以' + fm.via + '代入。' : '');
 }
 function renderCardCfg() {
   var h = '';
@@ -780,7 +791,8 @@ function renderSrc() {
     ['Visa', R.visa, function (s) { return '1台幣≈' + fmt(krwPer(s.twd_per_krw), 4) + '韓元｜適用日 ' + s.rate_date + '｜Visa 更新 ' + ago(s.rate_time); }],
     ['Mastercard', R.mc, function (s) { return '1台幣≈' + fmt(krwPer(s.twd_per_krw), 4) + '韓元｜報價日 ' + s.rate_date; }],
     ['臺灣銀行 現鈔賣出', R.bot, function (s) { return s.cash_sell_twd_per_krw + '｜報價 ' + ago(s.rate_time); }],
-    ['兆豐銀行 現鈔賣出', R.mega, function (s) { return s.cash_sell_twd_per_krw + '｜報價 ' + ago(s.rate_time); }]
+    ['兆豐銀行 現鈔賣出', R.mega, function (s) { return s.cash_sell_twd_per_krw + '｜報價 ' + ago(s.rate_time); }],
+    ['市場中價（僅備援估算）', R.mid, function (s) { return '1台幣≈' + fmt(s.krw_per_twd, 4) + '韓元｜更新 ' + ago(s.rate_time); }]
   ];
   $('srcList').innerHTML = items.map(function (it) {
     var s = it[1], st = srcState(s);
@@ -828,7 +840,8 @@ function renderMz() {
   kb.value = V.krBank;
   if (document.activeElement !== $('krFee')) $('krFee').value = krFee();
   Array.prototype.forEach.call(document.querySelectorAll('#orgSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-o') === V.org); });
-  $('orgNote').textContent = V.org === 'mc' && orgRate('mc').fallback ? 'Mastercard 匯率目前無法自動取得，暫以 Visa 匯率計算。' : '';
+  var oo = orgRate(V.org);
+  $('orgNote').textContent = oo.fallback ? (V.org === 'mc' ? 'Mastercard' : 'Visa') + ' 匯率目前無法自動取得，暫以' + oo.via + '計算（實際組織匯率通常略差）。' : '';
   if (document.activeElement !== $('target')) $('target').value = V.target;
 
   if (!mc) { $('costBreak').textContent = '組織匯率讀取中…'; return; }
@@ -1065,7 +1078,7 @@ $('chgPin').addEventListener('click', function () {
 });
 
 /* ---------- boot ---------- */
-try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; } } catch (e) {}
+try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; R.mid = cached.sources.mid; } } catch (e) {}
 renderCardCfg();
 renderFeeTable();
 setTab(P.tab || 'fx');

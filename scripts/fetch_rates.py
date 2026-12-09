@@ -84,6 +84,19 @@ def bot():
     raise RuntimeError("CSV 無 KRW")
 
 
+def mid():
+    """Market mid rate (not Visa/Mastercard). Used only as a clearly labelled estimate."""
+    url = "https://open.er-api.com/v6/latest/TWD"
+    r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    j = r.json()
+    krw_per_twd = float(j["rates"]["KRW"])
+    t = dt.datetime.fromtimestamp(int(j["time_last_update_unix"]), dt.timezone.utc)
+    return {"ok": True, "twd_per_krw": 1 / krw_per_twd, "krw_per_twd": krw_per_twd,
+            "rate_time": iso(t), "url": url, "note": "市場中價（ExchangeRate-API），非 Visa／Mastercard"}
+
+
 def mega():
     url = ("https://www.megabank.com.tw/api/client/ExchangeRate/GetRateData"
            "?sc_lang=zh-TW&sc_site=bank-zh-tw&dic_lang=zh-TW")
@@ -109,7 +122,7 @@ def main():
         except Exception:
             old = {}
     out = {"fetched_at": iso(now_utc), "sources": {}}
-    for name, fn in [("visa", visa), ("mastercard", mastercard), ("bot", bot), ("mega", mega)]:
+    for name, fn in [("visa", visa), ("mastercard", mastercard), ("bot", bot), ("mega", mega), ("mid", mid)]:
         try:
             v = fn()
             v["fetched_at"] = iso(now_utc)
