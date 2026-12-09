@@ -846,6 +846,7 @@ function renderMap() {
       (ko && ko !== title ? '<div class="muted" style="font-size:13px">' + esc(ko) + '</div>' : '') + '</div>' +
       '<div class="right"><b>' + fmt(p.d) + ' m</b><div class="muted">步行約 ' + walk + ' 分</div></div></div>' +
       '<div style="margin-top:4px"><span class="tag ' + p.t + '">' + TYPE_LABEL[p.t] + '</span>' + ((p.t === 'bank' || p.t === 'atm') ? '<span class="tag">' + esc(b.zh) + '</span>' : '') + (ui ? '<span class="tag">' + ui + '</span>' : '') + warn + '</div>' +
+      (p.note ? '<div style="font-size:13px;margin-top:4px">' + esc(p.note) + '</div>' : '') +
       '<div class="muted" style="font-size:13px;margin-top:2px">📍 近「' + esc(p.stop.pl.zh) + '」｜手續費 ' + feeTxt + (p.t !== 'fx' ? '（參考值，以 ATM 畫面為準）' : '') + '</div>' +
       '<div class="pbtns"><button type="button" data-copy="' + esc(ko || title) + '">複製韓文貼 NAVER</button>' +
       '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google 地圖</a>' +

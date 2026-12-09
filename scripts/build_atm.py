@@ -36,6 +36,18 @@ PLACES = [
 ]
 
 DROP = r"취업정보|^한국은행$|파산자"
+# Airport ATMs that OpenStreetMap lacks. Placed at the terminal building; the note says where inside.
+CURATED = {
+    "pus": [
+        {"t": "atm", "bank": "BNK", "zh": "BNK 釜山銀行 Global ATM（入境大廳）", "ko": "BNK부산은행 김해공항 국제선",
+         "lat": 35.17335, "lon": 128.94600, "osm": "curated/pus-bnk-arr",
+         "note": "國際線 1 樓入境大廳（交接資料：3～4 號門旁），24 小時，繁中介面；現場以指標為準"},
+        {"t": "atm", "bank": "BNK", "zh": "BNK 釜山銀行 Global ATM（出境大廳）", "ko": "BNK부산은행 김해공항 국제선 출국장",
+         "lat": 35.17345, "lon": 128.94570, "osm": "curated/pus-bnk-dep",
+         "note": "國際線 2 樓出境大廳，回程前可補領；現場以指標為準"},
+    ],
+}
+
 BANK_RULES = [
     ("SAV", r"저축은행"),
     ("NHL", r"(?<!NH)농협(?!은행)|능금농협|양계농협"),
@@ -131,6 +143,8 @@ def main():
                 continue
             seen.add(k)
             pois.append(item)
+        for c in CURATED.get(pid, []):
+            pois.append(dict(c, d=dist(lat, lon, c["lat"], c["lon"])))
         pois.sort(key=lambda x: x["d"])
         out["places"].append({"id": pid, "day": day, "zh": zh, "ko": key, "lat": lat, "lon": lon,
                               "note": note, "pois": pois})
