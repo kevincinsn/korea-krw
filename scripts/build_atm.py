@@ -48,6 +48,64 @@ CURATED = {
     ],
 }
 
+# Traditional Chinese (Taiwan usage) for every Korean name in the data. Names not
+# listed here stay in Korean and are marked as the original name in the app.
+ZH_NAMES = {
+    "BNK부산은행 김해공항 국제선": "BNK釜山銀行 金海機場國際線",
+    "BNK부산은행 김해공항 국제선 출국장": "BNK釜山銀行 金海機場國際線出境大廳",
+    "CU 남산그린점": "CU 南山Green店",
+    "GS25 신창점": "GS25 新昌店",
+    "DGB대구은행 대신동지점": "iM銀行（原大邱銀行） 大新洞分行",
+    "대구은행": "iM銀行（原大邱銀行）",
+    "iM뱅크": "iM銀行（原大邱銀行）",
+    "IBK기업은행": "IBK企業銀行",
+    "중소기업은행": "IBK企業銀行",
+    "KB국민은행": "KB國民銀行",
+    "NH농협은행": "NH農協銀行",
+    "SC제일은행": "渣打第一銀行",
+    "신한은행": "新韓銀行",
+    "우리은행": "友利銀行",
+    "하나은행": "韓亞銀行",
+    "한국씨티은행": "韓國花旗銀行",
+    "경주지점": "慶州分行",
+    "고려상호저축은행": "高麗相互儲蓄銀行",
+    "부산 HK저축은행": "釜山 HK儲蓄銀行",
+    "부산솔로몬상호저축은행": "釜山Solomon相互儲蓄銀行",
+    "우리상호저축은행": "友利相互儲蓄銀行",
+    "유니온상호저축은행": "Union相互儲蓄銀行",
+    "흥국상호저축은행": "興國相互儲蓄銀行",
+    "남산 새마을금고 본점": "南山新村金庫 總行",
+    "북성새마을금고": "北城新村金庫",
+    "북성신협 남산천지점": "北城信協 南山川分行",
+    "대구경북능금농협": "大邱慶北蘋果農協",
+    "한국양계농협 달구벌지점": "韓國養雞農協 達句伐分行",
+    "동부산농협": "東釜山農協",
+    "서부산농협": "西釜山農協",
+    "로얄환전": "Royal換錢所",
+    "우리환전소 남포점": "友利換錢所 南浦店",
+    "중앙환전": "中央換錢所",
+    "세븐일레븐": "7-ELEVEN",
+    "이마트24": "emart24",
+    "釜山換銭": "釜山換錢所",
+    "ヨンシン両替": "換錢所（日文招牌）",
+    "money exchange": "換錢所",
+    "KDB": "KDB產業銀行",
+}
+HANGUL = re.compile(r"[가-힣]")
+
+
+def name_zh(item):
+    """Set zh (Chinese) and ko (original name, used for copy/search)."""
+    orig = item.get("ko") or item.get("name")
+    if not orig:
+        return
+    item["ko"] = orig
+    if orig in ZH_NAMES:
+        item["zh"] = ZH_NAMES[orig]
+    elif HANGUL.search(orig) and not item.get("zh"):
+        item["raw"] = 1  # untranslated: app shows the Korean with a note
+
+
 BANK_RULES = [
     ("SAV", r"저축은행"),
     ("NHL", r"(?<!NH)농협(?!은행)|능금농협|양계농협"),
@@ -138,6 +196,8 @@ def main():
                 item.update(t="cvs", chain=c, zh=CVS_ZH[c] + (" " + suffix if suffix else ""))
             if re.search(r"환전기|무인환전|exchange machine|kiosk", text_of(p), re.I):
                 item["t"] = "fx"
+            if item["t"] != "cvs" or HANGUL.search(item.get("name") or "") or item.get("ko"):
+                name_zh(item)
             k = (item["t"], round(item["lat"], 4), round(item["lon"], 4))
             if k in seen:
                 continue
