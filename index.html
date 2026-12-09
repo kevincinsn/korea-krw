@@ -94,6 +94,15 @@ table.rank td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabul
 .pbtns{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-top:8px}
 .pbtns button,.pbtns a{min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;color:var(--blue);font-size:13px;font-weight:600;text-decoration:none;text-align:center;padding:0 4px}
 html,body{overflow-x:hidden}
+.mrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.mrow:first-child{border-top:0}
+.mrow .mnt{font-weight:800;text-align:right}
+.mrow .mbtns{grid-column:1 / -1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.mrow .mbtns button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#f6f8fc;font-weight:700}
+.mrow .mbtns button.paid{color:var(--bad)}
+.mrow .mbtns button.paid.on{background:#e8f7ef;color:var(--good);border-color:#bfe8d2}
+.msum{margin-top:8px;background:#f6f8fc;border-radius:12px;padding:10px;font-size:14px;line-height:1.8}
+#mz .kpi b{font-size:17px}
 .poi{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}
 .poi:first-child{border-top:0}
 .poi .nm{font-weight:700}
@@ -204,6 +213,18 @@ a.lnk:first-of-type{border-top:0}
       </div>
       <div class="qline" id="qSave" style="margin-top:6px">—</div>
       <button class="btn" type="button" id="copyQuote">📋 複製兌換明細（貼群組）</button>
+    </div>
+
+    <div class="card" id="memberCard">
+      <h2>👥 團員兌換名單</h2>
+      <div class="row">
+        <input class="inp sm" id="mbName" placeholder="姓名" autocomplete="off" style="flex:1.2">
+        <input class="inp sm" id="mbKrw" inputmode="numeric" placeholder="韓元" style="flex:1">
+        <button class="btn dark" type="button" id="mbAdd" style="width:auto;margin:0;padding:0 16px;min-height:44px">加入</button>
+      </div>
+      <div class="note">韓元留空＝帶入上方試算金額；以當下兌換價記錄（萬元為單位）。</div>
+      <div id="mbList" style="margin-top:6px"></div>
+      <div id="mbSum"></div>
     </div>
 
     <div class="card">
@@ -323,6 +344,34 @@ a.lnk:first-of-type{border-top:0}
       <div class="note">綁定後，下次點「維護專區」直接掃臉進入。</div>
       <button class="btn" type="button" id="faceHintBtn">立即綁定 Face ID</button>
     </div>
+    <div class="card" style="border-color:var(--gold)">
+      <h2>📊 獲利看板（與主頁即時連動）</h2>
+      <div class="muted" id="bdSrc"></div>
+      <div class="kpi" style="margin-top:8px">
+        <div><span class="muted">本次兌換</span><b id="bdKrw">—</b></div>
+        <div><span class="muted">每萬售價｜1台幣≈</span><b id="bdPrice">—</b></div>
+        <div><span class="muted">應付台幣</span><b id="bdNt">—</b></div>
+        <div><span class="muted">本筆成本</span><b id="bdCost">—</b></div>
+        <div><span class="muted">本筆淨賺</span><b id="bdProf">—</b></div>
+        <div><span class="muted">利潤率</span><b id="bdPct">—</b></div>
+      </div>
+      <h3>團員明細</h3>
+      <div style="overflow-x:auto"><table class="rank" id="bdTable"></table></div>
+      <h3>加總統計</h3>
+      <div class="kpi" id="bdSum"></div>
+    </div>
+
+    <div class="card">
+      <h2>提款紀錄（實際成本）</h2>
+      <div class="row">
+        <input class="inp sm" id="wdRecKrw" inputmode="numeric" placeholder="提領韓元" style="flex:1">
+        <input class="inp sm" id="wdRecNt" inputmode="decimal" placeholder="實扣台幣（可空）" style="flex:1.2">
+        <button class="btn dark" type="button" id="wdRecAdd" style="width:auto;margin:0;padding:0 14px;min-height:44px">記錄</button>
+      </div>
+      <div class="note">實扣台幣看銀行 App 入帳金額；留空則用試算成本。有填實扣台幣的紀錄會成為「實際每萬成本」。</div>
+      <table class="rank" id="wdRecList" style="margin-top:8px"></table>
+    </div>
+
     <div class="card">
       <h2>報價設定（主頁同步）</h2>
       <label class="f">每萬韓元售價（台幣，5 的倍數）</label>
@@ -380,16 +429,6 @@ a.lnk:first-of-type{border-top:0}
       <div class="note">依上方提領金額試算：台灣卡費用 × 韓國機台費 × 組織匯率；同卡不同銀行只差機台費。</div>
     </div>
 
-    <div class="card">
-      <h2>兌換紀錄</h2>
-      <div class="row">
-        <input class="inp sm" id="ldName" placeholder="姓名" style="flex:1.3">
-        <input class="inp sm" id="ldKrw" inputmode="numeric" placeholder="韓元" style="flex:1">
-        <button class="btn dark" type="button" id="ldAdd" style="width:auto;margin:0;padding:9px 14px">記錄</button>
-      </div>
-      <div class="note">韓元預設帶入主頁金額；以目前每萬售價與成本記錄。</div>
-      <table class="rank" id="ledger" style="margin-top:8px"></table>
-    </div>
 
     <div class="card">
       <h2>安全設定</h2>
@@ -461,13 +500,20 @@ function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch 
 
 var P = load(PUB_KEY, {
   tab: 'fx', memKrw: 100000, grpNt: 10094, grpKrw: 370000, botManual: '', price10k: null,
-  spendKrw: 100000, pay: null, day: 'pus', onlyBank: false, sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
+  spendKrw: 100000, pay: null, members: [], day: 'pus', onlyBank: false, sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
 });
 if (!Array.isArray(P.pay) || P.pay.length !== PAY_DEFAULT.length) P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT));
+if (!Array.isArray(P.members)) P.members = [];
 var V = load(PRV_KEY, {
   wdKrw: 500000, twCard: 'next', twFix: null, twPct: null, krBank: 'KB', krFee: null, org: 'visa',
-  target: 3.3, ledger: [], scroll: 0
+  target: 3.3, ledger: [], wd: [], scroll: 0
 });
+if (!Array.isArray(V.wd)) V.wd = [];
+// one-time move of the old private ledger into the shared member list
+if (Array.isArray(V.ledger) && V.ledger.length) {
+  V.ledger.forEach(function (e) { P.members.push({ id: 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: e.name, krw: e.krw, p10k: e.krw ? e.nt / e.krw * UNIT : 0, paid: false, t: e.time }); });
+  V.ledger = [];
+}
 var SEC = load(SEC_KEY, { credId: null, pinHash: null, pinSalt: null });
 function saveP() { save(PUB_KEY, P); }
 function saveV() { save(PRV_KEY, V); }
@@ -1012,21 +1058,80 @@ function renderMz() {
   });
   $('atmRank').innerHTML = h;
 
-  // ledger
-  var lh = '<tr><th>時間</th><th>姓名</th><th style="text-align:right">韓元</th><th style="text-align:right">收台幣</th><th style="text-align:right">利潤</th><th></th></tr>';
-  var tk = 0, tn = 0, tp = 0;
-  V.ledger.forEach(function (e, i) {
-    tk += e.krw; tn += e.nt; tp += e.profit;
-    lh += '<tr><td style="font-size:11px">' + esc(e.time) + '</td><td>' + esc(e.name) + '</td><td class="num">' + fmt(e.krw) + '</td><td class="num">' + fmt(e.nt) + '</td><td class="num">' + fmt(e.profit) + '</td><td><button type="button" class="chip" data-del="' + i + '">刪</button></td></tr>';
+  renderBoard(mc);
+}
+
+/* ---------- 團員兌換名單（主頁，與維護專區共用） ---------- */
+function nowStr() { var d = new Date(); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function memberNt(m) { return Math.round(m.p10k * m.krw / UNIT); }
+function memberTotals() {
+  var t = { krw: 0, nt: 0, paid: 0, unpaid: 0, n: P.members.length };
+  P.members.forEach(function (m) { var v = memberNt(m); t.krw += m.krw; t.nt += v; if (m.paid) t.paid += v; else t.unpaid += v; });
+  return t;
+}
+function renderMembers() {
+  var h = '';
+  if (!P.members.length) h = '<div class="muted" style="padding:6px 0">尚無名單</div>';
+  P.members.forEach(function (m, i) {
+    h += '<div class="mrow"><div class="mname"><b>' + esc(m.name) + '</b><div class="muted" style="font-size:12px">' + won(m.krw) + '（' + (m.krw / UNIT) + ' 張）｜每萬 ' + nt(m.p10k) + '</div></div>' +
+      '<div class="mnt">' + nt(memberNt(m)) + '</div>' +
+      '<div class="mbtns"><button type="button" class="paid' + (m.paid ? ' on' : '') + '" data-paid="' + i + '">' + (m.paid ? '✓ 已收' : '未收') + '</button>' +
+      '<button type="button" data-edit="' + i + '" aria-label="修改">✎</button><button type="button" data-delm="' + i + '" aria-label="刪除">✕</button></div></div>';
   });
-  lh += '<tr><td colspan="2"><b>合計</b></td><td class="num"><b>' + fmt(tk) + '</b></td><td class="num"><b>' + fmt(tn) + '</b></td><td class="num"><b>' + fmt(tp) + '</b></td><td></td></tr>';
-  $('ledger').innerHTML = lh;
-  if (document.activeElement !== $('ldKrw') && !$('ldKrw').value) $('ldKrw').placeholder = fmt(P.memKrw);
+  $('mbList').innerHTML = h;
+  var t = memberTotals();
+  $('mbSum').innerHTML = P.members.length ? '<div class="msum"><div>共 ' + t.n + ' 人｜' + won(t.krw) + '（' + (t.krw / UNIT) + ' 張）</div><div>應收 <b>' + nt(t.nt) + '</b></div><div>已收 ' + nt(t.paid) + '｜未收 <b style="color:var(--bad)">' + nt(t.unpaid) + '</b></div></div>' : '';
+  if (!$('mbKrw').value) $('mbKrw').placeholder = '韓元（預設 ' + fmt(P.memKrw) + '）';
+}
+// 實際每萬成本：有填實扣台幣的提款紀錄；否則用試算
+function costBasis(mc) {
+  var k = 0, n = 0, cnt = 0;
+  V.wd.forEach(function (w) { if (w.nt > 0) { k += w.krw; n += w.nt; cnt++; } });
+  if (k > 0) return { per10k: n / k * UNIT, src: '實際提款紀錄（' + cnt + ' 筆，平均）' };
+  if (mc) return { per10k: mc.per10k, src: '試算（下方「我的提領成本」設定）' };
+  return { per10k: NaN, src: '匯率未就緒' };
+}
+function renderBoard(mc) {
+  var cb = costBasis(mc), p = price10k();
+  $('bdSrc').textContent = '成本來源：' + cb.src + '｜每萬成本 ' + nt(cb.per10k, 1);
+  var payNt = p * P.memKrw / UNIT, cost = cb.per10k * P.memKrw / UNIT, prof = payNt - cost;
+  $('bdKrw').textContent = won(P.memKrw);
+  $('bdPrice').textContent = isFinite(p) ? nt(p) + '｜' + fmt(UNIT / p, 2) : '—';
+  $('bdNt').textContent = nt(payNt);
+  $('bdCost').textContent = nt(cost);
+  $('bdProf').textContent = nt(prof); $('bdProf').className = prof >= 0 ? 'pass' : 'fail';
+  $('bdPct').textContent = fmt(prof / cost * 100, 2) + '%'; $('bdPct').className = prof / cost * 100 >= (num(V.target) || 0) ? 'pass' : 'fail';
+  var h = '<tr><th>姓名</th><th style="text-align:right">韓元</th><th style="text-align:right">收台幣</th><th style="text-align:right">成本</th><th style="text-align:right">淨賺</th><th style="text-align:right">%</th><th>收款</th></tr>';
+  var T = { krw: 0, nt: 0, paid: 0, unpaid: 0, cost: 0 };
+  P.members.forEach(function (m, i) {
+    var v = memberNt(m), c = cb.per10k * m.krw / UNIT, pr = v - c;
+    T.krw += m.krw; T.nt += v; T.cost += c; if (m.paid) T.paid += v; else T.unpaid += v;
+    h += '<tr><td>' + esc(m.name) + '</td><td class="num">' + fmt(m.krw) + '</td><td class="num">' + fmt(v) + '</td><td class="num">' + fmt(c) + '</td><td class="num ' + (pr >= 0 ? 'pass' : 'fail') + '">' + fmt(pr) + '</td><td class="num">' + fmt(pr / c * 100, 1) + '</td>' +
+      '<td><button type="button" class="chip' + (m.paid ? ' on' : '') + '" data-bpaid="' + i + '">' + (m.paid ? '已收' : '未收') + '</button></td></tr>';
+  });
+  if (!P.members.length) h += '<tr><td colspan="7" class="muted">主頁「團員兌換名單」尚無資料</td></tr>';
+  $('bdTable').innerHTML = h;
+  var wdK = 0; V.wd.forEach(function (w) { wdK += w.krw; });
+  var tp = T.nt - T.cost;
+  var items = [
+    ['總換出韓元', won(T.krw)], ['應收台幣', nt(T.nt)],
+    ['已收台幣', nt(T.paid)], ['未收台幣', nt(T.unpaid)],
+    ['總成本', nt(T.cost)], ['總淨賺', nt(tp)],
+    ['平均利潤率', T.cost > 0 ? fmt(tp / T.cost * 100, 2) + '%' : '—'],
+    ['手上剩餘韓元', V.wd.length ? won(wdK - T.krw) + '<div class="muted" style="font-size:11px">已提領 ' + won(wdK) + '</div>' : '<span class="muted" style="font-size:13px">尚無提款紀錄</span>']
+  ];
+  $('bdSum').innerHTML = items.map(function (x) { return '<div><span class="muted">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('');
+  var wh = '<tr><th>時間</th><th style="text-align:right">提領韓元</th><th style="text-align:right">實扣台幣</th><th style="text-align:right">每萬</th><th></th></tr>';
+  V.wd.forEach(function (w, i) {
+    wh += '<tr><td style="font-size:12px">' + esc(w.t) + '</td><td class="num">' + fmt(w.krw) + '</td><td class="num">' + (w.nt > 0 ? fmt(w.nt) : '<span class="muted">試算</span>') + '</td><td class="num">' + (w.nt > 0 ? fmt(w.nt / w.krw * UNIT, 1) : '—') + '</td><td><button type="button" class="chip" data-delw="' + i + '">刪</button></td></tr>';
+  });
+  if (!V.wd.length) wh += '<tr><td colspan="5" class="muted">尚無紀錄</td></tr>';
+  $('wdRecList').innerHTML = wh;
 }
 
 /* ---------- render all ---------- */
 function renderAll() {
-  renderHeader(); renderFx(); renderPay(); renderSrc(); renderMz();
+  renderHeader(); renderFx(); renderMembers(); renderPay(); renderSrc(); renderMz();
   saveP();
 }
 
@@ -1116,8 +1221,8 @@ function lockMz() {
   $('mz').classList.remove('show'); $('mz').setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   // wipe sensitive text from DOM
-  ['checks', 'atmRank', 'ledger', 'costBreak'].forEach(function (id) { $(id).innerHTML = ''; });
-  ['kCost', 'kProf', 'kPct', 'kDeal', 'prVal', 'prNote'].forEach(function (id) { $(id).textContent = '—'; });
+  ['checks', 'atmRank', 'costBreak', 'bdTable', 'bdSum', 'wdRecList'].forEach(function (id) { $(id).innerHTML = ''; });
+  ['kCost', 'kProf', 'kPct', 'kDeal', 'prVal', 'prNote', 'bdSrc', 'bdKrw', 'bdPrice', 'bdNt', 'bdCost', 'bdProf', 'bdPct'].forEach(function (id) { $(id).textContent = '—'; });
 }
 function enterMz() {
   unlocked = true;
@@ -1193,24 +1298,51 @@ $('krBank').addEventListener('change', function () { V.krBank = this.value; V.kr
 $('krFee').addEventListener('input', function () { V.krFee = this.value === '' ? null : num(this.value); saveV(); renderMz(); });
 $('orgSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { V.org = b.getAttribute('data-o'); saveV(); renderMz(); } });
 $('target').addEventListener('input', function () { V.target = num(this.value) || 0; saveV(); renderMz(); });
-$('ldAdd').addEventListener('click', function () {
-  var name = $('ldName').value.trim() || '未命名';
-  var k = num($('ldKrw').value); if (!(k > 0)) k = P.memKrw;
-  k = roundUnit(k);
-  var p = price10k(), mc = myCost();
-  if (!isFinite(p) || !mc) { toast('匯率未就緒'); return; }
-  var ntv = p * k / UNIT;
-  var d = new Date();
-  V.ledger.push({ time: (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), name: name, krw: k, nt: Math.round(ntv), profit: Math.round(ntv - mc.per10k * k / UNIT) });
-  $('ldName').value = ''; $('ldKrw').value = '';
-  saveV(); renderMz(); toast('已記錄');
-});
-$('ledger').addEventListener('click', function (e) {
-  var i = e.target.getAttribute('data-del');
-  if (i == null) return;
-  if (confirm('刪除這筆紀錄？')) { V.ledger.splice(+i, 1); saveV(); renderMz(); }
-});
 $('regFace').addEventListener('click', function () { faceRegister().then(renderMz); });
+$('mbAdd').addEventListener('click', function () {
+  var name = $('mbName').value.trim();
+  if (!name) { toast('請輸入姓名'); $('mbName').focus(); return; }
+  var k = num($('mbKrw').value); if (!(k > 0)) k = P.memKrw;
+  k = roundUnit(k);
+  var p = price10k();
+  if (!isFinite(p)) { toast('兌換價未就緒'); return; }
+  P.members.push({ id: 'm' + Date.now().toString(36), name: name, krw: k, p10k: p, paid: false, t: nowStr() });
+  $('mbName').value = ''; $('mbKrw').value = '';
+  renderAll(); toast('已加入 ' + name);
+});
+$('mbList').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return;
+  var i;
+  if ((i = b.getAttribute('data-paid')) != null) { P.members[+i].paid = !P.members[+i].paid; renderAll(); return; }
+  if ((i = b.getAttribute('data-edit')) != null) {
+    var m = P.members[+i];
+    var v = prompt(m.name + ' 的兌換韓元（萬元為單位）', m.krw);
+    if (v == null) return;
+    var k = num(v); if (!(k > 0)) { toast('金額不正確'); return; }
+    m.krw = roundUnit(k); renderAll(); return;
+  }
+  if ((i = b.getAttribute('data-delm')) != null) { if (confirm('刪除 ' + P.members[+i].name + '？')) { P.members.splice(+i, 1); renderAll(); } }
+});
+$('bdTable').addEventListener('click', function (e) {
+  var i = e.target.getAttribute('data-bpaid'); if (i == null) return;
+  P.members[+i].paid = !P.members[+i].paid; renderAll();
+});
+$('wdRecAdd').addEventListener('click', function () {
+  var k = num($('wdRecKrw').value); if (!(k > 0)) { toast('請輸入提領韓元'); return; }
+  var n = num($('wdRecNt').value);
+  V.wd.push({ t: nowStr(), krw: roundUnit(k), nt: n > 0 ? n : 0 });
+  $('wdRecKrw').value = ''; $('wdRecNt').value = '';
+  saveV(); renderAll(); toast('已記錄提款');
+});
+$('wdRecList').addEventListener('click', function (e) {
+  var i = e.target.getAttribute('data-delw'); if (i == null) return;
+  if (confirm('刪除這筆提款紀錄？')) { V.wd.splice(+i, 1); saveV(); renderAll(); }
+});
+// keep other open tabs of this page in sync
+window.addEventListener('storage', function (e) {
+  if (e.key === PUB_KEY) { P = load(PUB_KEY, P); renderAll(); }
+  if (e.key === PRV_KEY) { V = load(PRV_KEY, V); renderMz(); }
+});
 $('faceHintBtn').addEventListener('click', function () { faceRegister().then(renderMz); });
 $('chgPin').addEventListener('click', function () {
   var a = prompt('輸入新密碼（4～6 位數字）');
