@@ -675,7 +675,7 @@ function renderHeader() {
       $(dotId).className = 'dot ' + srcState(src);
       $(valId).textContent = '1台幣≈' + fmt(krwPer(r), 4) + '韓元';
       var phone = src.via === 'iphone' ? '（手機查官網 ' + ago(src.checked_at) + '）' : src.via === 'claude' ? '（雲端自動查官網 ' + ago(src.checked_at) + '）' : '';
-      $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') : 'Mastercard 官方｜報價日 ' + (src.rate_date || '')) + phone + (src.ok ? '' : '（舊資料）') + '｜在韓刷韓元、台幣入帳，未含銀行手續費 1.5%（刷卡比較已另計）';
+      $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') : 'Mastercard 官方｜報價日 ' + (src.rate_date || '')) + phone + (src.ok ? '' : '（舊資料）') + '｜上面是組織匯率（在韓刷韓元、台幣入帳，未含手續費）；含銀行國外交易手續費 1.5% 後實付 1台幣≈' + fmt(krwPer(r) / 1.015, 4) + '韓元';
     } else if (manualOrg(name)) {
       var mo = manualOrg(name);
       $(dotId).className = 'dot ok';
