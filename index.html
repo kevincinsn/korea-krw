@@ -299,6 +299,12 @@ a.lnk:first-of-type{border-top:0}
     </div>
     <div class="card" id="mtOut"></div>
     <div class="card">
+      <h2>📍 集合點周邊推薦地圖</h2>
+      <div id="mtMap" style="height:320px;border-radius:12px;overflow:hidden"></div>
+      <div class="note">紅色 ⭐ 是建議購買；點標記可看店名、價格、從集合點慢走幾分鐘。</div>
+      <div id="mtNear"></div>
+    </div>
+    <div class="card">
       <button class="btn dark" type="button" id="mtAlarm">⏰ 一鍵設定 iPhone 鬧鐘</button>
       <button class="btn ghost" type="button" id="mtTest">🧪 測試：設 2 分鐘後的鬧鐘</button>
       <button class="btn ghost" type="button" id="mtIcs">📅 加到行事曆（含提醒，備用）</button>
@@ -894,6 +900,7 @@ function renderMeet() {
       '<div class="note">「最晚出發」就是鬧鐘時間。時間以手機當地時間為準（在韓國手機會自動切成韓國時間）。</div>';
   }
   $('mtOut').innerHTML = h;
+  renderMtMap();
 }
 function mtIcs() {
   var se = mtSess(), lv = mtLeave();
@@ -1085,7 +1092,9 @@ function renderEat(stops) {
   var h = '<h2>🍽🛍 自理・自由活動：值得吃、值得買</h2>';
   e.areas.forEach(function (a) {
     var pl = placeById(a.id);
-    h += '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + esc(pl ? pl.zh : a.id) + '</b> <span class="muted">' + esc(a.date.slice(5).replace('-', '/') + '｜' + a.type) + '</span>';
+    var sid = Object.keys(MT_AREA).filter(function (k) { return MT_AREA[k] === a.id; })[0];
+    h += '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + esc(pl ? pl.zh : a.id) + '</b> <span class="muted">' + esc(a.date.slice(5).replace('-', '/') + '｜' + a.type) + '</span>' +
+      (sid ? '<button type="button" class="chip" data-mtgo="' + sid + '" style="margin-left:6px">📍 集合點周邊地圖＋鬧鐘</button>' : '');
     ['eat', 'buy', 'gift'].forEach(function (k) {
       var ms = e.marks.filter(function (m) { return m.area === a.id && m.kind === k; });
       if (!ms.length) return;
@@ -1106,6 +1115,38 @@ function renderEat(stops) {
   $('dayEat').innerHTML = h;
   return e;
 }
+/* 集合點周邊推薦小地圖 */
+var MT_AREA = { 'd1-dinner': 'hwangni', 'd2-lunch': 'eworld', 'd2-free': 'dongseong', 'd3-free': 'lotte', 'd4-dinner': 'biff' }, mtMapObj = null, mtLayer = null;
+function mtSlow(a, b, c, d) { return Math.max(1, Math.ceil(hav(a, b, c, d) * 1.3 / 50)); }
+function renderMtMap() {
+  var se = mtSess(), m = P.mtPt === 'alt' && se.alt_meet ? se.alt_meet : se.meet, area = MT_AREA[se.id];
+  var ms = EAT.markers.filter(function (x) { return x.area === area; });
+  $('mtNear').innerHTML = ms.length ? ms.map(function (x) {
+    var w = isFinite(x.lat) ? '慢走約 ' + mtSlow(m.lat, m.lon, x.lat, x.lon) + ' 分' : '園區內';
+    return '<div style="margin:6px 0;font-size:14px">' + EAT_ICON[x.kind] + ' ' + (x.buy ? '<b style="color:var(--bad)">⭐建議購買</b> ' : '') + '<b>' + esc(x.zh) + '</b><div class="muted" style="font-size:12px">₩' + esc(x.price || '待確認') + '｜' + w + (x.approx ? '｜位置約略' : '') + '</div>' +
+      (x.addr ? '<div class="links"><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(x.addr) + '">NAVER</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + encodeURIComponent(x.addr) + '">Kakao</a></div>' : '') + '</div>';
+  }).join('') : '<div class="muted">這一段暫無推薦店家資料。</div>';
+  if (typeof L === 'undefined' || !$('tab-meet').classList.contains('on')) return;
+  if (!mtMapObj) {
+    mtMapObj = L.map('mtMap', { zoomControl: true });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mtMapObj);
+    mtLayer = L.layerGroup().addTo(mtMapObj);
+  }
+  mtMapObj.invalidateSize();
+  mtLayer.clearLayers();
+  var pts = [[m.lat, m.lon]];
+  L.circle([m.lat, m.lon], { radius: 300, color: '#c62f2f', weight: 1, fillOpacity: 0.05, interactive: false }).addTo(mtLayer);
+  L.marker([m.lat, m.lon], { icon: L.divIcon({ className: '', html: '<div class="mk stop" style="background:#14213d">集</div>', iconSize: [28, 28], iconAnchor: [14, 14] }), zIndexOffset: 1000 })
+    .bindPopup('<b>集合點</b><br>' + esc(m.zh) + (P.mtTime ? '<br>' + esc(P.mtTime) + ' 集合' : '')).addTo(mtLayer);
+  ms.forEach(function (x) {
+    if (!isFinite(x.lat)) return;
+    pts.push([x.lat, x.lon]);
+    L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:' + (x.buy ? '#c62f2f' : '#5c3d99') + ';font-size:14px">' + EAT_ICON[x.kind] + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) })
+      .bindPopup('<b>' + (x.buy ? '⭐建議購買 ' : '') + esc(x.zh) + '</b><br>₩' + esc(x.price || '待確認') + '<br>從集合點慢走約 ' + mtSlow(m.lat, m.lon, x.lat, x.lon) + ' 分' + (x.approx ? '<br><span style="color:#888">位置約略</span>' : '')).addTo(mtLayer);
+  });
+  if (pts.length > 1) mtMapObj.fitBounds(pts, { padding: [30, 30], maxZoom: 17 }); else mtMapObj.setView(pts[0], 16);
+}
+$('dayEat').addEventListener('click', function (e) { var b = e.target.closest('[data-mtgo]'); if (!b) return; P.mtSess = b.getAttribute('data-mtgo'); P.mtSpot = 's0'; P.mtPt = 'main'; setTab('meet'); renderMeet(); window.scrollTo(0, 0); });
 /* 每日行程：集合鬧鐘 */
 var DAY_DATE = { d1: '2026-12-24', d2: '2026-12-25', d3: '2026-12-26', d4: '2026-12-27', d5: '2026-12-28' }, daShown = null;
 function daKey() { return 'da_' + P.day; }
@@ -1344,6 +1385,7 @@ function setTab(t) {
   Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function (s) { s.classList.toggle('on', s.id === 'tab-' + t); });
   saveP();
   if (t === 'map') setTimeout(renderMap, 30);
+  if (t === 'meet') setTimeout(renderMeet, 30);
 }
 $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTab(b.getAttribute('data-tab')); });
 
