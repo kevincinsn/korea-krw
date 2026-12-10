@@ -163,6 +163,8 @@ a.lnk:first-of-type{border-top:0}
     <div class="orgs">
       <div class="org"><div class="t"><span class="dot" id="dVisa"></span>Visa 組織匯率</div><b id="hVisa">—</b><div class="t" id="tVisa">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://www.visa.com.tw/support/consumer/travel-support/exchange-rate-calculator.html">官網</a><button type="button" data-man="visa">✏️ 輸入</button></div></div>
       <div class="org"><div class="t"><span class="dot" id="dMc"></span>Mastercard 組織匯率</div><b id="hMc">—</b><div class="t" id="tMc">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://www.mastercard.com/global/en/personal/get-support/currency-exchange-rate-converter.html">官網</a><button type="button" data-man="mc">✏️ 輸入</button></div></div>
+      <div class="org"><div class="t"><span class="dot" id="dBot"></span>台灣銀行 現鈔賣出</div><b id="hBot">—</b><div class="t" id="tBot">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://rate.bot.com.tw/xrt?Lang=zh-TW">官網</a></div></div>
+      <div class="org"><div class="t"><span class="dot" id="dMega"></span>兆豐銀行 現鈔賣出</div><b id="hMega">—</b><div class="t" id="tMega">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://www.megabank.com.tw/personal/savings/foreign-service/forex">官網</a></div></div>
     </div>
     <div class="muted" style="margin-top:8px" id="hFetch">匯率每 10 秒確認一次</div>
   </header>
@@ -684,6 +686,15 @@ function renderHeader() {
   }
   one(v, 'dVisa', 'hVisa', 'tVisa', 'visa');
   one(m, 'dMc', 'hMc', 'tMc', 'mc');
+  function bank(src, dotId, valId, timeId) {
+    var r = rateOf(src);
+    if (!isFinite(r)) { $(dotId).className = 'dot bad'; $(valId).textContent = '暫無法取得'; $(timeId).textContent = '讀取中或官網暫停'; return; }
+    $(dotId).className = 'dot ' + srcState(src);
+    $(valId).textContent = '1台幣≈' + fmt(1 / r, 2) + '韓元';
+    $(timeId).textContent = '牌告賣出 ' + r.toFixed(5) + '｜每萬 NT$' + fmt(r * UNIT) + '｜掛牌 ' + ago(src.rate_time) + (src.ok === false ? '（舊資料）' : '');
+  }
+  bank(R.bot, 'dBot', 'hBot', 'tBot');
+  bank(R.mega, 'dMega', 'hMega', 'tMega');
 }
 
 /* ---------- 換韓元 ---------- */
