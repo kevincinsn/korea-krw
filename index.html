@@ -80,6 +80,8 @@ table.rank td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabul
 .daycard .rt{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:2px 10px 2px 4px;font-size:13px;white-space:nowrap}
 .daycard .rt i{font-style:normal;display:inline-block;width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:var(--c);margin-right:4px;font-size:12px;font-weight:800}
 .daycard .arr{margin:0 4px;color:#9fb0d4}
+.daycard .leg{display:inline-block;margin:0 4px;font-size:12px;color:#ffd166;white-space:nowrap}
+.daycard .legsum{font-size:12px;color:#cfd8ee;margin-top:2px}
 .daycard .meal,.daycard .cash{font-size:13px;color:#dfe5f2;margin-top:4px}
 .mk{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
 .mk.stop{width:28px;height:28px;color:#fff;font-weight:800;font-size:14px}
@@ -976,11 +978,55 @@ function renderDayBar() {
   var on = $('dayBar').querySelector('.on');
   if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' });
 }
+/* 道路車程：OSRM 實際道路路線（手機開頁時查詢，結果存手機 30 天） */
+var ROUTE_KEY = 'krwtool.routes.v1', ROUTES = (function () { try { return JSON.parse(localStorage.getItem(ROUTE_KEY)) || {}; } catch (e) { return {}; } })(), routeBusy = {};
+function routeSig(dd) { return dd.route.map(function (id) { var pl = placeById(id); return pl ? pl.lon.toFixed(5) + ',' + pl.lat.toFixed(5) : ''; }).join(';'); }
+function routeOf(dd) { var r = ROUTES[dd.id]; return r && r.sig === routeSig(dd) && Date.now() - r.at < 30 * 864e5 ? r : null; }
+function fetchRoutes() {
+  DAYS.forEach(function (dd) {
+    if (dd.route.length < 2 || routeOf(dd) || routeBusy[dd.id]) return;
+    var sig = routeSig(dd); if (sig.indexOf(';;') >= 0 || !sig) return;
+    routeBusy[dd.id] = 1;
+    fetch('https://router.project-osrm.org/route/v1/driving/' + sig + '?overview=full&geometries=geojson&steps=false')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || j.code !== 'Ok' || !j.routes || !j.routes[0]) throw 0;
+        var rt = j.routes[0];
+        ROUTES[dd.id] = { sig: sig, at: Date.now(), legs: rt.legs.map(function (l) { return { d: l.distance, t: l.duration }; }),
+          geo: rt.geometry.coordinates.map(function (c) { return [+c[1].toFixed(5), +c[0].toFixed(5)]; }) };
+        try { localStorage.setItem(ROUTE_KEY, JSON.stringify(ROUTES)); } catch (e) {}
+        if (P.day === dd.id || P.day === 'all') renderMap();
+      })
+      .catch(function () { routeBusy[dd.id] = 'fail'; if (P.day === dd.id) renderDayCard(dayStops()); });
+  });
+}
+function legTxt(l) { if (!l) return ''; var m = Math.round(l.t / 60); return (l.d >= 1000 ? (l.d / 1000).toFixed(1) + ' km' : Math.round(l.d) + ' m') + '・' + (m >= 60 ? Math.floor(m / 60) + ' 小時 ' + (m % 60) + ' 分' : Math.max(1, m) + ' 分'); }
 function renderDayCard(stops) {
   var d = dayById(P.day);
   var route = d.id === 'all' ? DAYS.filter(function (x) { return x.id !== 'all'; }).map(function (x) { return '<span class="rt" style="--c:' + x.color + '"><i>●</i>' + esc(x.label) + '</span>'; }).join(' ')
-    : stops.map(function (s) { return '<span class="rt" style="--c:' + d.color + '"><i>' + s.n + '</i>' + esc(s.pl.zh) + '</span>'; }).join('<span class="arr">→</span>');
-  $('dayCard').innerHTML = '<div class="dd">' + esc(d.date) + '</div><div class="route">' + route + '</div>' +
+    : (function () {
+      var rt = routeOf(d), fail = routeBusy[d.id] === 'fail';
+      return stops.map(function (s, i) {
+        var leg = i ? (rt ? '<span class="leg">🚌 ' + legTxt(rt.legs[i - 1]) + '</span>' : '<span class="leg">🚌 ' + (fail ? '車程待確認' : '車程查詢中…') + '</span>') : '';
+        return (i ? '<span class="arr">→</span>' + leg + '<span class="arr">→</span>' : '') + '<span class="rt" style="--c:' + d.color + '"><i>' + s.n + '</i>' + esc(s.pl.zh) + '</span>';
+      }).join('');
+    })();
+  var rts = d.id !== 'all' && routeOf(d), sum = '';
+  if (d.id === 'all') {
+    var gd = 0, gt = 0, miss = 0, rowsH = '';
+    DAYS.forEach(function (x) {
+      if (x.route.length < 2) return;
+      var r = routeOf(x), dd2 = 0, tt2 = 0;
+      if (r) r.legs.forEach(function (l) { dd2 += l.d; tt2 += l.t; }); else miss++;
+      gd += dd2; gt += tt2;
+      rowsH += '<div class="legsum"><span style="color:' + x.color + '">●</span> ' + esc(x.label) + '：' + (r ? legTxt({ d: dd2, t: tt2 }) + '（' + r.legs.length + ' 段）' : (routeBusy[x.id] === 'fail' ? '待確認' : '查詢中…')) + '</div>';
+    });
+    sum = '<div class="legsum" style="margin-top:6px"><b>🚌 每日搭車統計</b></div>' + rowsH +
+      '<div class="legsum" style="font-size:14px;color:#ffd166;margin-top:4px"><b>五天累計：' + (miss ? '（尚有 ' + miss + ' 天待確認）' : legTxt({ d: gd, t: gt })) + '</b></div>' +
+      '<div class="legsum">依實際道路路線計算，不含停車上下車；遊覽車通常比小客車慢一些、尖峰塞車另計。</div>';
+  }
+  if (rts) { var td = 0, tt = 0; rts.legs.forEach(function (l) { td += l.d; tt += l.t; }); sum = '<div class="legsum">全天車程合計 ' + legTxt({ d: td, t: tt }) + '（依實際道路路線計算，不含停車上下車；遊覽車通常比小客車慢一些、尖峰塞車另計）</div>'; }
+  $('dayCard').innerHTML = '<div class="dd">' + esc(d.date) + '</div><div class="route">' + route + '</div>' + sum +
     (d.meals ? '<div class="meal">🍽 ' + esc(d.meals) + '</div>' : '') +
     '<div class="cash">💴 ' + esc(d.cash) + '</div>';
 }
@@ -989,6 +1035,7 @@ function renderMap() {
   if (!dayById(P.day) || DAYS.every(function (d) { return d.id !== P.day; })) P.day = 'pus';
   renderDayBar();
   var stops = dayStops();
+  fetchRoutes();
   renderDayCard(stops);
   Array.prototype.forEach.call(document.querySelectorAll('#sortSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === P.sort); });
   $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_ICON[t] + ' ' + TYPE_LABEL[t] + '</button>'; }).join('');
@@ -1056,7 +1103,11 @@ function renderMap() {
   // route lines (per day, in order)
   var lines = {};
   stops.forEach(function (s) { (lines[s.day.id] = lines[s.day.id] || { c: s.color, ll: [] }).ll.push([s.pl.lat, s.pl.lon]); });
-  Object.keys(lines).forEach(function (k) { if (lines[k].ll.length > 1) L.polyline(lines[k].ll, { color: lines[k].c, weight: 3, dashArray: '6 8', opacity: 0.8 }).addTo(layer); });
+  Object.keys(lines).forEach(function (k) {
+    var rt = routeOf(dayById(k));
+    if (rt && rt.geo.length > 1) L.polyline(rt.geo, { color: lines[k].c, weight: 4, opacity: 0.75 }).addTo(layer);
+    else if (lines[k].ll.length > 1) L.polyline(lines[k].ll, { color: lines[k].c, weight: 3, dashArray: '6 8', opacity: 0.8 }).addTo(layer);
+  });
   stops.forEach(function (s) {
     if (s.dup) return;
     L.circle([s.pl.lat, s.pl.lon], { radius: 800, color: s.color, weight: 1, fillOpacity: 0.05, interactive: false }).addTo(layer);
