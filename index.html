@@ -305,7 +305,7 @@ a.lnk:first-of-type{border-top:0}
     <div class="card">
       <h2>「集合鬧鐘」捷徑（5 個動作，照順序加）</h2>
       <div class="note">已經做過舊版的：打開捷徑「集合鬧鐘」，把裡面的動作按 ⊗ 全部刪掉，再照下面重加。</div>
-      <div class="check">① 搜尋 <b>分割</b> → 加「<b>分割文字</b>」→ 點「新行」改成「<b>自訂</b>」→ 在旁邊框輸入一個直線符號 <b>|</b>（數字鍵盤 #+= 那頁）</div>
+      <div class="check">① 搜尋 <b>分割</b> → 加「<b>分割文字</b>」→ 分隔方式維持「<b>新行</b>」不用改；後面的「文字」點一下 → 選取變數 →「<b>捷徑輸入</b>」</div>
       <div class="check">② 搜尋 <b>清單</b> → 加「<b>從清單取得項目</b>」（預設「第一個項目」，不用改）</div>
       <div class="check">③ 搜尋 <b>日期</b> → 加「<b>從輸入取得日期</b>」（會自動用上一步的「項目」）</div>
       <div class="check">④ 再加一次「<b>從清單取得項目</b>」→ 點「第一個項目」改成「<b>最後一個項目</b>」→ 點後面的「日期」改成 選取變數 →「<b>分割文字</b>」</div>
@@ -922,8 +922,8 @@ $('mtAlarm').addEventListener('click', function () {
   mtRun(se.date.replace(/-/g, '/') + ' ' + lv.hm, se.date.slice(5).replace('-', '/') + ' ' + P.mtTime + ' 集合 ' + mtMeetName() + '（' + se.meal + '自由活動）');
 });
 // 傳完整日期＋時間（例如 2026/12/24 18:49），iPhone「從輸入取得日期」才認得出來
-// 傳「日期時間|鬧鐘名稱」，捷徑用分割文字拆開
-function mtRun(txt, label) { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt + '|' + (label || '集合').replace(/\|/g, '／')); }
+// 傳「日期時間（換行）鬧鐘名稱」，捷徑用分割文字（新行）拆開
+function mtRun(txt, label) { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt + '\n' + (label || '集合').replace(/\n/g, ' ')); }
 $('mtTest').addEventListener('click', function () {
   var t = new Date(Date.now() + 2 * 60000);
   mtRun(t.getFullYear() + '/' + mtPad(t.getMonth() + 1) + '/' + mtPad(t.getDate()) + ' ' + mtPad(t.getHours()) + ':' + mtPad(t.getMinutes()), '測試鬧鐘');
