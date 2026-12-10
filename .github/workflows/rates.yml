@@ -41,6 +41,7 @@ jobs:
           while [ $(( $(date +%s) - START )) -lt 20700 ]; do
             rm -rf out && mkdir out
             git clone -q --depth 1 --branch rates "https://x-access-token:${TOKEN}@github.com/${REPO}.git" out 2>/dev/null || true
+            git -C main pull -q --ff-only 2>/dev/null || true  # pick up script changes without waiting for the next run
             python main/scripts/fetch_rates.py out/rates.json
             D=$(date -u +%m/%d/%Y)
             printf 'https://www.visa.com.tw/cmsapi/fx/rates?amount=1&fee=0&utcConvertedDate=%s&exchangedate=%s&fromCurr=TWD&toCurr=KRW' "$D" "$D" > out/visa_url.txt
