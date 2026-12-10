@@ -47,6 +47,10 @@ label.f{display:block;font-size:13px;color:var(--sub);margin:8px 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px}
 .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.refbox{margin-top:8px;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;font-size:13px}
+.refbox summary{font-weight:700;cursor:pointer;min-height:30px;display:flex;align-items:center}
+.refrow{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed rgba(255,255,255,.25)}
+.refrow small{opacity:.8;display:block}
 .ratebox{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px dashed var(--line)}
 .ratebox:first-of-type{border-top:0}
 .ratebox .big{font-weight:800;font-size:16px;text-align:right}
@@ -166,6 +170,7 @@ a.lnk:first-of-type{border-top:0}
       <div class="org"><div class="t"><span class="dot" id="dBot"></span>台灣銀行 現鈔賣出</div><b id="hBot">—</b><div class="t" id="tBot">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://rate.bot.com.tw/xrt?Lang=zh-TW">官網</a></div></div>
       <div class="org"><div class="t"><span class="dot" id="dMega"></span>兆豐銀行 現鈔賣出</div><b id="hMega">—</b><div class="t" id="tMega">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://www.megabank.com.tw/personal/savings/foreign-service/forex">官網</a></div></div>
     </div>
+    <details class="refbox" id="hRefBox"><summary>🔎 比對參考來源（市場中價，非刷卡匯率）</summary><div id="hRef"></div></details>
     <div class="orgact" style="margin-top:8px"><button type="button" id="hReload">🔄 立即更新匯率</button><button type="button" id="hPhone">📱 用手機查 Visa／MC 官網</button></div>
     <div class="muted" style="margin-top:8px" id="hFetch">匯率每 10 秒確認一次｜Visa／MC 每小時自動向官網查詢</div>
   </header>
@@ -645,7 +650,7 @@ function loadRates(manual, quiet) {
     if (sig === lastSig && !manual) { $('hFetch').textContent = head; return; }
     var changed = lastSig !== null && sig !== lastSig;
     lastSig = sig;
-    R.visa = s.visa || null; R.mc = s.mastercard || null; R.bot = s.bot || null; R.mega = s.mega || null; R.mid = s.mid || null; R.fetched = j.fetched_at;
+    R.visa = s.visa || null; R.mc = s.mastercard || null; R.bot = s.bot || null; R.mega = s.mega || null; R.mid = s.mid || null; R.rf = s.ref_fawaz || null; R.rc = s.ref_cf || null; R.fetched = j.fetched_at;
     try { localStorage.setItem('krwtool.rates.cache', JSON.stringify(j)); } catch (e) {}
     $('hFetch').textContent = head;
     if (manual) toast('匯率已更新');
@@ -656,7 +661,7 @@ function loadRates(manual, quiet) {
     var c = null;
     try { c = JSON.parse(localStorage.getItem('krwtool.rates.cache')); } catch (x) {}
     if (c && c.sources) {
-      R.visa = c.sources.visa; R.mc = c.sources.mastercard; R.bot = c.sources.bot; R.mega = c.sources.mega; R.mid = c.sources.mid; R.fetched = c.fetched_at;
+      R.visa = c.sources.visa; R.mc = c.sources.mastercard; R.bot = c.sources.bot; R.mega = c.sources.mega; R.mid = c.sources.mid; R.rf = c.sources.ref_fawaz; R.rc = c.sources.ref_cf; R.fetched = c.fetched_at;
       $('hFetch').textContent = '⚠️ 離線，使用上次資料：' + ago(c.fetched_at);
     } else {
       $('hFetch').textContent = '⚠️ 匯率讀取失敗（' + e.message + '），請稍後重試';
@@ -1333,6 +1338,30 @@ function renderFeeTable() {
   $('feeTable').innerHTML = h;
 }
 
+/* ---------- 比對參考來源（只用來檢查官方匯率是否合理，不用於計算） ---------- */
+function renderRef() {
+  var refs = [
+    ['ExchangeRate-API', 'open.er-api.com，每日更新的市場中價', R.mid, 'https://www.exchangerate-api.com/'],
+    ['Currency API（開源）', 'fawazahmed0，每日彙整多家公開匯率', R.rf, 'https://github.com/fawazahmed0/exchange-api'],
+    ['CurrencyFreaks', '公開每日匯率，以美元交叉換算', R.rc, 'https://currencyfreaks.com/open-rates-api']
+  ];
+  var v = rateOf(R.visa), m = rateOf(R.mc), ks = [];
+  var rows = refs.map(function (it) {
+    var s = it[2], st = srcState(s);
+    if (st === 'bad') return '<div class="refrow"><div><span class="dot bad"></span><b>' + it[0] + '</b><small>' + it[1] + '｜暫時讀不到</small></div></div>';
+    var k = s.krw_per_twd || 1 / s.twd_per_krw; ks.push(k);
+    var t = String(s.rate_time || '').length > 10 ? ago(s.rate_time) : '資料日 ' + (s.rate_date || s.rate_time || '');
+    return '<div class="refrow"><div><span class="dot ' + st + '"></span><a target="_blank" rel="noopener" style="color:inherit" href="' + it[3] + '"><b>' + it[0] + '</b></a><small>' + it[1] + '｜' + esc(t) + (st === 'stale' ? '（舊資料）' : '') + '</small></div><b>1台幣≈' + fmt(k, 4) + '韓元</b></div>';
+  });
+  var note = '';
+  if (ks.length) {
+    var avg = ks.reduce(function (a, b) { return a + b; }, 0) / ks.length;
+    var d = function (r) { return isFinite(r) ? ((krwPer(r) / avg - 1) * 100).toFixed(2) + '%' : '—'; };
+    note = '<div class="refrow"><div><b>參考平均 1台幣≈' + fmt(avg, 4) + '韓元</b><small>Visa 與平均差 ' + d(v) + '｜Mastercard 與平均差 ' + d(m) + '。卡組織匯率通常比市場中價差 0～1% 屬正常；超過 2% 請按「官網」核對。</small></div></div>';
+  }
+  $('hRef').innerHTML = rows.join('') + note + '<div class="muted" style="font-size:12px;margin-top:4px">這三個是公開市場中價，只用來對照，網站所有計算都只用 Visa／Mastercard 官方與銀行牌告。</div>';
+}
+
 /* ---------- 官方查 ---------- */
 function renderSrc() {
   var items = [
@@ -1375,7 +1404,7 @@ function renderMembers() {
 }
 /* ---------- render all ---------- */
 function renderAll() {
-  renderHeader(); renderFx(); renderMembers(); renderPay(); renderMeet(); renderCash(); renderSrc(); renderMz();
+  renderHeader(); renderRef(); renderFx(); renderMembers(); renderPay(); renderMeet(); renderCash(); renderSrc(); renderMz();
   saveP();
 }
 
@@ -1694,7 +1723,7 @@ window.addEventListener('storage', function (e) {
   if (e.key === SEC_KEY) { SEC = load(SEC_KEY, SEC); }
 });
 /* ---------- boot ---------- */
-try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; R.mid = cached.sources.mid; } } catch (e) {}
+try { var cached = JSON.parse(localStorage.getItem('krwtool.rates.cache')); if (cached && cached.sources) { R.visa = cached.sources.visa; R.mc = cached.sources.mastercard; R.bot = cached.sources.bot; R.mega = cached.sources.mega; R.mid = cached.sources.mid; R.rf = cached.sources.ref_fawaz; R.rc = cached.sources.ref_cf; } } catch (e) {}
 takePhoneHash();
 renderCardCfg();
 renderFeeTable();

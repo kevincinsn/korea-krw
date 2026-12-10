@@ -97,6 +97,30 @@ def mid():
             "rate_time": iso(t), "url": url, "note": "市場中價（ExchangeRate-API），非 Visa／Mastercard"}
 
 
+def ref_fawaz():
+    """Comparison reference: open-source daily currency API (fawazahmed0), not a card rate."""
+    url = "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json"
+    r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    j = r.json()
+    k = float(j["twd"]["krw"])
+    return {"ok": True, "twd_per_krw": 1 / k, "krw_per_twd": k, "rate_date": j.get("date"),
+            "rate_time": j.get("date"), "url": url}
+
+
+def ref_cf():
+    """Comparison reference: CurrencyFreaks open rates (USD base, daily), TWD/KRW cross."""
+    url = "https://open-rates.currencyfreaks.com/rates"
+    r = requests.get(url, headers={"User-Agent": UA, "Accept": "application/json"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"HTTP {r.status_code}")
+    j = r.json()
+    k = float(j["rates"]["KRW"]) / float(j["rates"]["TWD"])
+    return {"ok": True, "twd_per_krw": 1 / k, "krw_per_twd": k, "rate_date": j.get("date"),
+            "rate_time": j.get("date"), "url": url}
+
+
 def mega():
     url = ("https://www.megabank.com.tw/api/client/ExchangeRate/GetRateData"
            "?sc_lang=zh-TW&sc_site=bank-zh-tw&dic_lang=zh-TW")
@@ -122,7 +146,7 @@ def main():
         except Exception:
             old = {}
     out = {"fetched_at": iso(now_utc), "sources": {}}
-    for name, fn in [("visa", visa), ("mastercard", mastercard), ("bot", bot), ("mega", mega), ("mid", mid)]:
+    for name, fn in [("visa", visa), ("mastercard", mastercard), ("bot", bot), ("mega", mega), ("mid", mid), ("ref_fawaz", ref_fawaz), ("ref_cf", ref_cf)]:
         try:
             v = fn()
             v["fetched_at"] = iso(now_utc)
