@@ -763,15 +763,15 @@ var DAYS = [
     meals: '—', cash: '第一站補給：入境大廳 BNK 釜山銀行（繁中）、新韓銀行（簡中）Global ATM，24 小時。先領當天＋明天用量。' },
   { id: 'hotel', label: '龜浦飯店', color: '#8a5a00', date: '12/24～12/28 四晚連住', route: ['hotel'],
     meals: '早餐：飯店', cash: '往南約 6～7 分到龜浦站一帶；往北約 8～9 分到德川站圓環（KB、BNK、新韓）。周邊 1 公里內沒有收台幣的換錢所。' },
-  { id: 'd1', label: '12/24 慶州', color: '#d6336c', date: 'Day 1｜12/24（四）慶州', route: ['bulguksa', 'woljeong', 'cheomseong', 'hwangni'],
+  { id: 'd1', label: '12/24 慶州', color: '#d6336c', date: 'Day 1｜12/24（四）慶州', route: ['pus', 'bulguksa', 'woljeong', 'cheomseong', 'hwangni', 'hotel'],
     meals: '早：紫菜飯捲＋香蕉牛奶｜午：慶州南瓜鴨｜晚：皇理團路自理', cash: '古蹟區幾乎沒有銀行 ATM；皇理團路一帶有 NH 農協與 KB 國民。' },
-  { id: 'd2', label: '12/25 大邱', color: '#2b8a3e', date: 'Day 2｜12/25（五）大邱', route: ['eworld', 'cheongna', 'dongseong'],
+  { id: 'd2', label: '12/25 大邱', color: '#2b8a3e', date: 'Day 2｜12/25（五）大邱', route: ['hotel', 'eworld', 'cheongna', 'dongseong', 'hotel'],
     meals: '早：飯店｜午：樂園自理｜晚：大邱燉排骨', cash: '聖誕節銀行臨櫃休息，ATM 照常；東城路有 KB、新韓及換錢所。' },
-  { id: 'd3', label: '12/26 海線', color: '#1971c2', date: 'Day 3｜12/26（六）釜山海線', route: ['mipo', 'cheongsapo', 'yonggung', 'lotte'],
+  { id: 'd3', label: '12/26 海線', color: '#1971c2', date: 'Day 3｜12/26（六）釜山海線', route: ['hotel', 'mipo', 'cheongsapo', 'yonggung', 'lotte', 'hotel'],
     meals: '早：飯店｜午：豬肉湯飯｜晚：烤五花', cash: '刷卡＋退稅主戰場（樂天 Outlet），結帳一律選韓元；寺區攤販多收現金。' },
-  { id: 'd4', label: '12/27 市區', color: '#e8590c', date: 'Day 4｜12/27（日）釜山市區', route: ['gamcheon', 'history', 'yongdusan', 'gukje', 'biff'],
+  { id: 'd4', label: '12/27 市區', color: '#e8590c', date: 'Day 4｜12/27（日）釜山市區', route: ['hotel', 'gamcheon', 'history', 'yongdusan', 'gukje', 'biff', 'hotel'],
     meals: '早：飯店｜午：人蔘雞湯｜晚：南浦洞自理', cash: '現金需求最高的一天；南浦洞一帶銀行 ATM 與換錢所集中，週日 ATM 照常。' },
-  { id: 'd5', label: '12/28 回程', color: '#7048e8', date: 'Day 5｜12/28（一）21:50 返台', route: ['jangnim', 'haenyeo', 'gaya', 'pus'],
+  { id: 'd5', label: '12/28 回程', color: '#7048e8', date: 'Day 5｜12/28（一）21:50 返台', route: ['hotel', 'jangnim', 'haenyeo', 'gaya', 'pus'],
     meals: '早：飯店｜午：海女現撈海鮮＋拉麵｜晚：伽倻園區套餐', cash: '郊區 ATM 少、海女村多收現金，前一天先領齊；機場出境大廳有 BNK ATM。' },
   { id: 'all', label: '全部', color: '#14213d', date: '全行程 12/24～12/28', route: [], meals: '', cash: '依日期分色顯示所有活動地點。' }
 ];
@@ -795,12 +795,15 @@ function dayStops() {
   var days = d.id === 'all' ? DAYS.filter(function (x) { return x.id !== 'all'; }) : [d];
   var seen = {};
   days.forEach(function (dd) {
-    dd.route.forEach(function (pid, i) {
+    var n = 0, here = {};
+    dd.route.forEach(function (pid) {
       var pl = placeById(pid);
       if (!pl) return;
-      if (d.id === 'all' && seen[pid]) return;
-      seen[pid] = 1;
-      out.push({ pl: pl, n: i + 1, color: dd.color, day: dd });
+      // 飯店／機場是起訖點：標「宿」「機」；同一點第二次出現只畫路線、不重複標記
+      var tag = pid === 'hotel' ? '宿' : pid === 'pus' ? '機' : String(++n);
+      var dup = !!here[pid] || (d.id === 'all' && !!seen[pid]);
+      here[pid] = 1; seen[pid] = 1;
+      out.push({ pl: pl, n: tag, color: dd.color, day: dd, dup: dup });
     });
   });
   return out;
@@ -916,7 +919,7 @@ function renderMap() {
   });
   $('poiList').innerHTML = h;
   // NAVER nearby search around each stop
-  $('naverBox').innerHTML = '<b>NAVER 以活動地點為中心搜尋</b>' + stops.map(function (s) {
+  $('naverBox').innerHTML = '<b>NAVER 以活動地點為中心搜尋</b>' + stops.filter(function (s) { return !s.dup; }).map(function (s) {
     return '<div class="links" style="margin-top:6px"><span class="muted">' + esc(s.pl.zh) + '：</span>' +
       [['ATM', 'ATM'], ['BNK부산은행', 'BNK'], ['KB국민은행', 'KB'], ['환전소', '換錢所']].map(function (x) {
         return '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(x[0]) + '?c=' + s.pl.lon + ',' + s.pl.lat + ',16,0,0,0,dh">' + x[1] + '</a>';
@@ -935,6 +938,7 @@ function renderMap() {
   stops.forEach(function (s) { (lines[s.day.id] = lines[s.day.id] || { c: s.color, ll: [] }).ll.push([s.pl.lat, s.pl.lon]); });
   Object.keys(lines).forEach(function (k) { if (lines[k].ll.length > 1) L.polyline(lines[k].ll, { color: lines[k].c, weight: 3, dashArray: '6 8', opacity: 0.8 }).addTo(layer); });
   stops.forEach(function (s) {
+    if (s.dup) return;
     L.circle([s.pl.lat, s.pl.lon], { radius: 800, color: s.color, weight: 1, fillOpacity: 0.05, interactive: false }).addTo(layer);
     var ic = L.divIcon({ className: '', html: '<div class="mk stop" style="background:' + s.color + '">' + (d.id === 'all' ? '•' : s.n) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
     L.marker([s.pl.lat, s.pl.lon], { icon: ic, zIndexOffset: 1000 }).bindPopup('<b>' + (d.id === 'all' ? esc(s.day.label) + '｜' : s.n + '. ') + esc(s.pl.zh) + '</b><br>' + esc(s.pl.ko)).addTo(layer);
