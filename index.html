@@ -290,6 +290,7 @@ a.lnk:first-of-type{border-top:0}
     <div class="card" id="mtOut"></div>
     <div class="card">
       <button class="btn dark" type="button" id="mtAlarm">⏰ 一鍵設定 iPhone 鬧鐘</button>
+      <button class="btn ghost" type="button" id="mtTest">🧪 測試：設 2 分鐘後的鬧鐘</button>
       <button class="btn ghost" type="button" id="mtIcs">📅 加到行事曆（含提醒，備用）</button>
       <div class="note">第一次使用要先在 iPhone 做好「集合鬧鐘」捷徑（只做一次，步驟見下方）。之後每次按上面按鈕，就會自動幫你在「時鐘」App 新增鬧鐘。</div>
     </div>
@@ -869,7 +870,13 @@ $('mtGps').addEventListener('click', function () {
 $('mtAlarm').addEventListener('click', function () {
   var lv = mtLeave();
   if (!lv) { toast('請先輸入集合時間和所在位置'); return; }
-  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(lv.hm);
+  mtRun(mtSess().date.replace(/-/g, '/') + ' ' + lv.hm);
+});
+// 傳完整日期＋時間（例如 2026/12/24 18:49），iPhone「從輸入取得日期」才認得出來
+function mtRun(txt) { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt); }
+$('mtTest').addEventListener('click', function () {
+  var t = new Date(Date.now() + 2 * 60000);
+  mtRun(t.getFullYear() + '/' + mtPad(t.getMonth() + 1) + '/' + mtPad(t.getDate()) + ' ' + mtPad(t.getHours()) + ':' + mtPad(t.getMinutes()));
 });
 $('mtIcs').addEventListener('click', mtIcs);
 setInterval(function () { if ($('tab-meet').classList.contains('on')) renderMeet(); }, 30000);
