@@ -303,18 +303,29 @@ a.lnk:first-of-type{border-top:0}
       <div class="note">第一次使用要先在 iPhone 做好「集合鬧鐘」捷徑（只做一次，步驟見下方）。之後每次按上面按鈕，就會自動幫你在「時鐘」App 新增鬧鐘。</div>
     </div>
     <div class="card">
-      <h2>第一次：做「集合鬧鐘」捷徑（4 步，約 1 分鐘）</h2>
-      <div class="check">① 打開「捷徑」App → 右上 <b>＋</b> → 最上方名稱改成 <b>集合鬧鐘</b>（一字不差）</div>
-      <div class="check">② 下方「搜尋動作」打 <b>日期</b>，點行事曆圖示的「<b>從輸入取得日期</b>」加入（它會自動用「捷徑輸入」）</div>
-      <div class="check">③ 再搜尋 <b>鬧鐘</b>，點時鐘圖示的「<b>加入鬧鐘</b>」（不要選尋找／切換／刪除鬧鐘）</div>
-      <div class="check">④ 點「加入鬧鐘」裡淡藍色的時間 → <b>選取變數</b> → 點上一步的「<b>日期</b>」→ 右上 <b>完成</b></div>
-      <div class="note">做完回到這頁按「一鍵設定 iPhone 鬧鐘」，第一次 iPhone 會問是否允許加入鬧鐘，按 <b>一律允許</b>。如果捷徑不靈，用「加到行事曆」也會在時間到前響提醒。</div>
+      <h2>「集合鬧鐘」捷徑（5 個動作，照順序加）</h2>
+      <div class="note">已經做過舊版的：打開捷徑「集合鬧鐘」，把裡面的動作按 ⊗ 全部刪掉，再照下面重加。</div>
+      <div class="check">① 搜尋 <b>分割</b> → 加「<b>分割文字</b>」→ 點「新行」改成「<b>自訂</b>」→ 在旁邊框輸入一個直線符號 <b>|</b>（數字鍵盤 #+= 那頁）</div>
+      <div class="check">② 搜尋 <b>清單</b> → 加「<b>從清單取得項目</b>」（預設「第一個項目」，不用改）</div>
+      <div class="check">③ 搜尋 <b>日期</b> → 加「<b>從輸入取得日期</b>」（會自動用上一步的「項目」）</div>
+      <div class="check">④ 再加一次「<b>從清單取得項目</b>」→ 點「第一個項目」改成「<b>最後一個項目</b>」→ 點後面的「日期」改成 選取變數 →「<b>分割文字</b>」</div>
+      <div class="check">⑤ 搜尋 <b>鬧鐘</b> → 加「<b>加入鬧鐘</b>」→ 點時間 → 選取變數 →「<b>日期</b>」；點名稱「鬧鐘」→ 刪掉 → 選取變數 → ④ 的「<b>項目</b>」→ 右上 <b>完成</b></div>
+      <div class="note">做完按「🧪 測試」，時鐘 App 會多一個名為「測試鬧鐘」的 2 分鐘後鬧鐘，就代表成功。</div>
   </section>
 
   <!-- ===== 提款地圖 ===== -->
   <section class="tab" id="tab-map">
     <div class="daybar" id="dayBar"></div>
     <div class="card daycard" id="dayCard"></div>
+    <div class="card" id="dayAlarm" style="display:none">
+      <h2>⏰ 今天的集合鬧鐘</h2>
+      <div class="row"><span style="flex:0 0 70px">集合地點</span><select class="inp sm" id="daPt" style="flex:1"></select></div>
+      <div class="row" style="margin-top:6px"><span style="flex:0 0 70px">集合時間</span><input class="inp sm" id="daTime" type="time" style="flex:1"></div>
+      <div class="row" style="margin-top:6px"><span style="flex:0 0 70px">提早</span><input class="inp sm" id="daEarly" inputmode="numeric" style="flex:1"><span class="muted">分鐘響（走回去＋緩衝）</span></div>
+      <div id="daOut" class="note"></div>
+      <button class="btn dark" type="button" id="daGo">⏰ 一鍵設定 iPhone 鬧鐘</button>
+      <div class="note">鬧鐘名稱會寫「月/日 集合時間 地點」。自由活動要依所在店家算走路時間，可到「⏰ 集合」分頁。</div>
+    </div>
     <div class="card" style="padding:8px">
       <div id="map"></div>
       <div class="note" style="margin:6px 4px 0">編號圓點＝當天活動地點（依行程順序以虛線連接），淡色圈＝800 公尺範圍。點標記會開名稱並捲到下方卡片；點卡片地圖會移過去。</div>
@@ -907,13 +918,15 @@ $('mtGps').addEventListener('click', function () {
 $('mtAlarm').addEventListener('click', function () {
   var lv = mtLeave();
   if (!lv) { toast('請先輸入集合時間和所在位置'); return; }
-  mtRun(mtSess().date.replace(/-/g, '/') + ' ' + lv.hm);
+  var se = mtSess();
+  mtRun(se.date.replace(/-/g, '/') + ' ' + lv.hm, se.date.slice(5).replace('-', '/') + ' ' + P.mtTime + ' 集合 ' + mtMeetName() + '（' + se.meal + '自由活動）');
 });
 // 傳完整日期＋時間（例如 2026/12/24 18:49），iPhone「從輸入取得日期」才認得出來
-function mtRun(txt) { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt); }
+// 傳「日期時間|鬧鐘名稱」，捷徑用分割文字拆開
+function mtRun(txt, label) { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(txt + '|' + (label || '集合').replace(/\|/g, '／')); }
 $('mtTest').addEventListener('click', function () {
   var t = new Date(Date.now() + 2 * 60000);
-  mtRun(t.getFullYear() + '/' + mtPad(t.getMonth() + 1) + '/' + mtPad(t.getDate()) + ' ' + mtPad(t.getHours()) + ':' + mtPad(t.getMinutes()));
+  mtRun(t.getFullYear() + '/' + mtPad(t.getMonth() + 1) + '/' + mtPad(t.getDate()) + ' ' + mtPad(t.getHours()) + ':' + mtPad(t.getMinutes()), '測試鬧鐘');
 });
 $('mtIcs').addEventListener('click', mtIcs);
 setInterval(function () { if ($('tab-meet').classList.contains('on')) renderMeet(); }, 30000);
@@ -1045,6 +1058,36 @@ function fetchRoutes() {
   });
 }
 function legTxt(l) { if (!l) return ''; var m = Math.round(l.t / 60); return (l.d >= 1000 ? (l.d / 1000).toFixed(1) + ' km' : Math.round(l.d) + ' m') + '・' + (m >= 60 ? Math.floor(m / 60) + ' 小時 ' + (m % 60) + ' 分' : Math.max(1, m) + ' 分'); }
+/* 每日行程：集合鬧鐘 */
+var DAY_DATE = { d1: '2026-12-24', d2: '2026-12-25', d3: '2026-12-26', d4: '2026-12-27', d5: '2026-12-28' }, daShown = null;
+function daKey() { return 'da_' + P.day; }
+function daState() { P.da = P.da || {}; return P.da[P.day] = P.da[P.day] || { early: 10 }; }
+function renderDayAlarm(stops) {
+  var date = DAY_DATE[P.day];
+  $('dayAlarm').style.display = date ? '' : 'none';
+  if (!date) { daShown = null; return; }
+  var st = daState();
+  if (daShown !== P.day) {
+    daShown = P.day;
+    var pts = stops.filter(function (s) { return !s.dup && s.pl.id !== 'pus'; });
+    if (!st.pt) st.pt = (pts.filter(function (s) { return s.pl.id !== 'hotel'; })[0] || pts[0]).pl.id;
+    $('daPt').innerHTML = pts.map(function (s) { return '<option value="' + s.pl.id + '"' + (s.pl.id === st.pt ? ' selected' : '') + '>' + esc(s.n + '. ' + s.pl.zh) + '</option>'; }).join('');
+    $('daTime').value = st.t || ''; $('daEarly').value = st.early;
+  }
+  var o = daCalc();
+  $('daOut').innerHTML = o ? '鬧鐘會在 <b style="font-size:18px;color:var(--bad)">' + o.hm + '</b> 響，名稱「' + esc(o.label) + '」' : '先輸入領隊宣布的集合時間。';
+}
+function daCalc() {
+  var st = daState(), date = DAY_DATE[P.day];
+  if (!st.t || !date) return null;
+  var e = num(st.early); if (!(e >= 0)) e = 0;
+  var hm = st.t.split(':'), m = (+hm[0] * 60 + +hm[1] - e + 1440) % 1440, pl = placeById(st.pt);
+  return { hm: mtPad(Math.floor(m / 60)) + ':' + mtPad(m % 60), date: date, label: date.slice(5).replace('-', '/') + ' ' + st.t + ' 集合 ' + (pl ? pl.zh : '') };
+}
+$('daPt').addEventListener('change', function () { daState().pt = this.value; renderDayAlarm([]); saveP(); });
+$('daTime').addEventListener('input', function () { daState().t = this.value; renderDayAlarm([]); saveP(); });
+$('daEarly').addEventListener('input', function () { daState().early = num(this.value); renderDayAlarm([]); saveP(); });
+$('daGo').addEventListener('click', function () { var o = daCalc(); if (!o) { toast('請先輸入集合時間'); return; } mtRun(o.date.replace(/-/g, '/') + ' ' + o.hm, o.label); });
 function renderDayCard(stops) {
   var d = dayById(P.day);
   var route = d.id === 'all' ? DAYS.filter(function (x) { return x.id !== 'all'; }).map(function (x) { return '<span class="rt" style="--c:' + x.color + '"><i>●</i>' + esc(x.label) + '</span>'; }).join(' ')
@@ -1081,6 +1124,7 @@ function renderMap() {
   var stops = dayStops();
   fetchRoutes();
   renderDayCard(stops);
+  renderDayAlarm(stops);
   Array.prototype.forEach.call(document.querySelectorAll('#sortSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === P.sort); });
   $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_ICON[t] + ' ' + TYPE_LABEL[t] + '</button>'; }).join('');
   $('onlyBank').checked = !!P.onlyBank;
