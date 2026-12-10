@@ -242,6 +242,14 @@ a.lnk:first-of-type{border-top:0}
       <div class="check">4️⃣ 畫面若問要用「新台幣 TWD」還是「韓元 KRW」結算，一律選 <b>韓元 KRW（Without Conversion）</b>，選台幣會被多收 DCC 匯差</div>
       <div class="infobox">機台手續費會在確認前顯示在畫面上，金額以畫面為準。</div>
     </div>
+    <div class="card">
+      <h2>💴 每日要準備多少韓元現金</h2>
+      <div class="note">原則：能刷卡都刷卡，現金只留給路邊攤、市場小吃（只收現金）。數量可以自己改。</div>
+      <div class="row" style="margin-top:8px"><span>幾個人</span><input class="inp sm" id="cpN" inputmode="numeric" style="flex:0 0 90px"><span class="muted">人</span></div>
+      <div id="cpDays"></div>
+      <div id="cpSum" style="margin-top:8px"></div>
+      <div class="note">單價是韓國路邊攤常見價格（攻略整理），以現場為準。小費依旅行社是台幣每人每日 NT$300，不用準備韓元（待領隊確認）。ATM 如果吐出 5 萬元鈔，到便利店買東西就能換開成萬元鈔。</div>
+    </div>
   </section>
 
   <!-- ===== 刷卡比較 ===== -->
@@ -787,6 +795,35 @@ function renderCardCfg() {
   $('cardCfg').innerHTML = h;
 }
 
+/* ---------- 每日現金需求 ---------- */
+var CASH = {"prices":{"hotteok_糖餅":3000,"seed_hotteok_種子糖餅":3000,"eomuk_魚板":3000,"eomuk_南浦洞魚板":5000,"tteokbokki_辣炒年糕":5000,"bibim_dangmyeon_拌冬粉":5000,"gamcheon_snack_甘川小吃":3000,"gaya_milmyeon_떡만두국":9000},"days":[{"date":"2026-12-24","where":"慶州 皇理團路","cash_items":["hotteok_糖餅","eomuk_魚板"],"per_person_krw":[6000,6000]},{"date":"2026-12-25","where":"大邱 東城路（E-World 全可刷）","cash_items":["hotteok_糖餅","tteokbokki_辣炒年糕"],"per_person_krw":[8000,8000]},{"date":"2026-12-26","where":"海東龍宮寺參道（Outlet 全可刷）","cash_items":["eomuk_魚板","hotteok_糖餅"],"per_person_krw":[6000,6000]},{"date":"2026-12-27","where":"甘川文化村、國際市場、BIFF","cash_items":["gamcheon_snack_甘川小吃","seed_hotteok_種子糖餅","tteokbokki_辣炒年糕","bibim_dangmyeon_拌冬粉","eomuk_南浦洞魚板"],"optional":["gaya_milmyeon_떡만두국"],"per_person_krw":[21000,30000]},{"date":"2026-12-28","where":"長林浦口、海女村（團體供餐）","cash_items":[],"per_person_krw":[0,0]}]};
+var CASH_ZH = function (k) { return k.split('_').slice(1).join('_') || k; };
+function cpQty(di, k, opt) { var q = P.cpQ && P.cpQ[di + '|' + k]; return q == null ? (opt ? 0 : 1) : q; }
+function renderCash() {
+  if (!(num(P.cpN) > 0)) P.cpN = 2;
+  if (document.activeElement !== $('cpN')) $('cpN').value = P.cpN;
+  var n = num(P.cpN), tot = 0, h = '';
+  CASH.days.forEach(function (d, di) {
+    var items = d.cash_items.map(function (k) { return { k: k, opt: false }; }).concat((d.optional || []).map(function (k) { return { k: k, opt: true }; }));
+    var per = 0;
+    var rows = items.map(function (it) {
+      var q = cpQty(di, it.k, it.opt), pr = CASH.prices[it.k] || 0; per += q * pr;
+      return '<div class="row" style="margin-top:4px"><span style="flex:1">' + esc(CASH_ZH(it.k)) + (it.opt ? '（選吃）' : '') + ' <span class="muted">' + won(pr) + '</span></span>' +
+        '<input class="inp sm" data-cp="' + di + '|' + it.k + '" inputmode="numeric" value="' + q + '" style="flex:0 0 56px;text-align:center"><span class="muted">份/人</span></div>';
+    }).join('');
+    var day = per * n; tot += day;
+    h += '<div style="padding:10px 0;border-top:1px solid var(--line)"><div class="row"><b style="flex:1">' + esc(d.date.slice(5).replace('-', '/')) + '｜' + esc(d.where) + '</b><b>' + won(day) + '</b></div>' +
+      (rows || '<div class="muted" style="font-size:13px">團體供餐，不需要現金</div>') + '</div>';
+  });
+  $('cpDays').innerHTML = h;
+  var notes = Math.ceil(tot / UNIT);
+  $('cpSum').innerHTML = '<div class="ratebox"><span>五天現金合計（' + n + ' 人）</span><span class="big">' + won(tot) + '</span></div>' +
+    '<div class="ratebox"><span>建議提領</span><span class="big" style="color:var(--bad)">' + won(notes * UNIT) + '（萬元鈔 ' + notes + ' 張）</span></div>' +
+    '<div class="note">12/27 南浦洞、甘川現金用最多；可以 12/24 在機場 ATM 一次領齊，或先領前三天、12/26 晚上在飯店附近補領。</div>';
+}
+$('cpN').addEventListener('input', function () { var v = num(this.value); if (v > 0) { P.cpN = v; renderCash(); saveP(); } });
+$('cpDays').addEventListener('input', function (e) { var k = e.target.getAttribute('data-cp'); if (!k) return; P.cpQ = P.cpQ || {}; var v = num(e.target.value); P.cpQ[k] = v >= 0 ? v : 0; clearTimeout(renderCash.t); renderCash.t = setTimeout(function () { var a = document.activeElement && document.activeElement.getAttribute('data-cp'); renderCash(); if (a) { var el = document.querySelector('[data-cp="' + a + '"]'); if (el) { el.focus(); el.setSelectionRange(99, 99); } } saveP(); }, 600); });
+
 /* ---------- 自由活動集合提醒 ---------- */
 var MEET = [{"id":"d1-dinner","date":"2026-12-24","meal":"晚餐","zh":"慶州 皇理團路","meet":{"zh":"皇理團路中段（CU 一帶）","lat":35.8388987,"lon":129.2098001},"alt_meet":{"zh":"瞻星台停車場","lat":35.83472,"lon":129.21902,"extra_slow_min":25},"spots":[{"rank":1,"zh":"皇南獨孤食堂","ko":"황남두꺼비식당","walk":[4,6],"price":"12,000–43,000","card":"可","kids":"有兒童椅、兒童餐","hours":"11:00–21:00 休15–17"},{"rank":2,"zh":"小屋 SOO-OK","ko":"소옥","walk":[4,6],"price":"5,500–14,900","card":"可","kids":"有兒童椅","hours":"11:00–21:00 休15:30–17"},{"rank":3,"zh":"鄉花亭","ko":"향화정","walk":[5,7],"price":"15,900–31,000(2人)","card":"可","kids":"待確認","hours":"11:00–21:30 休15–17"},{"rank":4,"zh":"校洞麵屋 大陵苑店","ko":"교동면옥 경주대릉원점","walk":[10,12],"price":"7,000–16,000","card":"可","kids":"有兒童椅","hours":"待確認"},{"rank":5,"zh":"皇南麵包","ko":"황남빵","walk":[7,9],"price":"1,400/個","card":"可","kids":"外帶","hours":"08:00–22:00"},{"rank":6,"zh":"CU 便利店","ko":"CU","walk":[1,1],"price":"—","card":"可","kids":"可","hours":"待確認"}]},{"id":"d2-lunch","date":"2026-12-25","meal":"午餐","zh":"大邱 E-World 園內","meet":{"zh":"E-World 正門","lat":35.8521679,"lon":128.5660265},"spots":[{"rank":1,"zh":"園內自助餐廳 豬排飯","walk":[5,15],"price":"11,000–12,000","card":"可","kids":"無高腳椅"},{"rank":2,"zh":"小吃車 龍捲風馬鈴薯/熱狗","walk":[5,15],"price":"待確認","card":"可","kids":"適合"},{"rank":3,"zh":"冰淇淋/咖啡","walk":[5,15],"price":"約7,000","card":"可","kids":"適合"},{"rank":4,"zh":"83塔餐廳","walk":[10,10],"price":"待確認","card":"可","kids":"待確認"}]},{"id":"d4-dinner","date":"2026-12-27","meal":"晚餐","zh":"釜山 南浦洞・BIFF廣場","meet":{"zh":"BIFF 廣場","lat":35.0987648,"lon":129.0289801},"spots":[{"rank":1,"zh":"18號餛飩","ko":"18번완당집","walk":[2,4],"price":"6,000–16,000","card":"可","kids":"待確認","hours":"全年無休"},{"rank":2,"zh":"奶奶伽倻小麥冷麵","ko":"할매가야밀면","walk":[3,5],"price":"6,000–9,000","card":"待確認","kids":"待確認"},{"rank":3,"zh":"李在模披薩 本店","ko":"이재모피자 본점","walk":[8,10],"price":"9,000–36,000","card":"可","kids":"有兒童椅"},{"rank":4,"zh":"國際市場・富平罐頭市場 路邊攤","walk":[8,12],"price":"2,000–7,000","card":"多現金","kids":"可","hours":"約10:00–20:00"},{"rank":5,"zh":"巨人炸雞","ko":"달인 거인통닭","walk":[18,20],"price":"26,000","card":"可","kids":"外帶"},{"rank":6,"zh":"樂天百貨 光復店 美食街","walk":[20,20],"price":"待確認","card":"可","kids":"適合","hours":"10:30–21:00"},{"rank":7,"zh":"CU / GS25","walk":[1,5],"price":"—","card":"可","kids":"可"}]}];
 var MT_BUF = 10, MT_SHORTCUT = '集合鬧鐘';
@@ -1198,7 +1235,7 @@ function renderMembers() {
 }
 /* ---------- render all ---------- */
 function renderAll() {
-  renderHeader(); renderFx(); renderMembers(); renderPay(); renderMeet(); renderSrc(); renderMz();
+  renderHeader(); renderFx(); renderMembers(); renderPay(); renderMeet(); renderCash(); renderSrc(); renderMz();
   saveP();
 }
 
