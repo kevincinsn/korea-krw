@@ -1,12 +1,16 @@
 name: rates
 
+# GitHub 的排程（cron）對新專案常常好幾小時才跑一次，所以改成：
+# 每次啟動後在同一個工作裡每 5 分鐘抓一次，連續約 5 小時 50 分，
+# 結束前自己再啟動下一輪（workflow_dispatch），不中斷。排程只當備援。
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7 */3 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: rates
@@ -15,32 +19,41 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
         with:
           path: main
-      - name: Check out rates branch
-        run: |
-          git clone --depth 1 --branch rates "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out \
-            || (mkdir out && cd out && git init -b rates && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git")
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python main/scripts/fetch_rates.py out/rates.json
-      - name: Today's Visa query address for the iPhone Shortcut (UTC date)
+      - name: Fetch every 5 minutes (about 5h50m)
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          D=$(date -u +%m/%d/%Y)
-          printf 'https://www.visa.com.tw/cmsapi/fx/rates?amount=1&fee=0&utcConvertedDate=%s&exchangedate=%s&fromCurr=TWD&toCurr=KRW' "$D" "$D" > out/visa_url.txt
-      - name: Commit
+          set +e
+          START=$(date +%s)
+          while [ $(( $(date +%s) - START )) -lt 20700 ]; do
+            rm -rf out && mkdir out
+            git clone -q --depth 1 --branch rates "https://x-access-token:${TOKEN}@github.com/${REPO}.git" out 2>/dev/null || true
+            python main/scripts/fetch_rates.py out/rates.json
+            D=$(date -u +%m/%d/%Y)
+            printf 'https://www.visa.com.tw/cmsapi/fx/rates?amount=1&fee=0&utcConvertedDate=%s&exchangedate=%s&fromCurr=TWD&toCurr=KRW' "$D" "$D" > out/visa_url.txt
+            ( cd out && rm -rf .git && git init -q -b rates \
+              && git config user.name "rates-bot" \
+              && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+              && git add rates.json visa_url.txt \
+              && git commit -q -m "rates $(date -u +%FT%TZ)" \
+              && git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" rates )
+            sleep 300
+          done
+      - name: Start the next round
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
-          # Keep the rates branch at a single commit so it never grows.
-          cd out
-          rm -rf .git
-          git init -q -b rates
-          git config user.name "rates-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add rates.json visa_url.txt
-          git commit -q -m "rates $(date -u +%FT%TZ)"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" rates
+          curl -sS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$REPO/actions/workflows/rates.yml/dispatches" -d '{"ref":"main"}'
