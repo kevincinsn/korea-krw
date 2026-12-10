@@ -166,7 +166,8 @@ a.lnk:first-of-type{border-top:0}
       <div class="org"><div class="t"><span class="dot" id="dBot"></span>台灣銀行 現鈔賣出</div><b id="hBot">—</b><div class="t" id="tBot">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://rate.bot.com.tw/xrt?Lang=zh-TW">官網</a></div></div>
       <div class="org"><div class="t"><span class="dot" id="dMega"></span>兆豐銀行 現鈔賣出</div><b id="hMega">—</b><div class="t" id="tMega">讀取中…</div><div class="orgact"><a target="_blank" rel="noopener" href="https://www.megabank.com.tw/personal/savings/foreign-service/forex">官網</a></div></div>
     </div>
-    <div class="muted" style="margin-top:8px" id="hFetch">匯率每 10 秒確認一次</div>
+    <div class="orgact" style="margin-top:8px"><button type="button" id="hReload">🔄 立即更新匯率</button><button type="button" id="hPhone">📱 用手機查 Visa／MC 官網</button></div>
+    <div class="muted" style="margin-top:8px" id="hFetch">匯率每 10 秒確認一次｜Visa／MC 每小時自動向官網查詢</div>
   </header>
 
   <nav class="tabs" id="tabs">
@@ -673,7 +674,7 @@ function renderHeader() {
     if (isFinite(r) && (!manualOrg(name) || src.ok)) {
       $(dotId).className = 'dot ' + srcState(src);
       $(valId).textContent = '1台幣≈' + fmt(krwPer(r), 2) + '韓元';
-      var phone = src.via === 'iphone' ? '（手機查詢 ' + ago(src.checked_at) + '）' : '';
+      var phone = src.via === 'iphone' ? '（手機查官網 ' + ago(src.checked_at) + '）' : src.via === 'claude' ? '（雲端自動查官網 ' + ago(src.checked_at) + '）' : '';
       $(timeId).textContent = (name === 'visa' ? 'Visa 官方公告｜適用日 ' + (src.rate_date || '') : 'Mastercard 官方｜報價日 ' + (src.rate_date || '')) + phone + (src.ok ? '' : '（舊資料）');
     } else if (manualOrg(name)) {
       var mo = manualOrg(name);
@@ -1442,6 +1443,9 @@ document.querySelector('.orgs').addEventListener('click', function (e) {
   renderAll(); toast(isFinite(x) ? nm + ' 已改用手動數字' : '已取消手動');
 });
 $('reloadRates').addEventListener('click', function () { loadRates(true); });
+$('hReload').addEventListener('click', function () { loadRates(true); toast('已重新讀取全部匯率'); });
+// 手機捷徑「換匯工具」直接向 Visa／Mastercard 官網查最新匯率，查完會自動回到本頁並帶入
+$('hPhone').addEventListener('click', function () { location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent('換匯工具'); });
 
 /* ---------- 維護專區: lock / unlock ---------- */
 var unlocked = false, idleTimer = null;
