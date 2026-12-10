@@ -264,6 +264,7 @@ a.lnk:first-of-type{border-top:0}
       <div class="check">✅ 結帳一律選<b>韓元 KRW</b>，拒絕以台幣結算（DCC）</div>
       <div class="check">✅ 單筆滿 ₩15,000 出示護照可退稅</div>
       <div class="check">✅ 小吃攤、市場、海女村多收現金，現鈔仍要備</div>
+      <div class="check">✅ 星展 eco 與玉山 Unicard 搭配：本期在韓國刷到約 NT$15,000 以前用 <b>星展 eco</b>（加碼 4%，上限 600 點），超過後改刷 <b>玉山 Unicard UP選</b>（加碼 3.5%，每月上限 5,000 點）</div>
     </div>
   </section>
 
@@ -397,6 +398,8 @@ var PAY_DEFAULT = [
   { id: 'cube',   name: '國泰 CUBE（趣旅行 L2）', kind: 'card', org: 'visa', fee: 1.5, back: 3.0, note: 'L2：國泰自扣或 App 繳卡費；權益期限請以官網為準' },
   { id: 'richart',name: '台新 Richart（玩旅刷）', kind: 'card', org: 'visa', fee: 1.5, back: 3.3, note: 'LEVEL 2：台新帳戶自動扣繳' },
   { id: 'tspay',  name: '台新Pay+（Pay著刷）',  kind: 'card', org: 'visa', fee: 1.5, back: 3.8, note: '需商家支援台新Pay+；與玩旅刷擇一切換' },
+  { id: 'unicard',name: '玉山 Unicard（UP選）', kind: 'card', org: 'visa', fee: 1.5, back: 1.0, bonus: 3.5, cap: 5000, note: '官網：2026/7/1–12/31「國外實體」含日本、韓國，一般 1%（需帳單e化＋臺幣帳戶自動扣繳，否則 0.3%）＋UP選加碼 3.5%，每月加碼上限 5,000 點（約刷 NT$142,857）。限實體卡或 Apple/Google/Samsung Pay 面對面交易；UP選月費 149 點（上月刷滿 3 萬且玉山平均資產 30 萬免）。國外交易手續費 1.5%，以國際組織清算日匯率換算。卡別依你的卡面選 Visa／Mastercard。' },
+  { id: 'dbseco', name: '星展 eco 永續卡',      kind: 'card', org: 'mc',   fee: 1.5, back: 1.0, bonus: 4.0, cap: 600,  note: '官網：2026/1/1–12/31 海外 1% 無上限＋日韓等指定地區實體消費加碼 4%，每期帳單加碼上限 600 點（約刷 NT$15,000）。Mastercard；限實體卡或 Apple/Samsung Pay，交易幣別非台幣，T-money 儲值不算。國外交易手續費 1.5%。上限依帳單週期（以入帳日計）。' },
   { id: 'plain',  name: '一般信用卡（無回饋）', kind: 'card', org: 'visa', fee: 1.5, back: 0,   note: '基準' }
 ];
 
@@ -410,7 +413,7 @@ var P = load(PUB_KEY, {
   tab: 'fx', memKrw: 100000, grpNt: 10094, grpKrw: 370000, botManual: '', price10k: null,
   spendKrw: 100000, pay: null, members: [], day: 'pus', onlyBank: false, sort: 'dist', types: { bank: true, atm: true, cvs: true, fx: true }
 });
-if (!Array.isArray(P.pay) || P.pay.length !== PAY_DEFAULT.length) P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT));
+if (!Array.isArray(P.pay) || P.pay.map(function (c) { return c.id; }).join() !== PAY_DEFAULT.map(function (c) { return c.id; }).join()) P.pay = JSON.parse(JSON.stringify(PAY_DEFAULT));
 if (!Array.isArray(P.members)) P.members = [];
 P.members.forEach(function (m) { if (!m.id) m.id = newId('m'); if (!m.u) m.u = 1; });
 var V = load(PRV_KEY, { scroll: 0 });
@@ -699,8 +702,14 @@ function payRows() {
   P.pay.forEach(function (c) {
     var o = orgRate(c.org);
     if (!isFinite(o.r)) return;
-    var eff = o.r * (1 + num(c.fee) / 100) * (1 - num(c.back) / 100); // TWD per KRW, net
-    rows.push({ name: c.name, eff: eff, sub: (c.org === 'mc' ? 'Mastercard' : 'Visa') + (o.fallback ? '（暫以' + o.via + '）' : '') + '｜手續費 ' + c.fee + '%｜回饋 ' + c.back + '%' });
+    // 回饋以帳單台幣消費額（不含手續費）計；加碼部分有上限（點＝台幣）
+    var k = num(P.spendKrw); if (!(k > 0)) k = 100000;
+    var amt = o.r * k, bonus = num(c.bonus) || 0, cap = num(c.cap) || 0;
+    var bonusPts = amt * bonus / 100; if (cap > 0 && bonusPts > cap) bonusPts = cap;
+    var reward = amt * num(c.back) / 100 + bonusPts;
+    var eff = (amt * (1 + num(c.fee) / 100) - reward) / k; // TWD per KRW, net
+    var capped = cap > 0 && amt * bonus / 100 > cap;
+    rows.push({ name: c.name, eff: eff, sub: (c.org === 'mc' ? 'Mastercard' : 'Visa') + (o.fallback ? '（暫以' + o.via + '）' : '') + '｜手續費 ' + c.fee + '%｜回饋 ' + c.back + '%' + (bonus ? '＋加碼 ' + bonus + '%' + (cap ? '（上限 ' + fmt(cap) + ' 點' + (capped ? '，已超過' : '') + '）' : '') : '') + '｜回饋 ' + nt(reward) });
   });
   var b = botRate();
   if (isFinite(b.r)) rows.push({ name: '臺灣銀行 現鈔', eff: b.r, sub: '出發前在台灣換好的現鈔' });
@@ -726,7 +735,7 @@ function renderPay() {
   });
   $('payRank').innerHTML = h;
   var fv = orgRate('visa'), fm = orgRate('mc');
-  $('payFoot').textContent = '回饋以點數等值計算（實付＝組織匯率×（1＋手續費）×（1－回饋））。' + (fv.fallback ? ' Visa 匯率暫無法自動取得，以' + fv.via + '代入。' : '') + (fm.fallback ? ' Mastercard 匯率暫無法自動取得，以' + fm.via + '代入。' : '');
+  $('payFoot').textContent = '實付＝組織匯率換算台幣×（1＋手續費）－回饋；回饋以帳單台幣金額（不含手續費）計，加碼超過上限的部分不算，1 點＝1 元。輸入的金額視為本月（本期）在韓國的刷卡總額。「團內韓元現鈔兌換」就是付現的成本。' + (fv.fallback ? ' Visa 匯率暫無法自動取得，以' + fv.via + '代入。' : '') + (fm.fallback ? ' Mastercard 匯率暫無法自動取得，以' + fm.via + '代入。' : '');
 }
 function renderCardCfg() {
   var h = '';
@@ -734,8 +743,10 @@ function renderCardCfg() {
     h += '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + esc(c.name) + '</b><div class="muted" style="font-size:12px">' + esc(c.note) + '</div>' +
       '<div class="row" style="margin-top:6px"><select class="inp sm" data-i="' + i + '" data-k="org" style="flex:1.2"><option value="visa"' + (c.org === 'visa' ? ' selected' : '') + '>Visa</option><option value="mc"' + (c.org === 'mc' ? ' selected' : '') + '>Mastercard</option></select>' +
       '<input class="inp sm" data-i="' + i + '" data-k="fee" inputmode="decimal" value="' + esc(c.fee) + '" style="flex:1" aria-label="手續費%">' +
-      '<input class="inp sm" data-i="' + i + '" data-k="back" inputmode="decimal" value="' + esc(c.back) + '" style="flex:1" aria-label="回饋%"></div>' +
-      '<div class="muted" style="font-size:11px">卡別｜國外手續費 %｜回饋 %</div></div>';
+      '<input class="inp sm" data-i="' + i + '" data-k="back" inputmode="decimal" value="' + esc(c.back) + '" style="flex:1" aria-label="基本回饋%">' +
+      '<input class="inp sm" data-i="' + i + '" data-k="bonus" inputmode="decimal" value="' + esc(c.bonus || 0) + '" style="flex:1" aria-label="加碼%">' +
+      '<input class="inp sm" data-i="' + i + '" data-k="cap" inputmode="numeric" value="' + esc(c.cap || 0) + '" style="flex:1.2" aria-label="加碼上限點"></div>' +
+      '<div class="muted" style="font-size:11px">卡別｜國外手續費 %｜基本回饋 %｜加碼 %｜加碼上限（點，0＝無上限）</div></div>';
   });
   h += '<button class="btn ghost" type="button" id="payReset">恢復預設</button>';
   $('cardCfg').innerHTML = h;
