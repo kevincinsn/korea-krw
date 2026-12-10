@@ -317,6 +317,7 @@ a.lnk:first-of-type{border-top:0}
   <section class="tab" id="tab-map">
     <div class="daybar" id="dayBar"></div>
     <div class="card daycard" id="dayCard"></div>
+    <div class="card" id="dayEat" style="display:none"></div>
     <div class="card" id="dayAlarm" style="display:none">
       <h2>⏰ 今天的集合鬧鐘</h2>
       <div class="row"><span style="flex:0 0 70px">集合地點</span><select class="inp sm" id="daPt" style="flex:1"></select></div>
@@ -811,7 +812,7 @@ var CASH = {"prices":{"hotteok_糖餅":3000,"seed_hotteok_種子糖餅":3000,"eo
 var CASH_ZH = function (k) { return k.split('_').slice(1).join('_') || k; };
 function cpQty(di, k, opt) { var q = P.cpQ && P.cpQ[di + '|' + k]; return q == null ? (opt ? 0 : 1) : q; }
 function renderCash() {
-  if (!(num(P.cpN) > 0)) P.cpN = 2;
+  if (!(num(P.cpN) > 0) || !P.cpN3) { P.cpN = 3; P.cpN3 = 1; }
   if (document.activeElement !== $('cpN')) $('cpN').value = P.cpN;
   var n = num(P.cpN), tot = 0, h = '';
   CASH.days.forEach(function (d, di) {
@@ -1058,6 +1059,42 @@ function fetchRoutes() {
   });
 }
 function legTxt(l) { if (!l) return ''; var m = Math.round(l.t / 60); return (l.d >= 1000 ? (l.d / 1000).toFixed(1) + ' km' : Math.round(l.d) + ' m') + '・' + (m >= 60 ? Math.floor(m / 60) + ' 小時 ' + (m % 60) + ' 分' : Math.max(1, m) + ' 分'); }
+/* 自理／自由活動：值得吃、值得買 */
+var EAT = {"areas":[{"id":"hwangni","date":"2026-12-24","type":"自理晚餐+自由活動","lat":35.8388987,"lon":129.2098001},{"id":"eworld","date":"2026-12-25","type":"自理午餐+自由活動","lat":35.8521679,"lon":128.5660265},{"id":"dongseong","date":"2026-12-25","type":"自由逛街(有供餐)","lat":35.8729707,"lon":128.5958276},{"id":"lotte","date":"2026-12-26","type":"自由逛街(有供餐)","lat":35.192307,"lon":129.2125516},{"id":"biff","date":"2026-12-27","type":"自理晚餐+自由活動","lat":35.0987648,"lon":129.0289801}],"markers":[{"area":"hwangni","kind":"eat","zh":"皇南獨孤食堂","addr":"경북 경주시 포석로1050번길 16","price":"12,000–43,000","approx":true,"lat":35.8378,"lon":129.2105},{"area":"hwangni","kind":"eat","zh":"小屋 SOO-OK","addr":"경북 경주시 포석로1050번길 29","price":"5,500–14,900","approx":true,"lat":35.838,"lon":129.211},{"area":"hwangni","kind":"eat","zh":"鄉花亭","addr":"경북 경주시 사정로57번길 17","price":"15,900–31,000","approx":true,"lat":35.8405,"lon":129.21},{"area":"hwangni","kind":"eat","zh":"校洞麵屋","addr":"경북 경주시 첨성로 119","price":"7,000–16,000","approx":true,"lat":35.836,"lon":129.2115},{"area":"hwangni","kind":"buy","buy":true,"zh":"皇南麵包（伴手禮）","addr":"경북 경주시 태종로 783","price":"1,400/個、20入 28,000","approx":true,"lat":35.8385,"lon":129.2125},{"area":"hwangni","kind":"gift","buy":true,"zh":"大陵苑藝術倉庫：瞻星台鑰匙圈/磁鐵（送同學）","addr":"경북 경주시 포석로1068번길 27-1","price":"待確認","hours":"平日11–19 週末11–20","approx":true,"lat":35.8395,"lon":129.2108},{"area":"eworld","kind":"eat","zh":"園內自助餐廳 豬排飯","price":"11,000–12,000"},{"area":"eworld","kind":"gift","zh":"E-World 限定小熊周邊","price":"待確認"},{"area":"dongseong","kind":"gift","buy":true,"zh":"Daiso 大邱東城路本店（4層）","addr":"대구 중구 중앙대로 377","price":"≤5,000","hours":"10–22","approx":true,"lat":35.87,"lon":128.5938},{"area":"biff","kind":"eat","zh":"18號餛飩","addr":"부산 중구 비프광장로 31 B1","price":"6,000–16,000","approx":true,"lat":35.0986,"lon":129.0285},{"area":"biff","kind":"eat","zh":"奶奶伽倻小麥冷麵","addr":"부산 중구 광복로 56-14","price":"6,000–9,000","approx":true,"lat":35.0995,"lon":129.0292},{"area":"biff","kind":"eat","zh":"李在模披薩 本店","addr":"부산 중구 광복중앙로 31 2층","price":"9,000–36,000","approx":true,"lat":35.0995,"lon":129.0318},{"area":"biff","kind":"eat","zh":"國際市場・富平罐頭市場路邊攤（現金）","price":"2,000–7,000","lat":35.1011643,"lon":129.0281925},{"area":"biff","kind":"gift","buy":true,"zh":"Daiso 釜山國際市場店：貼紙/文具/髮飾/小包零食（送同學）","addr":"부산 중구 중구로 13","price":"≤5,000","hours":"10–22","approx":true,"lat":35.1005,"lon":129.0265}],"articles":[["慶州","https://www.funliday.com/posts/?p=145677"],["慶州","https://www.trvlogue.com/zh-Hant/gyeongju-sook-restaurant"],["慶州","https://www.gyeongju.go.kr/webzine/GJstory/vol147/html/sub2-11.html"],["E-World","https://aclipse.net/daegus-mini-disneyland-my-e-world-experience/"],["E-World","https://mom-mom.net/en/travel/places/6360a735a784973b9fcddf9c"],["南浦洞","https://www.funliday.com/posts/?p=122536"],["南浦洞","https://travelmapjourney.com/busan-nampo-food-alley-guide/"],["釜山伴手禮","https://www.beauty321.com/post/67691"]]};
+var EAT_ICON = { eat: '🍽', buy: '🛍', gift: '🎁' }, EAT_LABEL = { eat: '值得吃', buy: '伴手禮', gift: '送同學小禮物' };
+function eatFor(stops) {
+  var ids = {}; stops.forEach(function (s) { ids[s.pl.id] = 1; });
+  var areas = EAT.areas.filter(function (a) { return ids[a.id]; });
+  return { areas: areas, marks: EAT.markers.filter(function (m) { return areas.some(function (a) { return a.id === m.area; }); }) };
+}
+function renderEat(stops) {
+  var e = eatFor(stops);
+  if (!e.areas.length) { $('dayEat').style.display = 'none'; return e; }
+  $('dayEat').style.display = '';
+  var h = '<h2>🍽🛍 自理・自由活動：值得吃、值得買</h2>';
+  e.areas.forEach(function (a) {
+    var pl = placeById(a.id);
+    h += '<div style="padding:8px 0;border-top:1px solid var(--line)"><b>' + esc(pl ? pl.zh : a.id) + '</b> <span class="muted">' + esc(a.date.slice(5).replace('-', '/') + '｜' + a.type) + '</span>';
+    ['eat', 'buy', 'gift'].forEach(function (k) {
+      var ms = e.marks.filter(function (m) { return m.area === a.id && m.kind === k; });
+      if (!ms.length) return;
+      h += '<div class="muted" style="margin-top:6px;font-size:12px">' + EAT_ICON[k] + ' ' + EAT_LABEL[k] + '</div>';
+      ms.forEach(function (m) {
+        var q = m.addr || m.zh;
+        h += '<div style="margin:4px 0;font-size:14px">' + (m.buy ? '<b style="color:var(--bad)">⭐建議購買</b> ' : '') + '<b>' + esc(m.zh) + '</b>' +
+          '<div class="muted" style="font-size:12px">₩' + esc(m.price || '待確認') + (m.hours ? '｜' + esc(m.hours) : '') + (m.approx ? '｜地圖位置約略，導航請按 NAVER' : '') + '</div>' +
+          (m.addr ? '<div class="links"><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(q) + '">NAVER</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + encodeURIComponent(q) + '">Kakao</a></div>' : '') + '</div>';
+      });
+    });
+    h += '</div>';
+  });
+  var tags = {}; e.areas.forEach(function (a) { tags[{ hwangni: '慶州', eworld: 'E-World', dongseong: '大邱', lotte: '釜山伴手禮', biff: '南浦洞' }[a.id]] = 1; });
+  var arts = EAT.articles.filter(function (x) { return tags[x[0]] || x[0] === '釜山伴手禮'; });
+  if (arts.length) h += '<div class="muted" style="margin-top:8px;font-size:12px">📰 推薦文章</div>' + arts.map(function (x, i) { return '<div style="font-size:13px"><a target="_blank" rel="noopener" href="' + esc(x[1]) + '">' + esc(x[0]) + ' 推薦 ' + (i + 1) + '</a></div>'; }).join('');
+  h += '<div class="note">送女兒同學、玩伴的小禮物（3～4 樣）建議在 Daiso 買，大多 ₩5,000 以內。</div>';
+  $('dayEat').innerHTML = h;
+  return e;
+}
 /* 每日行程：集合鬧鐘 */
 var DAY_DATE = { d1: '2026-12-24', d2: '2026-12-25', d3: '2026-12-26', d4: '2026-12-27', d5: '2026-12-28' }, daShown = null;
 function daKey() { return 'da_' + P.day; }
@@ -1124,6 +1161,7 @@ function renderMap() {
   var stops = dayStops();
   fetchRoutes();
   renderDayCard(stops);
+  var eatData = renderEat(stops);
   renderDayAlarm(stops);
   Array.prototype.forEach.call(document.querySelectorAll('#sortSeg button'), function (b) { b.classList.toggle('on', b.getAttribute('data-s') === P.sort); });
   $('typeChips').innerHTML = Object.keys(TYPE_LABEL).map(function (t) { return '<button type="button" class="chip' + (P.types[t] ? ' on' : '') + '" data-t="' + t + '">' + TYPE_ICON[t] + ' ' + TYPE_LABEL[t] + '</button>'; }).join('');
@@ -1202,6 +1240,11 @@ function renderMap() {
     var ic = L.divIcon({ className: '', html: '<div class="mk stop" style="background:' + s.color + '">' + (d.id === 'all' ? '•' : s.n) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
     L.marker([s.pl.lat, s.pl.lon], { icon: ic, zIndexOffset: 1000 }).bindPopup('<b>' + (d.id === 'all' ? esc(s.day.label) + '｜' : s.n + '. ') + esc(s.pl.zh) + '</b><br>' + esc(s.pl.ko)).addTo(layer);
     pts.push([s.pl.lat, s.pl.lon]);
+  });
+  eatData.marks.forEach(function (m) {
+    if (!isFinite(m.lat)) return;
+    var ic = L.divIcon({ className: '', html: '<div class="mk" style="background:' + (m.buy ? '#c62f2f' : '#5c3d99') + ';font-size:14px">' + EAT_ICON[m.kind] + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] });
+    L.marker([m.lat, m.lon], { icon: ic, zIndexOffset: 900 }).bindPopup('<b>' + (m.buy ? '⭐建議購買 ' : '') + esc(m.zh) + '</b><br>₩' + esc(m.price || '待確認') + (m.approx ? '<br><span style="color:#888">位置約略</span>' : '')).addTo(layer);
   });
   list.forEach(function (p) {
     var fee = feeOf(p);
