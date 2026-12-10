@@ -168,6 +168,7 @@ a.lnk:first-of-type{border-top:0}
   <nav class="tabs" id="tabs">
     <button type="button" data-tab="fx" class="on">💱 換韓元</button>
     <button type="button" data-tab="pay">💳 刷卡比較</button>
+    <button type="button" data-tab="meet">⏰ 集合</button>
     <button type="button" data-tab="map">🗺️ 提款地圖</button>
     <button type="button" data-tab="info">🏛️ 官方查</button>
   </nav>
@@ -265,6 +266,37 @@ a.lnk:first-of-type{border-top:0}
       <div class="check">✅ 單筆滿 ₩15,000 出示護照可退稅</div>
       <div class="check">✅ 小吃攤、市場、海女村多收現金，現鈔仍要備</div>
       <div class="check">✅ 星展 eco 與玉山 Unicard 搭配：本期在韓國刷到約 NT$15,000 以前用 <b>星展 eco</b>（加碼 4%，上限 600 點），超過後改刷 <b>玉山 Unicard UP選</b>（加碼 3.5%，每月上限 5,000 點）</div>
+    </div>
+  </section>
+
+  <!-- ===== 自由活動集合提醒 ===== -->
+  <section class="tab" id="tab-meet">
+    <div class="card">
+      <h2>⏰ 自由活動集合提醒</h2>
+      <label class="f">哪一段自由活動</label>
+      <select class="inp" id="mtSess"></select>
+      <label class="f">領隊宣布的集合時間</label>
+      <input class="inp" id="mtTime" type="time">
+      <label class="f">集合地點（通常是下車處）</label>
+      <select class="inp" id="mtPt"></select>
+      <label class="f">我現在在哪裡（決定走回去要多久）</label>
+      <select class="inp" id="mtSpot"></select>
+      <div class="row" id="mtManRow" style="margin-top:6px;display:none"><input class="inp" id="mtMan" inputmode="numeric" placeholder="慢慢走要幾分鐘"><span class="muted">分鐘</span></div>
+      <button class="btn ghost" type="button" id="mtGps">📍 用手機定位算走回去要多久</button>
+      <div class="note">慢走以每分鐘 50 公尺、路線繞行 1.3 倍估算，再多留 10 分鐘緩衝。</div>
+    </div>
+    <div class="card" id="mtOut"></div>
+    <div class="card">
+      <button class="btn dark" type="button" id="mtAlarm">⏰ 一鍵設定 iPhone 鬧鐘</button>
+      <button class="btn ghost" type="button" id="mtIcs">📅 加到行事曆（含提醒，備用）</button>
+      <div class="note">第一次使用要先在 iPhone 做好「集合鬧鐘」捷徑（只做一次，步驟見下方）。之後每次按上面按鈕，就會自動幫你在「時鐘」App 新增鬧鐘。</div>
+    </div>
+    <div class="card">
+      <h2>第一次：做「集合鬧鐘」捷徑（3 步，約 1 分鐘）</h2>
+      <div class="check">① 打開「捷徑」App → 右上 <b>＋</b> → 最上方名稱改成 <b>集合鬧鐘</b>（一字不差）</div>
+      <div class="check">② 下方「搜尋動作」打 <b>製作鬧鐘</b>，點它加入</div>
+      <div class="check">③ 點動作裡淡藍色的時間（例如「7:00」）→ 點鍵盤上方 <b>選取變數</b> 或 <b>捷徑輸入</b> → 選「<b>捷徑輸入</b>」→ 按右上 <b>完成</b></div>
+      <div class="note">做完回到這頁按「一鍵設定 iPhone 鬧鐘」，第一次 iPhone 會問「允許製作鬧鐘？」按 <b>一律允許</b>。如果捷徑不靈，用「加到行事曆」也會在時間到前響提醒。</div>
     </div>
   </section>
 
@@ -752,6 +784,94 @@ function renderCardCfg() {
   $('cardCfg').innerHTML = h;
 }
 
+/* ---------- 自由活動集合提醒 ---------- */
+var MEET = [{"id":"d1-dinner","date":"2026-12-24","meal":"晚餐","zh":"慶州 皇理團路","meet":{"zh":"皇理團路中段（CU 一帶）","lat":35.8388987,"lon":129.2098001},"alt_meet":{"zh":"瞻星台停車場","lat":35.83472,"lon":129.21902,"extra_slow_min":25},"spots":[{"rank":1,"zh":"皇南獨孤食堂","ko":"황남두꺼비식당","walk":[4,6],"price":"12,000–43,000","card":"可","kids":"有兒童椅、兒童餐","hours":"11:00–21:00 休15–17"},{"rank":2,"zh":"小屋 SOO-OK","ko":"소옥","walk":[4,6],"price":"5,500–14,900","card":"可","kids":"有兒童椅","hours":"11:00–21:00 休15:30–17"},{"rank":3,"zh":"鄉花亭","ko":"향화정","walk":[5,7],"price":"15,900–31,000(2人)","card":"可","kids":"待確認","hours":"11:00–21:30 休15–17"},{"rank":4,"zh":"校洞麵屋 大陵苑店","ko":"교동면옥 경주대릉원점","walk":[10,12],"price":"7,000–16,000","card":"可","kids":"有兒童椅","hours":"待確認"},{"rank":5,"zh":"皇南麵包","ko":"황남빵","walk":[7,9],"price":"1,400/個","card":"可","kids":"外帶","hours":"08:00–22:00"},{"rank":6,"zh":"CU 便利店","ko":"CU","walk":[1,1],"price":"—","card":"可","kids":"可","hours":"待確認"}]},{"id":"d2-lunch","date":"2026-12-25","meal":"午餐","zh":"大邱 E-World 園內","meet":{"zh":"E-World 正門","lat":35.8521679,"lon":128.5660265},"spots":[{"rank":1,"zh":"園內自助餐廳 豬排飯","walk":[5,15],"price":"11,000–12,000","card":"可","kids":"無高腳椅"},{"rank":2,"zh":"小吃車 龍捲風馬鈴薯/熱狗","walk":[5,15],"price":"待確認","card":"可","kids":"適合"},{"rank":3,"zh":"冰淇淋/咖啡","walk":[5,15],"price":"約7,000","card":"可","kids":"適合"},{"rank":4,"zh":"83塔餐廳","walk":[10,10],"price":"待確認","card":"可","kids":"待確認"}]},{"id":"d4-dinner","date":"2026-12-27","meal":"晚餐","zh":"釜山 南浦洞・BIFF廣場","meet":{"zh":"BIFF 廣場","lat":35.0987648,"lon":129.0289801},"spots":[{"rank":1,"zh":"18號餛飩","ko":"18번완당집","walk":[2,4],"price":"6,000–16,000","card":"可","kids":"待確認","hours":"全年無休"},{"rank":2,"zh":"奶奶伽倻小麥冷麵","ko":"할매가야밀면","walk":[3,5],"price":"6,000–9,000","card":"待確認","kids":"待確認"},{"rank":3,"zh":"李在模披薩 本店","ko":"이재모피자 본점","walk":[8,10],"price":"9,000–36,000","card":"可","kids":"有兒童椅"},{"rank":4,"zh":"國際市場・富平罐頭市場 路邊攤","walk":[8,12],"price":"2,000–7,000","card":"多現金","kids":"可","hours":"約10:00–20:00"},{"rank":5,"zh":"巨人炸雞","ko":"달인 거인통닭","walk":[18,20],"price":"26,000","card":"可","kids":"外帶"},{"rank":6,"zh":"樂天百貨 光復店 美食街","walk":[20,20],"price":"待確認","card":"可","kids":"適合","hours":"10:30–21:00"},{"rank":7,"zh":"CU / GS25","walk":[1,5],"price":"—","card":"可","kids":"可"}]}];
+var MT_BUF = 10, MT_SHORTCUT = '集合鬧鐘';
+function mtSess() { return MEET.filter(function (x) { return x.id === P.mtSess; })[0] || MEET[0]; }
+function mtPad(n) { return (n < 10 ? '0' : '') + n; }
+function mtWalk() {
+  var se = mtSess(), sp = P.mtSpot || 's0', w;
+  if (sp === 'man') w = num(P.mtMan);
+  else if (sp === 'gps') w = num(P.mtGpsMin);
+  else { var o = se.spots[+sp.slice(1)]; w = o ? o.walk[1] : NaN; }
+  if (isFinite(w) && P.mtPt === 'alt' && se.alt_meet) w += se.alt_meet.extra_slow_min || 0;
+  return w;
+}
+function mtLeave() {
+  var t = P.mtTime, w = mtWalk();
+  if (!t || !isFinite(w)) return null;
+  var hm = t.split(':'), m = +hm[0] * 60 + +hm[1] - w - MT_BUF;
+  m = (m + 1440) % 1440;
+  return { hm: mtPad(Math.floor(m / 60)) + ':' + mtPad(m % 60), mins: m, walk: w };
+}
+function mtMeetName() { var se = mtSess(); return P.mtPt === 'alt' && se.alt_meet ? se.alt_meet.zh : se.meet.zh; }
+function renderMeet() {
+  if (!P.mtSess) P.mtSess = MEET[0].id;
+  var se = mtSess();
+  $('mtSess').innerHTML = MEET.map(function (x) { return '<option value="' + x.id + '"' + (x.id === se.id ? ' selected' : '') + '>' + esc(x.date.slice(5).replace('-', '/') + ' ' + x.meal + '｜' + x.zh) + '</option>'; }).join('');
+  if (document.activeElement !== $('mtTime')) $('mtTime').value = P.mtTime || '';
+  $('mtPt').innerHTML = '<option value="main">' + esc(se.meet.zh) + '</option>' + (se.alt_meet ? '<option value="alt"' + (P.mtPt === 'alt' ? ' selected' : '') + '>' + esc(se.alt_meet.zh) + '（多走約 ' + se.alt_meet.extra_slow_min + ' 分）</option>' : '');
+  if (!se.alt_meet) P.mtPt = 'main';
+  var sp = P.mtSpot || 's0';
+  $('mtSpot').innerHTML = se.spots.map(function (o, i) { return '<option value="s' + i + '"' + (sp === 's' + i ? ' selected' : '') + '>' + esc(o.zh) + '（慢走 ' + (o.walk[0] === o.walk[1] ? o.walk[0] : o.walk[0] + '–' + o.walk[1]) + ' 分）</option>'; }).join('') +
+    (isFinite(num(P.mtGpsMin)) ? '<option value="gps"' + (sp === 'gps' ? ' selected' : '') + '>📍 我目前的位置（慢走約 ' + P.mtGpsMin + ' 分）</option>' : '') +
+    '<option value="man"' + (sp === 'man' ? ' selected' : '') + '>其他地方：自己填分鐘</option>';
+  $('mtManRow').style.display = sp === 'man' ? 'flex' : 'none';
+  if (document.activeElement !== $('mtMan')) $('mtMan').value = P.mtMan || '';
+  var lv = mtLeave(), h;
+  if (!P.mtTime) h = '<div class="muted">先輸入領隊宣布的集合時間。</div>';
+  else if (!lv) h = '<div class="muted">請選目前所在店家，或填走回去要幾分鐘。</div>';
+  else {
+    var now = new Date(), nm = now.getHours() * 60 + now.getMinutes(), left = lv.mins - nm;
+    var today = now.getFullYear() + '-' + mtPad(now.getMonth() + 1) + '-' + mtPad(now.getDate()) === se.date;
+    h = '<div class="ratebox"><span>集合</span><span class="big">' + esc(P.mtTime) + '｜' + esc(mtMeetName()) + '</span></div>' +
+      '<div class="ratebox"><span>慢走回去</span><span class="big">約 ' + lv.walk + ' 分＋緩衝 ' + MT_BUF + ' 分</span></div>' +
+      '<div class="ratebox"><span>⏰ 最晚出發</span><span class="big" style="font-size:26px;color:var(--bad)">' + lv.hm + '</span></div>' +
+      (today ? '<div class="ratebox"><span>還能自由活動</span><span class="big">' + (left > 0 ? Math.floor(left / 60) ? Math.floor(left / 60) + ' 小時 ' + (left % 60) + ' 分' : left + ' 分' : '<span style="color:var(--bad)">該出發了！</span>') + '</span></div>' : '') +
+      '<div class="note">「最晚出發」就是鬧鐘時間。時間以手機當地時間為準（在韓國手機會自動切成韓國時間）。</div>';
+  }
+  $('mtOut').innerHTML = h;
+}
+function mtIcs() {
+  var se = mtSess(), lv = mtLeave();
+  if (!lv) { toast('請先輸入集合時間和所在位置'); return; }
+  var d = se.date.replace(/-/g, ''), t = lv.hm.replace(':', '') + '00', mt = (P.mtTime || '').replace(':', '') + '00';
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//korea-krw//meet//ZH', 'BEGIN:VEVENT', 'UID:' + se.id + '-' + Date.now() + '@korea-krw',
+    'DTSTAMP:' + stamp, 'DTSTART:' + d + 'T' + t, 'DTEND:' + d + 'T' + mt, 'SUMMARY:⏰ 出發回集合點（' + P.mtTime + ' 集合）',
+    'LOCATION:' + mtMeetName(), 'DESCRIPTION:' + se.zh + ' ' + se.meal + '自由活動，' + P.mtTime + ' 在' + mtMeetName() + '集合',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:該出發回集合點了', 'TRIGGER:-PT0M', 'END:VALARM',
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:再 10 分鐘要出發', 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a');
+  a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  a.download = '集合提醒_' + se.date.slice(5) + '_' + lv.hm.replace(':', '') + '.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+$('mtSess').addEventListener('change', function () { P.mtSess = this.value; P.mtSpot = 's0'; P.mtPt = 'main'; P.mtGpsMin = null; renderMeet(); saveP(); });
+$('mtTime').addEventListener('input', function () { P.mtTime = this.value; renderMeet(); saveP(); });
+$('mtPt').addEventListener('change', function () { P.mtPt = this.value; renderMeet(); saveP(); });
+$('mtSpot').addEventListener('change', function () { P.mtSpot = this.value; renderMeet(); saveP(); });
+$('mtMan').addEventListener('input', function () { P.mtMan = this.value; renderMeet(); saveP(); });
+$('mtGps').addEventListener('click', function () {
+  if (!navigator.geolocation) { toast('這支手機不支援定位'); return; }
+  toast('定位中…');
+  navigator.geolocation.getCurrentPosition(function (pos) {
+    var se = mtSess(), m = P.mtPt === 'alt' && se.alt_meet ? se.alt_meet : se.meet;
+    var dist = hav(pos.coords.latitude, pos.coords.longitude, m.lat, m.lon);
+    P.mtGpsMin = Math.ceil(dist * 1.3 / 50) - (P.mtPt === 'alt' && se.alt_meet ? se.alt_meet.extra_slow_min || 0 : 0);
+    if (P.mtGpsMin < 1) P.mtGpsMin = 1;
+    P.mtSpot = 'gps'; renderMeet(); saveP();
+    toast('離集合點約 ' + fmt(dist) + ' 公尺');
+  }, function () { toast('無法取得定位，請在設定允許 Safari 使用位置'); }, { enableHighAccuracy: true, timeout: 15000 });
+});
+$('mtAlarm').addEventListener('click', function () {
+  var lv = mtLeave();
+  if (!lv) { toast('請先輸入集合時間和所在位置'); return; }
+  location.href = 'shortcuts://run-shortcut?name=' + encodeURIComponent(MT_SHORTCUT) + '&input=text&text=' + encodeURIComponent(lv.hm);
+});
+$('mtIcs').addEventListener('click', mtIcs);
+setInterval(function () { if ($('tab-meet').classList.contains('on')) renderMeet(); }, 30000);
+
 /* ---------- 提款地圖 ---------- */
 var ATM = null, map = null, layer = null, markers = {};
 var TYPE_LABEL = { bank: '銀行分行', atm: '銀行 ATM', cvs: '超商 ATM', fx: '換錢所／換匯機' };
@@ -1020,7 +1140,7 @@ function renderMembers() {
 }
 /* ---------- render all ---------- */
 function renderAll() {
-  renderHeader(); renderFx(); renderMembers(); renderPay(); renderSrc(); renderMz();
+  renderHeader(); renderFx(); renderMembers(); renderPay(); renderMeet(); renderSrc(); renderMz();
   saveP();
 }
 
