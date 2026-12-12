@@ -1,0 +1,59 @@
+{
+ "fetched_at": "2026-12-13T05:39:02+08:00",
+ "sources": {
+  "visa": {
+   "ok": false,
+   "stale": false,
+   "error": "HTTP 403",
+   "tried_at": "2026-12-13T05:39:02+08:00"
+  },
+  "mastercard": {
+   "ok": false,
+   "stale": false,
+   "error": "HTTP 403",
+   "tried_at": "2026-12-13T05:39:02+08:00"
+  },
+  "bot": {
+   "ok": false,
+   "stale": false,
+   "error": "HTTP 200（台銀網站阻擋自動讀取）",
+   "tried_at": "2026-12-13T05:39:02+08:00"
+  },
+  "mega": {
+   "ok": true,
+   "cash_sell_twd_per_krw": 0.027,
+   "cash_buy_twd_per_krw": 0.0232,
+   "krw_per_twd": 37.03703703703704,
+   "rate_time": "2026-12-13T05:38:12+08:00",
+   "url": "https://www.megabank.com.tw/api/client/ExchangeRate/GetRateData?sc_lang=zh-TW&sc_site=bank-zh-tw&dic_lang=zh-TW",
+   "fetched_at": "2026-12-13T05:39:02+08:00"
+  },
+  "mid": {
+   "ok": true,
+   "twd_per_krw": 0.024952100699891455,
+   "krw_per_twd": 40.076786,
+   "rate_time": "2026-12-12T08:02:32+08:00",
+   "url": "https://open.er-api.com/v6/latest/TWD",
+   "note": "市場中價（ExchangeRate-API），非 Visa／Mastercard",
+   "fetched_at": "2026-12-13T05:39:02+08:00"
+  },
+  "ref_fawaz": {
+   "ok": true,
+   "twd_per_krw": 0.02495234313931499,
+   "krw_per_twd": 40.07639661,
+   "rate_date": "2026-12-11",
+   "rate_time": "2026-12-11",
+   "url": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/twd.json",
+   "fetched_at": "2026-12-13T05:39:02+08:00"
+  },
+  "ref_cf": {
+   "ok": true,
+   "twd_per_krw": 0.024947943386546757,
+   "krw_per_twd": 40.08346437643644,
+   "rate_date": "2026-12-12",
+   "rate_time": "2026-12-12",
+   "url": "https://open-rates.currencyfreaks.com/rates",
+   "fetched_at": "2026-12-13T05:39:02+08:00"
+  }
+ }
+}
