@@ -268,6 +268,9 @@ a.lnk:first-of-type{border-top:0}
 .ew-north{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:#fff3dc;color:#5a3a00;font-size:14px;line-height:1.55}
 .ew-north b:first-child{display:block;font-size:15px;margin-bottom:2px;color:#8a5300}
 .ew-pre{width:100%;border:0;cursor:pointer;background:#2459d6}
+.ew-offst{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f1f3f7;color:var(--ink);font-size:14px;font-weight:700}
+.ew-offst.ok,#ewPreSt.ok{background:#fde8e8;color:#b42323}
+#ewPreSt.ok{padding:6px 10px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -513,6 +516,7 @@ a.lnk:first-of-type{border-top:0}
       <h2>🎢 이월드（E-World 樂園）攻略</h2>
       <div class="muted">대구（大邱）｜135 cm 兒童 3～4 小時玩法｜資料來自 E-World 官網，2026/12/13 查詢</div>
       <div class="ew-now"><span>韓國現在時間</span><b id="ewClock">--:--</b></div>
+      <div class="ew-offst" id="ewOff">離線照片：檢查中…</div>
       <div class="muted" style="margin-top:6px" id="ewClockNote">設施卡片會依韓國時間標出「還沒開／已收」</div>
     </div>
 
@@ -590,7 +594,7 @@ a.lnk:first-of-type{border-top:0}
       <div class="ew-north"><b>方位怎麼看</b>官方導覽圖上沒有指北標示，上方<b>不是北方</b>。我用 OpenStreetMap（開放街圖）比對：正門在園區西北角，83타워（83 塔）在正門的東南東，스카이웨이（空中纜車）從 83 塔往西北下到正門。對回導覽圖：正門在最下面、83 塔在左上、纜車由上往下，所以<b>導覽圖的上方大約是東南方</b>，北方在導覽圖的左下。每站的指向圖有兩個：左邊是實際東南西北（約，取八方位，可能差半格），右邊是拿著導覽圖時該往哪邊走。現場以導覽圖和指標為主。</div>
       <a class="ew-big" href="https://eworld.kr/file/guideMap.pdf" target="_blank" rel="noopener">🗺️ 開官網 가이드맵（導覽地圖 PDF）</a>
       <p class="ew-off">在園區沒訊號時官網地圖打不開，建議出發前先打開一次存到「檔案」。</p>
-      <button type="button" class="ew-big ew-pre" id="ewPre">📥 先把 16 項設施官網照片存進這支手機（約 1 MB）</button><p class="ew-off" id="ewPreSt">出發前在 Wi-Fi 下按一次，園區沒訊號時也看得到照片（存在 Safari 瀏覽器快取，清除網站資料就會不見）。</p>
+      <button type="button" class="ew-big ew-pre" id="ewPre">📥 手動補存設施照片</button><p class="ew-off" id="ewPreSt">離線照片：檢查中…</p><p class="ew-off">有網路時打開這一頁，就會自動在背景把 16 項設施的官網照片（17 張，約 1 MB）和這一頁存進這支手機，不用按。上面這顆按鈕只是手動補存。照片存在 Safari 裡，清除網站資料就會不見。</p>
 
       <div class="ew-step"><div class="n s">S</div><h3>정문（正門）進園</h3><p>下車處官網查不到。以下假設從正門進園；如果車停在 83 塔那一側，就把路線倒過來走：先到 83 塔，搭纜車到正門，再往冒險世界。</p></div>
       <div class="ew-step"><div class="n z-adv">1</div><h3>어드벤처월드（冒險世界）</h3><div class="ew-dir" data-leg="1"></div><p>進城堡大門後直走，穿過魔法世界的旋轉木馬廣場（先不停），往右上走到「어드벤처월드」標誌。</p><ol class="ew-play ew-pl"><li data-r="r1"></li><li data-r="r2"></li><li data-r="r7"></li></ol><p class="ew-note">카멜백 11:00 才開，太早到就先玩碰碰車。</p></div>
@@ -2186,17 +2190,44 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   buildRides();
   Array.prototype.forEach.call(sec.querySelectorAll('.ew-dir[data-leg]'), function (d) { var L = LEGS[d.getAttribute('data-leg')]; if (L) d.innerHTML = dirSvg(L); });
   sec.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.closest('.ew-ph')) t.closest('.ew-ph').classList.add('bad'); }, true);
+  /* 離線照片：打開網頁一次就自動在背景存（只存在這支手機的瀏覽器快取，不進程式庫） */
+  var IMGC = 'krw-ewimg-v1', PAGEC = 'krw-page-v1';
+  var PHURLS = []; RIDES.forEach(function (r) { r.m.forEach(function (mk) { if (mk.ph) PHURLS.push(PHB + mk.ph); }); });
+  var offBusy = false;
+  function offShow(n, msg, done) {
+    var t = '離線照片：已存 ' + n + '／' + PHURLS.length + ' 張' + (msg ? '　' + msg : '');
+    [document.getElementById('ewOff'), document.getElementById('ewPreSt')].forEach(function (el) { if (el) { el.textContent = t; el.classList.toggle('ok', !!done); } });
+  }
+  function offCount(c) { return Promise.all(PHURLS.map(function (u) { return c.match(u, { ignoreVary: true }).then(function (r) { return r ? 1 : 0; }); })).then(function (a) { return a.reduce(function (x, y) { return x + y; }, 0); }); }
+  function offSync(manual) {
+    if (offBusy) return; 
+    if (!('caches' in window) || !window.fetch) { offShow(0, '這個瀏覽器不能離線存照片'); return; }
+    offBusy = true;
+    caches.open(IMGC).then(function (c) {
+      return offCount(c).then(function (have) {
+        if (have >= PHURLS.length) { offShow(have, '✓ 都存好了，沒訊號也看得到', true); return; }
+        if (navigator.onLine === false) { offShow(have, '現在沒網路，有網路時會自動補存'); return; }
+        offShow(have, '存檔中…');
+        var jobs = PHURLS.map(function (u) {
+          return c.match(u, { ignoreVary: true }).then(function (hit) {
+            if (hit) return;
+            return fetch(u, { mode: 'no-cors', referrerPolicy: 'no-referrer', cache: 'reload' }).then(function (res) { return c.put(u, res); }).then(function () { return offCount(c).then(function (n) { offShow(n, '存檔中…'); }); }).catch(function () {});
+          });
+        });
+        return Promise.all(jobs).then(function () { return offCount(c); }).then(function (n) {
+          if (n >= PHURLS.length) offShow(n, '✓ 都存好了，沒訊號也看得到', true);
+          else offShow(n, '有 ' + (PHURLS.length - n) + ' 張沒抓到，下次有網路打開時會自動再補');
+        });
+      });
+    }).then(function () {
+      /* 順便把這一頁本身存起來，第一次打開就能離線開 */
+      return caches.open(PAGEC).then(function (pc) { return Promise.all([pc.add('./').catch(function () {}), pc.add(location.href.split('#')[0]).catch(function () {})]); });
+    }).catch(function () { offShow(0, '這個瀏覽器不能離線存照片'); }).then(function () { offBusy = false; });
+  }
   var pre = document.getElementById('ewPre');
-  if (pre) pre.addEventListener('click', function () {
-    var st = document.getElementById('ewPreSt'), urls = [];
-    RIDES.forEach(function (r) { r.m.forEach(function (mk) { if (mk.ph) urls.push(PHB + mk.ph); }); });
-    var ok = 0, bad = 0; st.textContent = '下載中 0／' + urls.length;
-    urls.forEach(function (u) {
-      var im = new Image(); im.referrerPolicy = 'no-referrer';
-      im.onload = function () { ok++; fin(); }; im.onerror = function () { bad++; fin(); }; im.src = u;
-    });
-    function fin() { st.textContent = (ok + bad < urls.length) ? '下載中 ' + (ok + bad) + '／' + urls.length : (bad ? '存好 ' + ok + ' 張，' + bad + ' 張沒抓到，有網路時再按一次' : '16 項設施照片都存好了（17 張）'); }
-  });
+  if (pre) pre.addEventListener('click', function () { offSync(true); });
+  window.addEventListener('online', function () { offSync(false); });
+  setTimeout(function () { offSync(false); }, 2500);
   render(); setInterval(function () { if (sec.classList.contains('on') && !document.hidden) render(); }, 30000);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
