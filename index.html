@@ -30,7 +30,7 @@ header .muted{color:#b8c2d9}
 .org .t{font-size:11px;color:#b8c2d9}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#888;margin-right:4px;vertical-align:middle}
 .dot.ok{background:#2ecc71}.dot.stale{background:#f39c12}.dot.bad{background:#e74c3c}
-nav.tabs{position:sticky;top:0;z-index:500;background:var(--bg);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:10px 12px}
+nav.tabs{position:sticky;top:0;z-index:500;background:var(--bg);display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 12px}
 nav.tabs button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 2px;font-size:13px;font-weight:600}
 nav.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 section.tab{display:none;padding:0 12px}
@@ -153,6 +153,59 @@ a.lnk:first-of-type{border-top:0}
 #gate .pin{letter-spacing:12px;text-align:center;font-size:26px}
 #gate .pin::placeholder{letter-spacing:2px;font-size:16px}
 .hidden{display:none!important}
+/* ===== E-World 專區 ===== */
+#tab-ew{font-size:16px}
+.ew-hero{background:linear-gradient(160deg,#7a1f2b,#b8323f);color:#fff;border:0}
+.ew-hero h2{font-size:19px;margin:0 0 4px}
+.ew-hero .muted{color:#ffe1e1}
+.ew-now{display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:rgba(255,255,255,.12);border-radius:12px;padding:8px 12px;font-size:15px}
+.ew-now b{font-size:20px}
+.ew-jump{position:sticky;top:var(--ewTop,96px);z-index:400;display:flex;gap:6px;overflow-x:auto;padding:6px 0 8px;margin:0 0 6px;background:var(--bg);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.ew-jump::-webkit-scrollbar{display:none}
+.ew-jump a{flex:0 0 auto;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ew-sec{scroll-margin-top:170px}
+.ew-tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;margin:2px 4px 0 0;background:#f1f3f8;color:var(--sub)}
+.ew-tag.red{background:#fde8e8;color:#b3261e}
+.ew-tag.warn{background:#fff3dc;color:#8a5300}
+.ew-tag.ok{background:#e6f4ee;color:#13855c}
+.ew-ride{display:grid;grid-template-columns:44px 1fr 48px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ew-ride:first-of-type{border-top:0}
+.ew-rank{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ew-ride.top .ew-rank{background:#c62f2f}
+.ew-ride .ko{font-size:18px;font-weight:800;line-height:1.3}
+.ew-ride .zh{font-size:15px;color:var(--ink)}
+.ew-ride .why{font-size:14px;color:var(--sub);margin-top:2px}
+.ew-done{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:22px;color:#c9ced9}
+.ew-ride.did{opacity:.55}
+.ew-ride.did .ew-done{border-color:#c62f2f;color:#c62f2f;background:#fde8e8}
+.ew-step{position:relative;padding:12px 0 14px 54px;border-top:1px solid var(--line)}
+.ew-step:first-of-type{border-top:0}
+.ew-step .n{position:absolute;left:0;top:12px;width:42px;height:42px;border-radius:12px;background:#c62f2f;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.ew-step .n.s{background:var(--navy)}
+.ew-step .n.cable{background:var(--blue)}
+.ew-step h3{font-size:17px;margin:0 0 4px}
+.ew-step .walk{display:inline-block;font-weight:700;font-size:14px;background:#fde8e8;color:#b3261e;border-radius:8px;padding:2px 8px;margin-bottom:4px}
+.ew-step .walk.cable{background:#e6edfb;color:var(--blue)}
+.ew-step p{margin:4px 0;font-size:15px}
+.ew-play{margin:6px 0 0;padding-left:18px;font-size:15px}
+.ew-play li{margin:3px 0}
+.ew-map{width:100%;height:auto;display:block;background:#f7f8fb;border-radius:14px;border:1px solid var(--line)}
+.ew-tbl{width:100%;border-collapse:collapse;font-size:15px}
+.ew-tbl th,.ew-tbl td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.ew-tbl th{font-size:13px;color:var(--sub);border-top:0}
+.ew-tbl td.r{text-align:right;white-space:nowrap;font-weight:700}
+.ew-fee{padding:10px 0;border-top:1px solid var(--line)}
+.ew-fee:first-of-type{border-top:0}
+.ew-fee .t{font-weight:800;font-size:16px}
+.ew-fee .p{display:flex;gap:14px;margin:4px 0 2px;font-size:15px}
+.ew-fee .p b{font-size:17px}
+.ew-note{font-size:14px;color:var(--sub);margin:6px 0 0}
+.ew-list{margin:4px 0 0;padding-left:20px;font-size:15px}
+.ew-list li{margin:4px 0}
+.ew-src{font-size:13px;color:var(--sub);word-break:break-all}
+.ew-src a{color:var(--blue)}
+.ew-big{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:10px}
+.ew-off{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -181,6 +234,7 @@ a.lnk:first-of-type{border-top:0}
     <button type="button" data-tab="meet">⏰ 集合</button>
     <button type="button" data-tab="map">🗺️ 提款地圖</button>
     <button type="button" data-tab="info">🏛️ 官方查</button>
+    <button type="button" data-tab="ew">🎢 E-World</button>
   </nav>
 
   <!-- ===== 換韓元 ===== -->
@@ -388,6 +442,193 @@ a.lnk:first-of-type{border-top:0}
       <div class="check">🔥 自韓國返台，暖暖包不可託運，須手提</div>
       <div class="check">🥩 返台禁帶肉乾、肉類（含肉塊泡麵）及新鮮水果</div>
       <div class="check">🧾 單筆滿 ₩15,000 可辦退稅（醫美療程不退稅）</div>
+    </div>
+  </section>
+
+  <!-- ===== E-World 專區 ===== -->
+  <section class="tab" id="tab-ew">
+    <div class="card ew-hero">
+      <h2>🎢 이월드（E-World 樂園）攻略</h2>
+      <div class="muted">대구（大邱）｜135 cm 兒童 3～4 小時玩法｜資料來自 E-World 官網，2026/12/13 查詢</div>
+      <div class="ew-now"><span>韓國現在時間</span><b id="ewClock">--:--</b></div>
+      <div class="muted" style="margin-top:6px" id="ewClockNote">設施卡片會依韓國時間標出「還沒開／已收」</div>
+    </div>
+
+    <nav class="ew-jump" id="ewJump">
+      <a href="#ew-rank">🏆 名次</a>
+      <a href="#ew-route">🚶 路線</a>
+      <a href="#ew-food">🍜 吃飯</a>
+      <a href="#ew-fee">💰 費用</a>
+      <a href="#ew-tower">🗼 83塔</a>
+      <a href="#ew-tips">⚠️ 注意</a>
+    </nav>
+
+    <!-- 名次 -->
+    <div class="card ew-sec" id="ew-rank">
+      <h2>🏆 135 cm 可玩的 16 項（依推薦名次）</h2>
+      <div class="muted">能不能玩依官網身高規定；名次是推薦順序（樂趣、刺激程度、12 月天氣，也參考官網「BEST 어트랙션（人氣設施）」）。玩過按右邊 ✓ 打勾，只存在這支手機。</div>
+      <div id="ewRides">
+        <div class="ew-ride top" data-id="r1" data-open="11:00"><div class="ew-rank">1</div><div><div class="ko">카멜백</div><div class="zh">駱駝背雲霄飛車｜어드벤처월드（冒險世界）</div><div class="why">110 cm 以上可單獨坐；全長 1,010 公尺，夠刺激但不嚇人</div><span class="ew-tag warn">11:00 才開</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride top" data-id="r2"><div class="ew-rank">2</div><div><div class="ko">범퍼카</div><div class="zh">碰碰車｜어드벤처월드（冒險世界）</div><div class="why">120 cm 以上可以自己開，最容易玩得開心</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride top" data-id="r3" data-open="10:30" data-close="18:20"><div class="ew-rank">3</div><div><div class="ko">허리케인</div><div class="zh">颶風雲霄飛車｜다이나믹월드（動感世界）</div><div class="why">120 cm 以上</div><span class="ew-tag warn">10:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r4"><div class="ew-rank">4</div><div><div class="ko">바이킹</div><div class="zh">大海盜船｜다이나믹월드（動感世界）</div><div class="why">120 cm 以上，經典必玩</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r5"><div class="ew-rank">5</div><div><div class="ko">메가스윙360</div><div class="zh">360 度大擺錘｜다이나믹월드（動感世界）</div><div class="why">官網限 135 cm 以上，剛好在門檻，現場量身可能不過；園內最刺激，怕的話跳過</div><span class="ew-tag red">先量身高</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r6" data-open="11:30" data-close="18:20"><div class="ew-rank">6</div><div><div class="ko">스카이싸이클</div><div class="zh">天空腳踏車｜다이나믹월드（動感世界）</div><div class="why">130 cm 以上，一車 2 人，可以和大人一起踩</div><span class="ew-tag warn">11:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r7" data-close="18:20"><div class="ew-rank">7</div><div><div class="ko">제트레이스</div><div class="zh">噴射飛機｜어드벤처월드（冒險世界）</div><div class="why">110 cm 以上，可自己控制升降</div><span class="ew-tag warn">到 18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r8" data-open="13:30" data-close="18:20"><div class="ew-rank">8</div><div><div class="ko">닌자거북이</div><div class="zh">忍者龜｜매직월드（魔法世界）</div><div class="why">可單獨玩</div><span class="ew-tag warn">13:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r9"><div class="ew-rank">9</div><div><div class="ko">매직열차</div><div class="zh">魔法列車｜매직월드（魔法世界）</div><div class="why">可單獨玩，家庭版小雲霄飛車</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r10"><div class="ew-rank">10</div><div><div class="ko">벌룬레이스</div><div class="zh">熱氣球｜다이나믹월드（動感世界）</div><div class="why">可單獨玩，溫和</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r11"><div class="ew-rank">11</div><div><div class="ko">스위티컵</div><div class="zh">咖啡杯｜매직월드（魔法世界）</div><div class="why">可單獨玩</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r12"><div class="ew-rank">12</div><div><div class="ko">알라딘</div><div class="zh">阿拉丁城堡迷宮｜판타지월드（幻想世界）</div><div class="why">120 cm 以上，步行式城堡迷宮</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r13"><div class="ew-rank">13</div><div><div class="ko">고스트하우스</div><div class="zh">鬼屋｜판타지월드（幻想世界）</div><div class="why">官網規定兒童要和監護人同行；怕鬼就跳過</div><span class="ew-tag red">要大人陪</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r14"><div class="ew-rank">14</div><div><div class="ko">후룸라이드</div><div class="zh">激流泛舟｜판타지월드（幻想世界）</div><div class="why">可單獨玩，但會濕，12 月天冷</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r15"><div class="ew-rank">15</div><div><div class="ko">회전목마／주주팜 회전목마</div><div class="zh">旋轉木馬／動物農場旋轉木馬｜매직월드（魔法世界）／어드벤처월드（冒險世界）</div><div class="why">可單獨玩，對大一點的孩子偏幼稚；動物農場那座 18:20 收</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+        <div class="ew-ride" data-id="r16"><div class="ew-rank">16</div><div><div class="ko">스카이웨이</div><div class="zh">空中纜車｜83타워（83 塔）↔ 정문（正門）</div><div class="why">全年齡可搭；路線裡當成從 83 塔回正門的交通</div><span class="ew-tag">10:00～21:50</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+      </div>
+      <p class="ew-note">3～4 小時裡，前 7 名一定排進路線，第 8 名以後看排隊和剩下的時間。假日人可能比較多。</p>
+      <h3>135 cm 不能玩的</h3>
+      <ul class="ew-list">
+        <li>탬버린（鈴鼓轉盤）：140 cm 以上</li>
+        <li>에어레이스（空中飛行賽）：身高可以（120 cm 以上），但官網標「점검중（檢修中）」</li>
+        <li>미니카레이싱（迷你賽車）、미니바이킹（迷你海盜船）、날으는 코끼리（飛天小象）、개구리점프（青蛙跳）：兒童專用，限 90～130 cm</li>
+        <li>뮤직익스프레스（音樂快車）、부메랑（迴力鏢）、코코몽 관람차（可可夢摩天輪）、코코몽비행선（可可夢飛船）：官網列為「운휴（停駛）」</li>
+      </ul>
+      <p class="ew-note">官網 2026 年 7 月版地圖還標了 스카이드롭（83 塔自由落體，125 cm 以上）和 워킹데드라이드（陰屍路遊樂設施，140 cm 以上），但官網設施列表目前沒有，現況官網查不到。</p>
+      <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction" target="_blank" rel="noopener">官網設施列表</a>、<a href="https://eworld.kr/tower/joy/entertainment" target="_blank" rel="noopener">83 塔設施列表</a></p>
+    </div>
+
+    <!-- 路線 -->
+    <div class="card ew-sec" id="ew-route">
+      <h2>🚶 從正門出發的路線</h2>
+      <div class="muted">名次高的先玩，同一區一次玩完，中午剛好走到 83 塔吃飯，下午搭纜車下來玩魔法世界和幻想世界，最後回正門。</div>
+      <svg class="ew-map" viewBox="0 0 340 400" role="img" aria-label="路線示意圖（自繪，非官網地圖）" style="margin-top:10px">
+        <defs><marker id="ewArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker></defs>
+        <ellipse cx="62" cy="70" rx="52" ry="44" fill="#dfe6f3"/>
+        <ellipse cx="172" cy="96" rx="70" ry="48" fill="#ffe3c9"/>
+        <ellipse cx="280" cy="140" rx="54" ry="62" fill="#e8dcf6"/>
+        <ellipse cx="200" cy="232" rx="66" ry="50" fill="#fff1b8"/>
+        <ellipse cx="78" cy="238" rx="62" ry="56" fill="#fbdde6"/>
+        <text x="62" y="58" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">83타워</text><text x="62" y="73" font-size="11" text-anchor="middle" fill="#5b6680">83 塔（午餐）</text>
+        <text x="172" y="66" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">다이나믹월드</text><text x="172" y="80" font-size="11" text-anchor="middle" fill="#5b6680">動感世界</text>
+        <text x="280" y="106" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">어드벤처월드</text><text x="280" y="120" font-size="11" text-anchor="middle" fill="#5b6680">冒險世界</text>
+        <text x="210" y="262" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">매직월드</text><text x="210" y="276" font-size="11" text-anchor="middle" fill="#5b6680">魔法世界</text>
+        <text x="72" y="270" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">판타지월드</text><text x="72" y="284" font-size="11" text-anchor="middle" fill="#5b6680">幻想世界</text>
+        <path d="M178,368 C190,320 230,250 268,160" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M262,140 C240,128 214,118 192,110" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M152,98 C130,90 104,84 84,80" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M62,96 C80,180 112,260 126,316" fill="none" stroke="#2459d6" stroke-width="4" stroke-dasharray="8 6"/>
+        <path d="M136,322 C150,300 168,270 184,244" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M178,232 C150,232 124,236 100,240" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M86,262 C110,310 140,350 160,372" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <g font-weight="800" font-size="14" text-anchor="middle" fill="#fff">
+          <circle cx="170" cy="382" r="14" fill="#0f1b33"/><text x="170" y="387">S</text>
+          <circle cx="280" cy="150" r="13" fill="#c62f2f"/><text x="280" y="155">1</text>
+          <circle cx="172" cy="108" r="13" fill="#c62f2f"/><text x="172" y="113">2</text>
+          <circle cx="62" cy="90" r="13" fill="#c62f2f"/><text x="62" y="95">3</text>
+          <circle cx="128" cy="326" r="13" fill="#2459d6"/><text x="128" y="331">4</text>
+          <circle cx="196" cy="232" r="13" fill="#c62f2f"/><text x="196" y="237">5</text>
+          <circle cx="78" cy="246" r="13" fill="#c62f2f"/><text x="78" y="251">6</text>
+        </g>
+        <text x="170" y="398" font-size="10" text-anchor="middle" fill="#5b6680">정문（正門）</text>
+        <text x="8" y="392" font-size="10" fill="#5b6680">紅線＝步行　藍虛線＝스카이웨이（纜車）</text>
+      </svg>
+      <p class="ew-note">這張是自己畫的示意圖，方向對、比例不準。正式地圖請看官網 가이드맵（導覽地圖）。第 4 站纜車下站的位置是依官網地圖推測，官網沒有標明。</p>
+      <a class="ew-big" href="https://eworld.kr/file/guideMap.pdf" target="_blank" rel="noopener">🗺️ 開官網 가이드맵（導覽地圖 PDF）</a>
+      <p class="ew-off">在園區沒訊號時官網地圖打不開，建議出發前先打開一次存到「檔案」。</p>
+
+      <div class="ew-step"><div class="n s">S</div><h3>정문（正門）進園</h3><p>下車處官網查不到。以下假設從正門進園；如果車停在 83 塔那一側，就把路線倒過來走：先到 83 塔，搭纜車到正門，再往冒險世界。</p></div>
+      <div class="ew-step"><div class="n">1</div><h3>어드벤처월드（冒險世界）</h3><span class="walk">🚶 約 560 m・8～12 分（估算）</span><p>進城堡大門後直走，穿過魔法世界的旋轉木馬廣場（先不停），往右上走到「어드벤처월드」標誌。</p><ol class="ew-play"><li>카멜백（駱駝背雲霄飛車）＃1</li><li>범퍼카（碰碰車）＃2</li><li>제트레이스（噴射飛機）＃7</li></ol><p class="ew-note">카멜백 11:00 才開，太早到就先玩碰碰車。</p></div>
+      <div class="ew-step"><div class="n">2</div><h3>다이나믹월드（動感世界）</h3><span class="walk">🚶 約 140 m・2～3 分（估算）</span><p>往左上走，메가스윙360（大擺錘）大轉盤一帶。</p><ol class="ew-play"><li>허리케인（颶風雲霄飛車）＃3</li><li>바이킹（大海盜船）＃4</li><li>메가스윙360（360 度大擺錘）＃5，先量身高</li><li>스카이싸이클（天空腳踏車）＃6，11:30 開</li><li>벌룬레이스（熱氣球）＃10</li></ol></div>
+      <div class="ew-step"><div class="n">3</div><h3>83타워（83 塔）午餐</h3><span class="walk">🚶 約 320 m・5～7 分（估算，有上坡）</span><p>沿上方步道往左走。3F 푸드폴리탄（美食街）吃午餐；展望台在 77F，售票處在 4F。</p></div>
+      <div class="ew-step"><div class="n cable">4</div><h3>스카이웨이（空中纜車）下山</h3><span class="walk cable">🚡 從 83 塔 4F 上車</span><p>官網寫纜車開到「파크정문（園區正門）」。搭乘時間官網查不到。小朋友上下車時官網寫由大人抱著。</p></div>
+      <div class="ew-step"><div class="n">5</div><h3>매직월드（魔法世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>地圖中央，旋轉木馬廣場。</p><ol class="ew-play"><li>닌자거북이（忍者龜）＃8，13:30 後</li><li>매직열차（魔法列車）＃9</li><li>스위티컵（咖啡杯）＃11</li><li>회전목마（旋轉木馬）＃15，可略</li></ol></div>
+      <div class="ew-step"><div class="n">6</div><h3>판타지월드（幻想世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>往左走，판타지월드 標誌一帶。</p><ol class="ew-play"><li>알라딘（阿拉丁城堡迷宮）＃12</li><li>고스트하우스（鬼屋）＃13，要大人陪，可略</li><li>후룸라이드（激流泛舟）＃14，會濕，可略</li></ol></div>
+      <div class="ew-step"><div class="n s">S</div><h3>回 정문（正門）</h3><span class="walk">🚶 約 245 m・4～5 分（估算）</span><p>往下走回城堡大門。</p></div>
+      <p class="ew-note">站與站之間步行合計約 1.6 公里、25～35 分鐘（不含各區內走動和排隊）。官網沒有比例尺，也沒寫任何距離或步行時間；這些數字是在官網地圖上量、假設正門到 83 塔直線約 400～550 公尺換算，帶小孩每分鐘 50～70 公尺，實際可能差到一半。官網沒有園內步行導航，現場請看園內指標。</p>
+    </div>
+
+    <!-- 吃飯 -->
+    <div class="card ew-sec" id="ew-food">
+      <h2>🍜 吃飯在哪</h2>
+      <h3>83타워（83 塔）裡</h3>
+      <table class="ew-tbl">
+        <tr><th>樓</th><th>餐廳</th><th>營業（官網）</th></tr>
+        <tr><td>1F</td><td>애슐리퀸즈（艾許莉皇后，自助吧、牛排）</td><td>平日 11～21<br>週末 11～22</td></tr>
+        <tr><td>3F</td><td><b>푸드폴리탄（美食街：日、韓、中、西式，約 300 位）</b></td><td>平日 12～20:30<br>週末 11～20:30</td></tr>
+        <tr><td>4F</td><td>리미니가든（里米尼花園，沙拉、披薩、義大利麵）</td><td>平日 12～21<br>週末 11～21</td></tr>
+        <tr><td>4F</td><td>공차（貢茶）</td><td>平日 10:30～21<br>週末 10～22</td></tr>
+        <tr><td>78F</td><td>뉴욕뉴욕 바이 켄싱턴（紐約紐約 by 肯辛頓，牛排、早午餐）</td><td>12～22<br>官網請先預約</td></tr>
+      </table>
+      <p class="ew-note">帶小孩又人多，3F 美食街選擇多、位子多，最省事。83타워 카페（83 塔咖啡）、카페루고（Café Lugo 咖啡）官網有列，樓層沒確認到（地圖上 카페루고 標在 4F）。2F 有溜冰場和 글로우사파리（螢光動物園）。</p>
+      <h3>園區各區（不用走到塔）</h3>
+      <ul class="ew-list">
+        <li><b>매직월드（魔法世界）</b>：네네치킨（NeNe 炸雞）、읍천리382（邑川里 382 飲料）、카니발푸드페어（嘉年華美食區）、뉴욕핫도그앤커피（紐約熱狗咖啡）、매직월드스낵（魔法世界小吃）</li>
+        <li><b>어드벤처월드（冒險世界）</b>：더 차이나（The China 中式）、맘스터치（Mom's Touch 漢堡）、와플대학（鬆餅大學）、몽테이너（蒙泰納）</li>
+        <li><b>판타지월드（幻想世界）</b>：피자몰（Pizza Mall 披薩）、할리스커피（Hollys 咖啡）、CU（CU 便利商店，10～22）</li>
+        <li><b>다이나믹월드（動感世界）</b>：한솥도시락（韓率便當）、프랭크버거（Frank 漢堡）、스테프핫도그（Steph 熱狗）</li>
+      </ul>
+      <p class="ew-note">幻想世界的 카페비비（Café Bibi）、뺑드프랑스（法國麵包店）週一、週二公休；이월드 닭꼬치（E-World 雞肉串）只有週末開。</p>
+      <p class="ew-src">來源：<a href="https://eworld.kr/home/facilities/cafeteria" target="_blank" rel="noopener">官網餐飲頁</a></p>
+    </div>
+
+    <!-- 費用 -->
+    <div class="card ew-sec" id="ew-fee">
+      <h2>💰 費用（官網，韓元）</h2>
+      <div class="muted">已買套票或團體票的人，以實際票種為準，不確定含哪些項目請問售票方。</div>
+      <div class="ew-fee"><div class="t">주간자유이용권（日間自由券：入園＋遊樂設施）</div><div class="p"><span>成人 <b>₩49,000</b></span><span>兒童 <b>₩39,000</b></span></div><div class="ew-note">上面 16 項設施（含 스카이웨이 纜車）都在自由券內，不用另付。官網沒逐項寫「含在自由券」，是依「自由券＝入園＋遊樂設施」推定。</div></div>
+      <div class="ew-fee"><div class="t">83타워 전망대（83 塔展望台，77F）</div><div class="p"><span>成人 <b>₩18,000</b></span><span>兒童 <b>₩14,000</b></span></div><div class="ew-note">不在自由券內；持自由券本人 5 折（以成人價計約 ₩9,000）。官網票價表標題被圖片蓋住，依頁面位置與備註判斷是展望台。</div></div>
+      <div class="ew-fee"><div class="t">야간자유이용권（夜間自由券，17:00 後）</div><div class="p"><span>成人 <b>₩35,000</b></span><span>兒童 <b>₩33,000</b></span></div><div class="ew-note">白天去用不到。</div></div>
+      <div class="ew-fee"><div class="t">83타워 아이스링크（83 塔溜冰場，2F）</div><div class="p"><span>成人 平日 ₩12,000／週末 ₩13,500</span></div><div class="p"><span>兒童 平日 ₩10,000／週末 ₩11,000</span></div><div class="ew-note">持自由券：成人 ₩8,500／₩9,000，兒童 ₩7,000／₩7,500；手套另收 ₩500。不在路線裡，想玩才付。</div></div>
+      <div class="ew-fee"><div class="t">PANDA 100（83 塔 2F）</div><div class="p"><span>成人／兒童 <b>₩18,000</b></span></div><div class="ew-note">持自由券 8 折。不在路線裡。</div></div>
+      <div class="ew-fee"><div class="t">要另外付、官網查不到金額的</div><ul class="ew-list"><li>午餐、零食</li><li>동물농장 주주팜（ZooZoo Farm 動物農場）餵食：官網有「먹이 판매（飼料販售）」</li><li>投幣設施、季節活動設施（例如 스노우월드 雪橇場）：官網寫另外收費</li></ul></div>
+      <p class="ew-note">兒童價：官網寫適用 36 個月～13 歲，依證件上的年紀算，要帶能證明年紀的證件（出國就帶護照）。</p>
+      <p class="ew-src">來源：<a href="https://eworld.kr/home/price/ticket/ticket" target="_blank" rel="noopener">官網票價</a>、<a href="https://eworld.kr/tower/service/price" target="_blank" rel="noopener">83 塔票價</a>、<a href="https://eworld.kr/home/joy/animal" target="_blank" rel="noopener">주주팜（動物農場）</a></p>
+    </div>
+
+    <!-- 83 塔 -->
+    <div class="card ew-sec" id="ew-tower">
+      <h2>🗼 83타워（83 塔）在哪</h2>
+      <ul class="ew-list">
+        <li><b>位置</b>：官網地圖上在園區左上角，和 정문（正門）在對角線兩端。</li>
+        <li><b>距離</b>：官網查不到；路線裡的公尺數是估算。</li>
+        <li><b>怎麼去</b>：스카이웨이（空中纜車）從 파크정문（園區正門）到 83 塔 4 樓，離地 49 公尺，營運 10:00～21:50。</li>
+        <li><b>樓層</b>：77F 展望台；售票處 4F，平日 11:00～21:00、週末 11:00～22:00，關門前 30 分鐘停止入場。83F 스카이라운지（空中酒廊）官網標「準備開幕」。</li>
+      </ul>
+      <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction/49" target="_blank" rel="noopener">空中纜車</a>、<a href="https://eworld.kr/tower/joy/entertainment/12" target="_blank" rel="noopener">展望台</a></p>
+    </div>
+
+    <!-- 注意 -->
+    <div class="card ew-sec" id="ew-tips">
+      <h2>⚠️ 注意事項</h2>
+      <h3>12 月營業時間（官網）</h3>
+      <table class="ew-tbl">
+        <tr><td>週一～週四</td><td class="r">10:00～21:00</td></tr>
+        <tr><td>週五～週日</td><td class="r">10:00～22:00</td></tr>
+      </table>
+      <p class="ew-note">依官網 12 月行事曆整理；12 月行事曆沒有標休園日。</p>
+      <h3>設施時間</h3>
+      <ul class="ew-list">
+        <li>카멜백（駱駝背雲霄飛車）11:00 開，스카이싸이클（天空腳踏車）11:30 開，닌자거북이（忍者龜）13:30 開。</li>
+        <li>허리케인（颶風雲霄飛車）、스카이싸이클、제트레이스（噴射飛機）、주주팜 회전목마（動物農場旋轉木馬）18:20 就收。</li>
+        <li>官網寫 카멜백 和 허리케인 冬季時間可能調整。</li>
+        <li>當天是否運轉，以現場與官網「운휴정보（停駛資訊）」為準。比較晚進園的話，第 1、2 站先玩。</li>
+      </ul>
+      <h3>其他</h3>
+      <ul class="ew-list">
+        <li>官方 Instagram 寫 12/25 20:00 有聖誕點燈與煙火秀；12 月中開放「스노우월드（雪世界雪橇場）」，身高限制官網查不到。</li>
+        <li>推車租借、醫務室、走失兒童協尋都在 판타지월드（幻想世界）。</li>
+      </ul>
+      <h3>官網查不到的</h3>
+      <ul class="ew-list">
+        <li>遊覽車／團體下車位置</li>
+        <li>各區之間的實際距離和步行時間（路線是估算）</li>
+        <li>스카이웨이（纜車）搭乘時間</li>
+        <li>午餐、餵動物的價格</li>
+        <li>83타워 카페（83 塔咖啡）的樓層</li>
+        <li>스노우월드（雪橇場）的身高限制和費用</li>
+        <li>스카이드롭（自由落體）、워킹데드라이드（陰屍路遊樂設施）是否營運</li>
+      </ul>
+      <a class="ew-big" href="https://eworld.kr/" target="_blank" rel="noopener">🌐 開 E-World 官網看當天停駛資訊</a>
     </div>
   </section>
 
@@ -1733,6 +1974,41 @@ loadRates(false);
 loadAtm();
 setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 1000);
 })();
+/* ---------- E-World 專區 ---------- */
+(function () {
+  var sec = document.getElementById('tab-ew'); if (!sec) return;
+  var KEY = 'krwtool.ew.done.v1', done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
+  function mins(t) { var a = t.split(':'); return (+a[0]) * 60 + (+a[1]); }
+  function seoulNow() {
+    try {
+      var f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+      return f;
+    } catch (e) { var d = new Date(Date.now() + 9 * 3600 * 1000); return ('0' + d.getUTCHours()).slice(-2) + ':' + ('0' + d.getUTCMinutes()).slice(-2); }
+  }
+  function render() {
+    var now = seoulNow(), m = mins(now);
+    var c = document.getElementById('ewClock'); if (c) c.textContent = now;
+    Array.prototype.forEach.call(sec.querySelectorAll('.ew-ride'), function (r) {
+      var id = r.getAttribute('data-id'), st = r.querySelector('.ew-st'), o = r.getAttribute('data-open'), cl = r.getAttribute('data-close');
+      r.classList.toggle('did', !!done[id]);
+      var txt = '', cls = '';
+      if (o && m < mins(o)) { txt = '現在還沒開'; cls = 'warn'; }
+      else if (cl && m >= mins(cl)) { txt = '今天已收'; cls = ''; }
+      st.innerHTML = txt ? '<span class="ew-tag ' + cls + '">' + txt + '</span>' : '';
+    });
+  }
+  sec.addEventListener('click', function (e) {
+    var b = e.target.closest('.ew-done');
+    if (b) { var id = b.parentNode.getAttribute('data-id'); if (done[id]) delete done[id]; else done[id] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {} render(); return; }
+    var a = e.target.closest('.ew-jump a');
+    if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  function setTop() { var n = document.getElementById('tabs'); if (n) sec.style.setProperty('--ewTop', n.offsetHeight + 'px'); }
+  setTop(); window.addEventListener('resize', setTop);
+  render(); setInterval(function () { if (sec.classList.contains('on') && !document.hidden) render(); }, 30000);
+})();
+if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
 </script>
 </body>
 </html>
