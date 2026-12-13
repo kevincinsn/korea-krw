@@ -206,6 +206,46 @@ a.lnk:first-of-type{border-top:0}
 .ew-src a{color:var(--blue)}
 .ew-big{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:10px}
 .ew-off{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 12px}
+/* 官方導覽圖編號色塊 */
+.ew-sec,.z-dyn,.z-mag,.z-adv,.z-fan,.z-none{--zc:#6b7280}
+.z-dyn{--zc:#2b6cb0}.z-mag{--zc:#d97b0f}.z-adv{--zc:#8e4a8a}.z-fan{--zc:#c23b3b}.z-none{--zc:#8a93a3}
+.ew-zones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.ew-zone{border-left:8px solid var(--zc);background:#f6f7fa;border-radius:10px;padding:8px 10px;font-weight:800;font-size:15px;color:var(--zc);line-height:1.25}
+.ew-zone small{display:block;font-weight:600;font-size:13px;color:var(--ink)}
+.ew-no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 5px;margin-right:6px;border-radius:7px;background:var(--zc);color:#fff;font-weight:800;font-size:15px;vertical-align:middle;line-height:1}
+.ew-no.none{font-size:11px;min-width:44px}
+.ew-ride{grid-template-columns:58px 1fr 48px;cursor:pointer;-webkit-tap-highlight-color:rgba(0,0,0,.06)}
+.ew-ride .ew-badges{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ew-ride .ew-badges .ew-no{width:54px;height:54px;margin:0;font-size:26px;border-radius:12px}
+.ew-ride .ew-badges .ew-no.sm{width:46px;height:40px;font-size:20px}
+.ew-ride .ew-badges .ew-no.none{font-size:13px;line-height:1.15;text-align:center}
+.ew-ride .ew-meta{font-size:13px;font-weight:700;color:var(--zc)}
+.ew-ride .ew-meta b{display:inline-block;background:var(--navy);color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px}
+.ew-ride.top .ew-meta b{background:#c62f2f}
+.ew-ride .en{font-size:12px;color:var(--sub);letter-spacing:.02em}
+.ew-ride .tap{font-size:12px;color:var(--blue)}
+.ew-pl{list-style:none;padding-left:0}
+.ew-pl li{display:flex;align-items:center;gap:4px;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer;font-size:15px}
+.ew-pl li:last-child{border-bottom:0}
+.ew-pl li .ew-no{width:34px;height:34px;font-size:17px}
+.ew-pl li .k{font-weight:800}
+.ew-pl li .c{color:var(--sub);font-size:14px}
+.ew-np .ew-no{min-width:26px;height:26px;font-size:14px}
+.ew-step .n.z-dyn,.ew-step .n.z-mag,.ew-step .n.z-adv,.ew-step .n.z-fan{background:var(--zc)}
+.ew-sheet{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
+.ew-sheet.hidden{display:none}
+.ew-sheet-in{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.ew-sh-zone{border-radius:12px;padding:10px 12px;background:var(--zc);color:#fff;font-weight:800;font-size:18px;line-height:1.3}
+.ew-sh-zone small{display:block;font-size:14px;font-weight:600;opacity:.92}
+.ew-sh-mark{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;margin:14px 0}
+.ew-sh-num{width:116px;height:116px;border-radius:20px;background:var(--zc);color:#fff;font-weight:900;font-size:64px;display:flex;align-items:center;justify-content:center;line-height:1}
+.ew-sh-num.none{font-size:22px;text-align:center;line-height:1.2}
+.ew-sh-ko{font-size:34px;font-weight:900;line-height:1.2;word-break:keep-all}
+.ew-sh-en{font-size:15px;color:var(--sub);margin-top:2px}
+.ew-sh-zh{font-size:22px;font-weight:700;margin-top:4px}
+.ew-sh-rows{font-size:16px;line-height:1.6;margin:6px 0 10px;padding:10px 12px;background:#f6f7fa;border-radius:12px}
+.ew-sh-chk{font-size:14px;color:#8a5300;background:#fff3dc;border-radius:10px;padding:8px 10px;margin:8px 0}
+.ew-sh-close{display:block;width:100%;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;margin-top:12px}
 </style>
 </head>
 <body>
@@ -466,34 +506,24 @@ a.lnk:first-of-type{border-top:0}
     <!-- 名次 -->
     <div class="card ew-sec" id="ew-rank">
       <h2>🏆 135 cm 可玩的 16 項（依推薦名次）</h2>
-      <div class="muted">能不能玩依官網身高規定；名次是推薦順序（樂趣、刺激程度、12 月天氣，也參考官網「BEST 어트랙션（人氣設施）」）。玩過按右邊 ✓ 打勾，只存在這支手機。</div>
-      <div id="ewRides">
-        <div class="ew-ride top" data-id="r1" data-open="11:00"><div class="ew-rank">1</div><div><div class="ko">카멜백</div><div class="zh">駱駝背雲霄飛車｜어드벤처월드（冒險世界）</div><div class="why">110 cm 以上可單獨坐；全長 1,010 公尺，夠刺激但不嚇人</div><span class="ew-tag warn">11:00 才開</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride top" data-id="r2"><div class="ew-rank">2</div><div><div class="ko">범퍼카</div><div class="zh">碰碰車｜어드벤처월드（冒險世界）</div><div class="why">120 cm 以上可以自己開，最容易玩得開心</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride top" data-id="r3" data-open="10:30" data-close="18:20"><div class="ew-rank">3</div><div><div class="ko">허리케인</div><div class="zh">颶風雲霄飛車｜다이나믹월드（動感世界）</div><div class="why">120 cm 以上</div><span class="ew-tag warn">10:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r4"><div class="ew-rank">4</div><div><div class="ko">바이킹</div><div class="zh">大海盜船｜다이나믹월드（動感世界）</div><div class="why">120 cm 以上，經典必玩</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r5"><div class="ew-rank">5</div><div><div class="ko">메가스윙360</div><div class="zh">360 度大擺錘｜다이나믹월드（動感世界）</div><div class="why">官網限 135 cm 以上，剛好在門檻，現場量身可能不過；園內最刺激，怕的話跳過</div><span class="ew-tag red">先量身高</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r6" data-open="11:30" data-close="18:20"><div class="ew-rank">6</div><div><div class="ko">스카이싸이클</div><div class="zh">天空腳踏車｜다이나믹월드（動感世界）</div><div class="why">130 cm 以上，一車 2 人，可以和大人一起踩</div><span class="ew-tag warn">11:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r7" data-close="18:20"><div class="ew-rank">7</div><div><div class="ko">제트레이스</div><div class="zh">噴射飛機｜어드벤처월드（冒險世界）</div><div class="why">110 cm 以上，可自己控制升降</div><span class="ew-tag warn">到 18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r8" data-open="13:30" data-close="18:20"><div class="ew-rank">8</div><div><div class="ko">닌자거북이</div><div class="zh">忍者龜｜매직월드（魔法世界）</div><div class="why">可單獨玩</div><span class="ew-tag warn">13:30～18:20</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r9"><div class="ew-rank">9</div><div><div class="ko">매직열차</div><div class="zh">魔法列車｜매직월드（魔法世界）</div><div class="why">可單獨玩，家庭版小雲霄飛車</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r10"><div class="ew-rank">10</div><div><div class="ko">벌룬레이스</div><div class="zh">熱氣球｜다이나믹월드（動感世界）</div><div class="why">可單獨玩，溫和</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r11"><div class="ew-rank">11</div><div><div class="ko">스위티컵</div><div class="zh">咖啡杯｜매직월드（魔法世界）</div><div class="why">可單獨玩</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r12"><div class="ew-rank">12</div><div><div class="ko">알라딘</div><div class="zh">阿拉丁城堡迷宮｜판타지월드（幻想世界）</div><div class="why">120 cm 以上，步行式城堡迷宮</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r13"><div class="ew-rank">13</div><div><div class="ko">고스트하우스</div><div class="zh">鬼屋｜판타지월드（幻想世界）</div><div class="why">官網規定兒童要和監護人同行；怕鬼就跳過</div><span class="ew-tag red">要大人陪</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r14"><div class="ew-rank">14</div><div><div class="ko">후룸라이드</div><div class="zh">激流泛舟｜판타지월드（幻想世界）</div><div class="why">可單獨玩，但會濕，12 月天冷</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r15"><div class="ew-rank">15</div><div><div class="ko">회전목마／주주팜 회전목마</div><div class="zh">旋轉木馬／動物農場旋轉木馬｜매직월드（魔法世界）／어드벤처월드（冒險世界）</div><div class="why">可單獨玩，對大一點的孩子偏幼稚；動物農場那座 18:20 收</div><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
-        <div class="ew-ride" data-id="r16"><div class="ew-rank">16</div><div><div class="ko">스카이웨이</div><div class="zh">空中纜車｜83타워（83 塔）↔ 정문（正門）</div><div class="why">全年齡可搭；路線裡當成從 83 塔回正門的交通</div><span class="ew-tag">10:00～21:50</span><span class="ew-st"></span></div><button class="ew-done" type="button" aria-label="玩過">✓</button></div>
+      <div class="muted">左邊色塊＝官方導覽圖（가이드맵）上的區域顏色和編號，和紙本或官網導覽圖一一對應。輕觸任一項會放大顯示，方便在現場對照招牌。玩過按右邊 ✓，只存在這支手機。</div>
+      <div class="ew-zones">
+        <span class="ew-zone z-dyn">다이나믹월드<small>動感世界</small></span>
+        <span class="ew-zone z-adv">어드벤처월드<small>冒險世界</small></span>
+        <span class="ew-zone z-mag">매직월드<small>魔法世界</small></span>
+        <span class="ew-zone z-fan">판타지월드<small>幻想世界</small></span>
       </div>
+      <p class="ew-note">編號、顏色、韓文名稱依官網導覽圖（2026 年 7 月版）。메가스윙（大擺錘）、스카이사이클（天空腳踏車）的編號和판타지월드（幻想世界）的顏色在圖上字小，是我判讀的，現場請再核對。</p>
+      <div id="ewRides"></div>
       <p class="ew-note">3～4 小時裡，前 7 名一定排進路線，第 8 名以後看排隊和剩下的時間。假日人可能比較多。</p>
       <h3>135 cm 不能玩的</h3>
-      <ul class="ew-list">
-        <li>탬버린（鈴鼓轉盤）：140 cm 以上</li>
-        <li>에어레이스（空中飛行賽）：身高可以（120 cm 以上），但官網標「점검중（檢修中）」</li>
-        <li>미니카레이싱（迷你賽車）、미니바이킹（迷你海盜船）、날으는 코끼리（飛天小象）、개구리점프（青蛙跳）：兒童專用，限 90～130 cm</li>
-        <li>뮤직익스프레스（音樂快車）、부메랑（迴力鏢）、코코몽 관람차（可可夢摩天輪）、코코몽비행선（可可夢飛船）：官網列為「운휴（停駛）」</li>
+      <ul class="ew-list ew-np">
+        <li><span class="ew-no z-dyn">3</span>탬버린（鈴鼓轉盤）：140 cm 以上</li>
+        <li><span class="ew-no z-dyn">14</span>에어레이스（空中飛行賽）：身高可以（120 cm 以上），但官網標「점검중（檢修中）」</li>
+        <li><span class="ew-no z-mag">10</span>미니카 레이싱（迷你賽車）、<span class="ew-no z-mag">9</span>미니 바이킹（迷你海盜船）、<span class="ew-no z-mag">8</span>날으는 코끼리（飛天小象）、<span class="ew-no z-mag">3</span>개구리점프（青蛙跳）：兒童專用，限 90～130 cm</li>
+        <li><span class="ew-no z-adv">14</span>뮤직 익스프레스（音樂快車）、<span class="ew-no z-adv">9</span>부메랑（迴力鏢雲霄飛車）、<span class="ew-no z-mag">5</span>코코몽 관람차（可可夢摩天輪）、<span class="ew-no z-mag">12</span>코코몽 비행선（可可夢飛船）：官網列為「운휴（停駛）」</li>
       </ul>
-      <p class="ew-note">官網 2026 年 7 月版地圖還標了 스카이드롭（83 塔自由落體，125 cm 以上）和 워킹데드라이드（陰屍路遊樂設施，140 cm 以上），但官網設施列表目前沒有，現況官網查不到。</p>
+      <p class="ew-note">官網 2026 年 7 月版導覽圖還標了 <span class="ew-no z-dyn">15</span>스카이드롭（自由落體，125 cm 以上）和 <span class="ew-no z-fan">25</span>워킹데드 라이드（陰屍路遊樂設施，140 cm 以上），但官網設施列表目前沒有，現況官網查不到。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction" target="_blank" rel="noopener">官網設施列表</a>、<a href="https://eworld.kr/tower/joy/entertainment" target="_blank" rel="noopener">83 塔設施列表</a></p>
     </div>
 
@@ -504,10 +534,10 @@ a.lnk:first-of-type{border-top:0}
       <svg class="ew-map" viewBox="0 0 340 400" role="img" aria-label="路線示意圖（自繪，非官網地圖）" style="margin-top:10px">
         <defs><marker id="ewArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker></defs>
         <ellipse cx="62" cy="70" rx="52" ry="44" fill="#dfe6f3"/>
-        <ellipse cx="172" cy="96" rx="70" ry="48" fill="#ffe3c9"/>
-        <ellipse cx="280" cy="140" rx="54" ry="62" fill="#e8dcf6"/>
-        <ellipse cx="200" cy="232" rx="66" ry="50" fill="#fff1b8"/>
-        <ellipse cx="78" cy="238" rx="62" ry="56" fill="#fbdde6"/>
+        <ellipse cx="172" cy="96" rx="70" ry="48" fill="#d6e4f5"/>
+        <ellipse cx="280" cy="140" rx="54" ry="62" fill="#ead8ea"/>
+        <ellipse cx="200" cy="232" rx="66" ry="50" fill="#fbe3c2"/>
+        <ellipse cx="78" cy="238" rx="62" ry="56" fill="#f6d6d6"/>
         <text x="62" y="58" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">83타워</text><text x="62" y="73" font-size="11" text-anchor="middle" fill="#5b6680">83 塔（午餐）</text>
         <text x="172" y="66" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">다이나믹월드</text><text x="172" y="80" font-size="11" text-anchor="middle" fill="#5b6680">動感世界</text>
         <text x="280" y="106" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">어드벤처월드</text><text x="280" y="120" font-size="11" text-anchor="middle" fill="#5b6680">冒險世界</text>
@@ -537,12 +567,12 @@ a.lnk:first-of-type{border-top:0}
       <p class="ew-off">在園區沒訊號時官網地圖打不開，建議出發前先打開一次存到「檔案」。</p>
 
       <div class="ew-step"><div class="n s">S</div><h3>정문（正門）進園</h3><p>下車處官網查不到。以下假設從正門進園；如果車停在 83 塔那一側，就把路線倒過來走：先到 83 塔，搭纜車到正門，再往冒險世界。</p></div>
-      <div class="ew-step"><div class="n">1</div><h3>어드벤처월드（冒險世界）</h3><span class="walk">🚶 約 560 m・8～12 分（估算）</span><p>進城堡大門後直走，穿過魔法世界的旋轉木馬廣場（先不停），往右上走到「어드벤처월드」標誌。</p><ol class="ew-play"><li>카멜백（駱駝背雲霄飛車）＃1</li><li>범퍼카（碰碰車）＃2</li><li>제트레이스（噴射飛機）＃7</li></ol><p class="ew-note">카멜백 11:00 才開，太早到就先玩碰碰車。</p></div>
-      <div class="ew-step"><div class="n">2</div><h3>다이나믹월드（動感世界）</h3><span class="walk">🚶 約 140 m・2～3 分（估算）</span><p>往左上走，메가스윙360（大擺錘）大轉盤一帶。</p><ol class="ew-play"><li>허리케인（颶風雲霄飛車）＃3</li><li>바이킹（大海盜船）＃4</li><li>메가스윙360（360 度大擺錘）＃5，先量身高</li><li>스카이싸이클（天空腳踏車）＃6，11:30 開</li><li>벌룬레이스（熱氣球）＃10</li></ol></div>
+      <div class="ew-step"><div class="n z-adv">1</div><h3>어드벤처월드（冒險世界）</h3><span class="walk">🚶 約 560 m・8～12 分（估算）</span><p>進城堡大門後直走，穿過魔法世界的旋轉木馬廣場（先不停），往右上走到「어드벤처월드」標誌。</p><ol class="ew-play ew-pl"><li data-r="r1"></li><li data-r="r2"></li><li data-r="r7"></li></ol><p class="ew-note">카멜백 11:00 才開，太早到就先玩碰碰車。</p></div>
+      <div class="ew-step"><div class="n z-dyn">2</div><h3>다이나믹월드（動感世界）</h3><span class="walk">🚶 約 140 m・2～3 分（估算）</span><p>往左上走，메가스윙（大擺錘）大轉盤一帶。</p><ol class="ew-play ew-pl"><li data-r="r3"></li><li data-r="r4"></li><li data-r="r5"></li><li data-r="r6"></li><li data-r="r10"></li></ol></div>
       <div class="ew-step"><div class="n">3</div><h3>83타워（83 塔）午餐</h3><span class="walk">🚶 約 320 m・5～7 分（估算，有上坡）</span><p>沿上方步道往左走。3F 푸드폴리탄（美食街）吃午餐；展望台在 77F，售票處在 4F。</p></div>
-      <div class="ew-step"><div class="n cable">4</div><h3>스카이웨이（空中纜車）下山</h3><span class="walk cable">🚡 從 83 塔 4F 上車</span><p>官網寫纜車開到「파크정문（園區正門）」。搭乘時間官網查不到。小朋友上下車時官網寫由大人抱著。</p></div>
-      <div class="ew-step"><div class="n">5</div><h3>매직월드（魔法世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>地圖中央，旋轉木馬廣場。</p><ol class="ew-play"><li>닌자거북이（忍者龜）＃8，13:30 後</li><li>매직열차（魔法列車）＃9</li><li>스위티컵（咖啡杯）＃11</li><li>회전목마（旋轉木馬）＃15，可略</li></ol></div>
-      <div class="ew-step"><div class="n">6</div><h3>판타지월드（幻想世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>往左走，판타지월드 標誌一帶。</p><ol class="ew-play"><li>알라딘（阿拉丁城堡迷宮）＃12</li><li>고스트하우스（鬼屋）＃13，要大人陪，可略</li><li>후룸라이드（激流泛舟）＃14，會濕，可略</li></ol></div>
+      <div class="ew-step"><div class="n cable">4</div><h3>스카이웨이（空中纜車）下山</h3><ol class="ew-play ew-pl"><li data-r="r16"></li></ol><span class="walk cable">🚡 從 83 塔 4F 上車</span><p>官網寫纜車開到「파크정문（園區正門）」。搭乘時間官網查不到。小朋友上下車時官網寫由大人抱著。</p></div>
+      <div class="ew-step"><div class="n z-mag">5</div><h3>매직월드（魔法世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>地圖中央，旋轉木馬廣場。</p><ol class="ew-play ew-pl"><li data-r="r8"></li><li data-r="r9"></li><li data-r="r11"></li><li data-r="r15"></li></ol></div>
+      <div class="ew-step"><div class="n z-fan">6</div><h3>판타지월드（幻想世界）</h3><span class="walk">🚶 約 170 m・3～4 分（估算）</span><p>往左走，판타지월드 標誌一帶。</p><ol class="ew-play ew-pl"><li data-r="r12"></li><li data-r="r13"></li><li data-r="r14"></li></ol></div>
       <div class="ew-step"><div class="n s">S</div><h3>回 정문（正門）</h3><span class="walk">🚶 約 245 m・4～5 分（估算）</span><p>往下走回城堡大門。</p></div>
       <p class="ew-note">站與站之間步行合計約 1.6 公里、25～35 分鐘（不含各區內走動和排隊）。官網沒有比例尺，也沒寫任何距離或步行時間；這些數字是在官網地圖上量、假設正門到 83 塔直線約 400～550 公尺換算，帶小孩每分鐘 50～70 公尺，實際可能差到一半。官網沒有園內步行導航，現場請看園內指標。</p>
     </div>
@@ -629,6 +659,9 @@ a.lnk:first-of-type{border-top:0}
         <li>스카이드롭（自由落體）、워킹데드라이드（陰屍路遊樂設施）是否營運</li>
       </ul>
       <a class="ew-big" href="https://eworld.kr/" target="_blank" rel="noopener">🌐 開 E-World 官網看當天停駛資訊</a>
+    </div>
+    <div class="ew-sheet hidden" id="ewSheet" role="dialog" aria-modal="true" aria-label="導覽圖對照">
+      <div class="ew-sheet-in" id="ewSheetIn"></div>
     </div>
   </section>
 
@@ -1979,6 +2012,79 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   var sec = document.getElementById('tab-ew'); if (!sec) return;
   var KEY = 'krwtool.ew.done.v1', done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { done = {}; }
+  var ZONES = {
+    dyn: { ko: '다이나믹월드', en: 'DYNAMIC WORLD', zh: '動感世界' },
+    adv: { ko: '어드벤처월드', en: 'ADVENTURE WORLD', zh: '冒險世界' },
+    mag: { ko: '매직월드', en: 'MAGIC WORLD', zh: '魔法世界' },
+    fan: { ko: '판타지월드', en: 'FANTASY WORLD', zh: '幻想世界', chk: '판타지월드（幻想世界）的顏色是我從圖上標記判讀的，現場請以導覽圖為準。' },
+    none: { ko: '導覽圖未列', en: '', zh: '83타워（83 塔）↔ 정문（正門）' }
+  };
+  var RIDES = [
+    { id: 'r1', top: 1, m: [{ z: 'adv', n: 17, ko: '카멜백', en: 'Camelback Coaster' }], zh: '駱駝背雲霄飛車', h: '110 cm 以上', why: '110 cm 以上可單獨坐；全長 1,010 公尺，夠刺激但不嚇人', tags: [['warn', '11:00 才開']], open: '11:00' },
+    { id: 'r2', top: 1, m: [{ z: 'adv', n: 2, ko: '범퍼카', en: 'Bumper Car' }], zh: '碰碰車', h: '120 cm 以上', why: '120 cm 以上可以自己開，最容易玩得開心' },
+    { id: 'r3', top: 1, m: [{ z: 'dyn', n: 10, ko: '허리케인', en: 'Hurricane Coaster' }], zh: '颶風雲霄飛車', h: '120 cm 以上', why: '120 cm 以上', tags: [['warn', '10:30～18:20']], open: '10:30', close: '18:20' },
+    { id: 'r4', m: [{ z: 'dyn', n: 2, ko: '바이킹', en: 'Viking' }], zh: '大海盜船', h: '120 cm 以上', why: '120 cm 以上，經典必玩' },
+    { id: 'r5', m: [{ z: 'dyn', n: 12, ko: '메가스윙', en: 'Mega Swing', chk: '編號 12 是我從導覽圖判讀的（圖上設施畫面寫 메가스윙360），現場請再核對。' }], zh: '360 度大擺錘', h: '135 cm 以上', why: '官網限 135 cm 以上，剛好在門檻，現場量身可能不過；園內最刺激，怕的話跳過', tags: [['red', '先量身高']] },
+    { id: 'r6', m: [{ z: 'dyn', n: 11, ko: '스카이사이클', en: 'Sky Cycle', chk: '編號 11 是我從導覽圖判讀的；官網設施頁拼成 스카이싸이클，是同一項。' }], zh: '天空腳踏車', h: '130 cm 以上（120～130 cm 要大人陪）', why: '130 cm 以上，一車 2 人，可以和大人一起踩', tags: [['warn', '11:30～18:20']], open: '11:30', close: '18:20' },
+    { id: 'r7', m: [{ z: 'adv', n: 4, ko: '제트레이스', en: 'Jet Race' }], zh: '噴射飛機', h: '110 cm 以上（90～110 cm 要大人陪）', why: '110 cm 以上，可自己控制升降', tags: [['warn', '到 18:20']], close: '18:20' },
+    { id: 'r8', m: [{ z: 'mag', n: 14, ko: '닌자거북이', en: 'Ninza Turtle' }], zh: '忍者龜', h: '110 cm 以上（90～110 cm 要大人陪）', why: '可單獨玩', tags: [['warn', '13:30～18:20']], open: '13:30', close: '18:20' },
+    { id: 'r9', m: [{ z: 'mag', n: 6, ko: '매직열차', en: 'Magic Train' }], zh: '魔法列車', h: '110 cm 以上（90～110 cm 要大人陪）', why: '可單獨玩，家庭版小雲霄飛車' },
+    { id: 'r10', m: [{ z: 'dyn', n: 6, ko: '벌룬레이스', en: 'Balloon Race' }], zh: '熱氣球', h: '120 cm 以上（100～120 cm 要大人陪）', why: '可單獨玩，溫和' },
+    { id: 'r11', m: [{ z: 'mag', n: 11, ko: '스위티 컵', en: 'Sweety Cup' }], zh: '咖啡杯', h: '100 cm 以上（90～100 cm 要大人陪）', why: '可單獨玩' },
+    { id: 'r12', m: [{ z: 'fan', n: 22, ko: '알라딘', en: 'Aladdin' }], zh: '阿拉丁城堡迷宮', h: '120 cm 以上', why: '120 cm 以上，步行式城堡迷宮' },
+    { id: 'r13', m: [{ z: 'fan', n: 15, ko: '고스트 하우스', en: 'Ghost House' }], zh: '鬼屋', h: '兒童要和監護人同行', why: '官網規定兒童要和監護人同行；怕鬼就跳過', tags: [['red', '要大人陪']] },
+    { id: 'r14', m: [{ z: 'fan', n: 21, ko: '후룸라이드', en: 'Flume Ride' }], zh: '激流泛舟', h: '100 cm 以上', why: '可單獨玩，但會濕，12 月天冷' },
+    { id: 'r15', m: [{ z: 'mag', n: 21, ko: '회전목마', en: 'Merry Go Round', zh: '旋轉木馬', h: '135 cm 可單獨坐' }, { z: 'adv', n: 21, ko: '주주팜 회전목마', en: "Ether's Stellar Carousel", zh: '動物農場旋轉木馬', h: '105 cm 以上' }], zh: '旋轉木馬（兩座）', h: '', why: '對大一點的孩子偏幼稚；動物農場那座 18:20 收' },
+    { id: 'r16', m: [{ z: 'none', n: 0, ko: '스카이웨이', en: 'Skyway' }], zh: '空中纜車', h: '全年齡可搭', why: '全年齡可搭；路線裡當成從 83 塔回正門的交通', tags: [['', '10:00～21:50']] }
+  ];
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var BY = {}; RIDES.forEach(function (r, i) { r.rank = i + 1; BY[r.id] = r; });
+  function badge(mk, cls) {
+    if (mk.z === 'none') return '<span class="ew-no none z-none ' + (cls || '') + '">未列</span>';
+    return '<span class="ew-no z-' + mk.z + ' ' + (cls || '') + '">' + mk.n + '</span>';
+  }
+  function zoneTxt(r) { return r.m.map(function (mk) { var z = ZONES[mk.z]; return mk.z === 'none' ? '導覽圖未列' : z.ko + '（' + z.zh + '）'; }).join('／'); }
+  function buildRides() {
+    var box = document.getElementById('ewRides'); if (!box) return;
+    box.innerHTML = RIDES.map(function (r) {
+      var two = r.m.length > 1;
+      var tags = (r.tags || []).map(function (t) { return '<span class="ew-tag ' + t[0] + '">' + esc(t[1]) + '</span>'; }).join('');
+      return '<div class="ew-ride z-' + r.m[0].z + (r.top ? ' top' : '') + '" data-id="' + r.id + '"' + (r.open ? ' data-open="' + r.open + '"' : '') + (r.close ? ' data-close="' + r.close + '"' : '') + '>' +
+        '<div class="ew-badges">' + r.m.map(function (mk) { return badge(mk, two ? 'sm' : ''); }).join('') + '</div>' +
+        '<div><div class="ew-meta"><b>' + r.rank + '</b>' + esc(zoneTxt(r)) + '</div>' +
+        '<div class="ko">' + esc(r.m.map(function (mk) { return mk.ko; }).join('／')) + '</div>' +
+        '<div class="en">' + esc(r.m.map(function (mk) { return mk.en; }).join(' / ')) + '</div>' +
+        '<div class="zh">' + esc(r.zh) + '</div><div class="why">' + esc(r.why) + '</div>' + tags + '<span class="ew-st"></span>' +
+        '<div class="tap">輕觸放大對照 ›</div></div>' +
+        '<button class="ew-done" type="button" aria-label="玩過">✓</button></div>';
+    }).join('');
+    Array.prototype.forEach.call(sec.querySelectorAll('.ew-pl li[data-r]'), function (li) {
+      var r = BY[li.getAttribute('data-r')]; if (!r) return;
+      li.innerHTML = r.m.map(function (mk) { return badge(mk); }).join('') + '<span><span class="k">' + esc(r.m.map(function (mk) { return mk.ko; }).join('／')) + '</span> <span class="c">' + esc(r.zh) + '</span></span>';
+    });
+  }
+  var sheet = null, sheetIn = null, lastFocus = null;
+  function openSheet(id) {
+    var r = BY[id]; if (!r) return;
+    sheet = sheet || document.getElementById('ewSheet'); sheetIn = sheetIn || document.getElementById('ewSheetIn'); if (!sheet) return;
+    var h = r.m.map(function (mk) {
+      var z = ZONES[mk.z];
+      var zone = mk.z === 'none' ? '<div class="ew-sh-zone z-none">導覽圖未列<small>官方導覽圖上沒有編號</small></div>' : '<div class="ew-sh-zone z-' + mk.z + '">' + z.ko + ' ' + z.en + '<small>' + z.zh + '</small></div>';
+      var num = mk.z === 'none' ? '<div class="ew-sh-num none z-none">導覽圖<br>未列</div>' : '<div class="ew-sh-num z-' + mk.z + '">' + mk.n + '</div>';
+      var chk = [mk.chk, z.chk].filter(Boolean).map(function (c) { return '<div class="ew-sh-chk">⚠ ' + esc(c) + '</div>'; }).join('');
+      return zone + '<div class="ew-sh-mark">' + num + '<div><div class="ew-sh-ko" lang="ko">' + esc(mk.ko) + '</div><div class="ew-sh-en">' + esc(mk.en) + '</div><div class="ew-sh-zh">' + esc(mk.zh || r.zh) + '</div></div></div>' + chk +
+        ((mk.h || r.h) ? '<div class="ew-sh-rows">📏 ' + esc(mk.h || r.h) + '</div>' : '');
+    }).join('');
+    var times = (r.tags || []).map(function (t) { return esc(t[1]); }).join('・');
+    h += '<div class="ew-sh-rows">🏆 推薦第 ' + r.rank + ' 名' + (times ? '<br>🕒 ' + times : '') + '<br>' + esc(r.why) + '</div>';
+    h += '<button type="button" class="ew-sh-close" data-close="1">關閉</button>';
+    sheetIn.innerHTML = h; lastFocus = document.activeElement;
+    sheet.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus();
+  }
+  function closeSheet() { if (!sheet) return; sheet.classList.add('hidden'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet && !sheet.classList.contains('hidden')) closeSheet(); });
   function mins(t) { var a = t.split(':'); return (+a[0]) * 60 + (+a[1]); }
   function seoulNow() {
     try {
@@ -1999,13 +2105,17 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     });
   }
   sec.addEventListener('click', function (e) {
+    if (e.target.closest('#ewSheet')) { if (e.target.id === 'ewSheet' || e.target.closest('.ew-sh-close')) closeSheet(); return; }
     var b = e.target.closest('.ew-done');
     if (b) { var id = b.parentNode.getAttribute('data-id'); if (done[id]) delete done[id]; else done[id] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {} render(); return; }
+    var row = e.target.closest('.ew-ride[data-id], .ew-pl li[data-r]');
+    if (row) { openSheet(row.getAttribute('data-id') || row.getAttribute('data-r')); return; }
     var a = e.target.closest('.ew-jump a');
     if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
   function setTop() { var n = document.getElementById('tabs'); if (n) sec.style.setProperty('--ewTop', n.offsetHeight + 'px'); }
   setTop(); window.addEventListener('resize', setTop);
+  buildRides();
   render(); setInterval(function () { if (sec.classList.contains('on') && !document.hidden) render(); }, 30000);
 })();
 if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(function () {}); }
