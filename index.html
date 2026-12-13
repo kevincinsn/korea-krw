@@ -2075,10 +2075,8 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   Object.keys(LEGS).forEach(function (k) { LEGS[k].k = k; });
   // 即時指南針：測試期間只在網址加 ?gps=1 時出現（開過一次會記住，?gps=0 取消）
   var GPS_DEMO = false;
-  var GPS_ON = (function () {
-    var q = ''; try { q = (location.search.match(/[?&]gps=([01])/) || [])[1] || ''; } catch (e) { q = ''; }
-    try { if (q === '1') localStorage.setItem('krwtool.ew.gps', '1'); else if (q === '0') localStorage.removeItem('krwtool.ew.gps'); return q === '1' || (q !== '0' && localStorage.getItem('krwtool.ew.gps') === '1'); } catch (e) { return q === '1'; }
-  })();
+  var GPS_ON = true;
+  try { localStorage.removeItem('krwtool.ew.gps'); } catch (e) {}
   var DIR8 = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
   var GDIR8 = ['上', '右上', '右', '右下', '下', '左下', '左', '左上'];
   function d8(a, t) { return t[Math.round(((a % 360) + 360) % 360 / 45) % 8]; }
@@ -2254,7 +2252,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var p = GPT[LEGT[L.k]];
     return '<div class="ew-live off" data-gleg="' + L.k + '"><figure>' + liveDial() + '<figcaption>即時方向</figcaption></figure>' +
       '<div class="ew-live-t"><b class="ew-live-h">輕觸一次啟用即時方向</b><span class="ew-live-d">用 GPS 指向' + esc(p.name) + '</span>' +
-      '<small>' + (p.est ? '座標為估計' : '座標：RCDB 公開資料') + '（測試版）</small></div></div>';
+      '<small>' + (p.est ? '座標為估計' : '座標：RCDB 公開資料') + '</small></div></div>';
   }
   var G = { asked: false, run: false, wid: null, pos: null, acc: null, hs: null, oriOk: null, err: '', cal: false, raf: 0, demoT: null, t0: 0 };
   function rad(d) { return d * Math.PI / 180; }
@@ -2370,7 +2368,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var north = sec.querySelector('.ew-north');
     if (north) {
       var nt = document.createElement('div'); nt.className = 'ew-gpsnote';
-      nt.innerHTML = '<b>📍 即時方向（測試版）</b>每站左邊多了一個「即時方向」圓盤：在這個專區輕觸一次就啟用，之後一路自動跟著你轉。' +
+      nt.innerHTML = '<b>📍 即時方向</b>每站左邊多了一個「即時方向」圓盤：在這個專區輕觸一次就啟用，之後一路自動跟著你轉。' +
         '<ul><li>iPhone 會問兩次權限：「位置」和「動作與方向」，都選「允許」。</li>' +
         '<li>園區裡 GPS 常差 10～50 m，箭頭是直線方向；實際請走步道、看現場標誌。</li>' +
         '<li>目標座標：' + ['adv', 'dyn', 'tower', 'mag', 'fan', 'gate'].map(function (k) { return esc(GPT[k].name) + '＝' + esc(GPT[k].src); }).join('；') + '。</li>' +
