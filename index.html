@@ -232,9 +232,10 @@ a.lnk:first-of-type{border-top:0}
 .ew-pl li .c{color:var(--sub);font-size:14px}
 .ew-np .ew-no{min-width:26px;height:26px;font-size:14px}
 .ew-step .n.z-dyn,.ew-step .n.z-mag,.ew-step .n.z-adv,.ew-step .n.z-fan{background:var(--zc)}
-.ew-sheet{position:fixed;inset:0;z-index:2000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}
+.ew-sheet{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2000;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;font-size:16px;line-height:1.5;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
 .ew-sheet.hidden{display:none}
-.ew-sheet-in{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+.ew-sheet-in{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;transform:translateZ(0);will-change:scroll-position;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ew-sh-zone{border-radius:12px;padding:10px 12px;background:var(--zc);color:#fff;font-weight:800;font-size:18px;line-height:1.3}
 .ew-sh-zone small{display:block;font-size:14px;font-weight:600;opacity:.92}
 .ew-sh-mark{display:grid;grid-template-columns:116px 1fr;gap:14px;align-items:center;margin:14px 0}
@@ -2151,11 +2152,30 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var L = LEGS[r.leg]; if (L) h += '<div class="ew-sh-leg"><div class="ew-sh-legh">📍 第 ' + L.no + ' 站 ' + esc(L.to) + '</div>' + dirSvg(L) + '</div>';
     h += '<div class="ew-sh-rows">🏆 推薦第 ' + r.rank + ' 名' + (times ? '<br>🕒 ' + times : '') + '<br>' + esc(r.why) + '</div>';
     h += '<button type="button" class="ew-sh-close" data-close="1">關閉</button>';
-    sheetIn.innerHTML = h; lastFocus = document.activeElement;
-    sheet.classList.remove('hidden'); document.body.style.overflow = 'hidden';
-    var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus();
+    sheetIn.innerHTML = h.replace(/ loading="lazy"/g, ''); lastFocus = document.activeElement;
+    lockBg(); sheet.classList.remove('hidden'); sheetIn.scrollTop = 0;
+    var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus({ preventScroll: true });
   }
-  function closeSheet() { if (!sheet) return; sheet.classList.add('hidden'); document.body.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  // iPhone Safari 只設 overflow:hidden 鎖不住背景，改成把 body 固定在原位，關閉時捲回原處
+  var lockY = 0, locked = false;
+  function lockBg() {
+    if (locked) return; locked = true; lockY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-lockY) + 'px'; document.body.classList.add('ew-lock');
+  }
+  function unlockBg() {
+    if (!locked) return; locked = false;
+    document.body.classList.remove('ew-lock'); document.body.style.top = ''; window.scrollTo(0, lockY);
+  }
+  function closeSheet() { if (!sheet || sheet.classList.contains('hidden')) return; sheet.classList.add('hidden'); unlockBg(); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
+  function initSheet() {
+    sheet = document.getElementById('ewSheet'); sheetIn = document.getElementById('ewSheetIn'); if (!sheet) return;
+    // 移到 body 底下，避免被分頁區塊的版面影響
+    if (sheet.parentNode !== document.body) document.body.appendChild(sheet);
+    sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.ew-sh-close')) closeSheet(); });
+    // 手指在半透明背景上滑時不要捲動後面的頁面
+    sheet.addEventListener('touchmove', function (e) { if (!sheetIn.contains(e.target)) e.preventDefault(); }, { passive: false });
+  }
+  initSheet();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sheet && !sheet.classList.contains('hidden')) closeSheet(); });
   function mins(t) { var a = t.split(':'); return (+a[0]) * 60 + (+a[1]); }
   function seoulNow() {
@@ -2177,7 +2197,6 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     });
   }
   sec.addEventListener('click', function (e) {
-    if (e.target.closest('#ewSheet')) { if (e.target.id === 'ewSheet' || e.target.closest('.ew-sh-close')) closeSheet(); return; }
     var b = e.target.closest('.ew-done');
     if (b) { var id = b.parentNode.getAttribute('data-id'); if (done[id]) delete done[id]; else done[id] = 1; try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (x) {} render(); return; }
     var row = e.target.closest('.ew-ride[data-id], .ew-pl li[data-r]');
