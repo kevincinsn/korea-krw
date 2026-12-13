@@ -272,6 +272,33 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ew-offst{margin-top:8px;padding:8px 10px;border-radius:10px;background:#f1f3f7;color:var(--ink);font-size:14px;font-weight:700}
 .ew-offst.ok,#ewPreSt.ok{background:#fde8e8;color:#b42323}
 #ewPreSt.ok{padding:6px 10px;border-radius:10px}
+
+.ew-gpsbtn{display:block;width:100%;margin:0 0 8px;padding:10px 12px;border:2px solid #c62f2f;border-radius:12px;background:#fff5f3;color:#a3231f;font-size:16px;font-weight:800;line-height:1.3;text-align:center;-webkit-tap-highlight-color:transparent}
+.ew-gpsbtn small{display:block;font-size:12px;font-weight:500;color:#5b6680;margin-top:2px}
+.ew-gpsbtn:active{background:#ffe3de}
+.ew-gps{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2100;background:#0b1325;color:#f1f5f9;display:flex;justify-content:center;font-size:16px;line-height:1.45;overscroll-behavior:contain;-webkit-tap-highlight-color:transparent}
+.ew-gps.hidden{display:none}
+.ew-gps-in{width:100%;max-width:480px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.ew-gps-top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.ew-gps-leg{font-size:18px;font-weight:800}
+.ew-gps-to{font-size:14px;color:#cbd5e1}
+.ew-gps-x{flex:none;width:44px;height:44px;border-radius:22px;border:0;background:#1e293b;color:#fff;font-size:20px}
+.ew-gps-demo{margin:8px 0 0;padding:6px 10px;border-radius:10px;background:#3b2a12;color:#ffd8a8;font-size:13px}
+.ew-gps-demo.hidden,.ew-gps-msg.hidden{display:none}
+.ew-gps-dial{margin:8px auto 0;width:min(78vw,300px);text-align:center}
+.ew-gps-dial svg{width:100%;height:auto;display:block;overflow:visible}
+.ew-gps-fwd{font-size:12px;color:#94a3b8;margin-top:2px}
+.ew-gps-hint{margin:10px 0 8px;padding:10px 12px;border-radius:14px;background:#1e293b;text-align:center;font-size:20px;font-weight:800}
+.ew-gps-hint.good{background:#5b1d17;color:#ffd2c7;box-shadow:0 0 0 2px #ff8a65 inset}
+.ew-gps-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ew-gps-row div{background:#111c33;border-radius:12px;padding:8px 10px;text-align:center}
+.ew-gps-row span{display:block;font-size:12px;color:#94a3b8}
+.ew-gps-row b{font-size:22px}
+.ew-gps-msg{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#3b2a12;color:#ffd8a8;font-size:14px;white-space:pre-line}
+.ew-gps-src{margin:8px 0 0;font-size:13px;color:#cbd5e1}
+.ew-gps-note{margin:8px 0 0;padding-left:18px;font-size:13px;color:#94a3b8}
+.ew-gps-note li{margin:2px 0}
+.ew-gps-close{display:block;width:100%;margin:12px 0 0;padding:12px;border:0;border-radius:14px;background:#f1f5f9;color:#0b1325;font-size:17px;font-weight:800}
 </style>
 </head>
 <body>
@@ -2054,6 +2081,13 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     '6': { no: '6', to: '판타지월드（幻想世界）', from: '매직월드（魔法世界）', dist: '約 170 m', time: '3～4 分', g: 270, r: 45 },
     'B': { no: 'S', to: '정문（正門）', from: '판타지월드（幻想世界）', dist: '約 245 m', time: '4～5 分', g: 180, r: 315 }
   };
+  Object.keys(LEGS).forEach(function (k) { LEGS[k].k = k; });
+  // 即時指南針：測試期間只在網址加 ?gps=1 時出現（開過一次會記住，?gps=0 取消）
+  var GPS_DEMO = false;
+  var GPS_ON = (function () {
+    var q = ''; try { q = (location.search.match(/[?&]gps=([01])/) || [])[1] || ''; } catch (e) { q = ''; }
+    try { if (q === '1') localStorage.setItem('krwtool.ew.gps', '1'); else if (q === '0') localStorage.removeItem('krwtool.ew.gps'); return q === '1' || (q !== '0' && localStorage.getItem('krwtool.ew.gps') === '1'); } catch (e) { return q === '1'; }
+  })();
   var DIR8 = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'];
   var GDIR8 = ['上', '右上', '右', '右下', '下', '左下', '左', '左上'];
   function d8(a, t) { return t[Math.round(((a % 360) + 360) % 360 / 45) % 8]; }
@@ -2075,7 +2109,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       arrow(48, 54, 24, L.g, col) + '</svg>';
     return '<div class="ew-dirbox"><figure>' + a + '<figcaption>實際往<b>' + d8(L.r, DIR8) + '</b>（約）</figcaption></figure>' +
       '<figure>' + b + '<figcaption>導覽圖上往<b>' + d8(L.g, GDIR8) + '</b></figcaption></figure>' +
-      '<div class="ew-dirtxt"><b>' + (L.cable ? '🚡 ' : '🚶 ') + esc(L.dist) + '・' + esc(L.time) + '</b><span>從 ' + esc(L.from) + ' 出發</span><small>距離時間為估算</small></div></div>';
+      '<div class="ew-dirtxt"><b>' + (L.cable ? '🚡 ' : '🚶 ') + esc(L.dist) + '・' + esc(L.time) + '</b><span>從 ' + esc(L.from) + ' 出發</span><small>距離時間為估算</small></div></div>' + gpsBtn(L);
   }
   function photoHtml(mk) {
     if (!mk.ph) return '<div class="ew-ph none">官網無照片</div>';
@@ -2204,6 +2238,166 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var a = e.target.closest('.ew-jump a');
     if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
+  /* ---------- 即時指南針（GPS＋手機方向感測） ----------
+     位置只在這支手機上計算，不上傳、不存檔；關閉、切走分頁或鎖螢幕就停止定位。
+     目標座標來源：RCDB（雲霄飛車資料庫）公開座標，或用 OpenStreetMap 地圖量出的估計值，各點都有標示。 */
+  var GPT = {
+    gate: { lat: 35.85400, lon: 128.56173, name: '정문（正門）一帶', src: '用 OpenStreetMap 地圖量出，座標為估計（取纜車下站旁）', est: 1 },
+    adv: { lat: 35.85010, lon: 128.56575, name: '카멜백（駱駝背雲霄飛車）一帶', src: 'RCDB（雲霄飛車資料庫）公開的 카멜백 座標' },
+    dyn: { lat: 35.85141, lon: 128.56599, name: '허리케인（颶風雲霄飛車）一帶', src: 'RCDB（雲霄飛車資料庫）公開的 허리케인 座標' },
+    tower: { lat: 35.85253, lon: 128.56662, name: '83타워（83 塔）', src: '用 OpenStreetMap 地圖量出，座標為估計', est: 1 },
+    mag: { lat: 35.85264, lon: 128.56393, name: '매직월드（魔法世界）一帶', src: '取 RCDB 上一座家庭雲霄飛車的座標，它在不在魔法世界是我推測的，座標為估計', est: 1 },
+    fan: { lat: 35.85411, lon: 128.56443, name: '판타지월드（幻想世界）一帶', src: '官方和地圖都查不到，從估計距離推算，座標為估計，可能差 100 m 以上', est: 1 }
+  };
+  var LEGT = { '1': 'adv', '2': 'dyn', '3': 'tower', '5': 'mag', '6': 'fan', 'B': 'gate' };
+  function gpsBtn(L) {
+    if (!GPS_ON || L.cable || !LEGT[L.k]) return '';
+    return '<button type="button" class="ew-gpsbtn" data-gleg="' + L.k + '">📍 開啟即時指南針<small>用 GPS 帶你走到' + esc(GPT[LEGT[L.k]].name) + '</small></button>';
+  }
+  var G = { on: false, leg: null, pt: null, wid: null, pos: null, acc: null, head: null, hs: null, raf: 0, demo: 0, oriOk: null, err: '', lockedHere: false, t0: 0 };
+  var gEl = null;
+  function rad(d) { return d * Math.PI / 180; }
+  function geo(a, b, c, d) {
+    var R = 6371000, p1 = rad(a), p2 = rad(c), dp = rad(c - a), dl = rad(d - b);
+    var h = Math.sin(dp / 2) * Math.sin(dp / 2) + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+    var dist = 2 * R * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    var y = Math.sin(dl) * Math.cos(p2), x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+    return { d: dist, b: (Math.atan2(y, x) * 180 / Math.PI + 360) % 360 };
+  }
+  function n180(a) { a = ((a % 360) + 360) % 360; return a > 180 ? a - 360 : a; }
+  function gBuild() {
+    if (gEl) return gEl;
+    gEl = document.createElement('div'); gEl.className = 'ew-gps hidden'; gEl.id = 'ewGps';
+    gEl.setAttribute('role', 'dialog'); gEl.setAttribute('aria-modal', 'true'); gEl.setAttribute('aria-label', '即時指南針');
+    var ticks = ''; for (var i = 0; i < 360; i += 30) ticks += '<line x1="120" y1="22" x2="120" y2="' + (i % 90 ? 30 : 34) + '" stroke="#94a3b8" stroke-width="' + (i % 90 ? 2 : 3) + '" transform="rotate(' + i + ' 120 120)"/>';
+    gEl.innerHTML = '<div class="ew-gps-in">' +
+      '<div class="ew-gps-top"><div><div class="ew-gps-leg" id="ewGLeg"></div><div class="ew-gps-to" id="ewGTo"></div></div><button type="button" class="ew-gps-x" data-gclose="1" aria-label="關閉指南針">✕</button></div>' +
+      '<div class="ew-gps-demo hidden" id="ewGDemo">預覽示意：這裡沒有真的定位，數字和轉動都是假的</div>' +
+      '<div class="ew-gps-dial"><svg viewBox="0 0 240 240" id="ewGSvg" aria-hidden="true">' +
+      '<circle cx="120" cy="120" r="104" fill="#111c33" stroke="#334155" stroke-width="3" id="ewGRing"/>' +
+      '<g id="ewGRose">' + ticks + '<text x="120" y="52" text-anchor="middle" font-size="20" font-weight="800" fill="#ff6b5e">北</text><text x="190" y="127" text-anchor="middle" font-size="15" fill="#cbd5e1">東</text><text x="120" y="200" text-anchor="middle" font-size="15" fill="#cbd5e1">南</text><text x="50" y="127" text-anchor="middle" font-size="15" fill="#cbd5e1">西</text></g>' +
+      '<g id="ewGArr"><line x1="120" y1="150" x2="120" y2="62" stroke="#ff4d3d" stroke-width="10" stroke-linecap="round"/><path d="M100,72L120,40L140,72z" fill="#ff4d3d"/><circle cx="120" cy="120" r="7" fill="#fff"/></g>' +
+      '<path id="ewGFwd" d="M112,6L120,-4L128,6z" fill="#fff" transform="translate(0 10)"/>' +
+      '</svg><div class="ew-gps-fwd" id="ewGFwdT">▲ 手機上方＝你面對的方向</div></div>' +
+      '<div class="ew-gps-hint" id="ewGHint">等待定位…</div>' +
+      '<div class="ew-gps-row"><div><span>直線距離</span><b id="ewGDist">—</b></div><div><span>GPS 誤差</span><b id="ewGAcc">—</b></div></div>' +
+      '<div class="ew-gps-msg hidden" id="ewGMsg"></div>' +
+      '<div class="ew-gps-src" id="ewGSrc"></div>' +
+      '<ul class="ew-gps-note"><li>園區裡樹多、建築高，GPS 常差 10～50 m，數字會跳動；只當大方向用，現場標誌最準。</li><li>箭頭指的是直線方向，實際請走步道，遇到建築或坡道就繞過去。</li><li>手機要平拿；指南針若亂轉，把手機在空中畫幾次「8」字校正。</li><li>🔒 位置只在這支手機上計算，不會上傳、不會存檔；關閉後就停止定位。</li></ul>' +
+      '<button type="button" class="ew-gps-close" data-gclose="1">關閉指南針</button></div>';
+    document.body.appendChild(gEl);
+    gEl.addEventListener('click', function (e) { if (e.target.closest('[data-gclose]')) gStop(); });
+    gEl.addEventListener('touchmove', function (e) { var inn = gEl.querySelector('.ew-gps-in'); if (!inn.contains(e.target) || inn.scrollHeight <= inn.clientHeight) e.preventDefault(); }, { passive: false });
+    return gEl;
+  }
+  function $g(id) { return document.getElementById(id); }
+  function gMsg(t) { var m = $g('ewGMsg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('hidden', !t); }
+  function scrAngle() { var a = 0; try { a = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (window.orientation || 0); } catch (e) { a = 0; } return +a || 0; }
+  function onOri(e) {
+    var h = null;
+    if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
+      h = e.webkitCompassHeading;
+      G.cal = (typeof e.webkitCompassAccuracy === 'number' && (e.webkitCompassAccuracy < 0 || e.webkitCompassAccuracy > 30));
+    } else if ((e.absolute || e.type === 'deviceorientationabsolute') && typeof e.alpha === 'number') {
+      h = 360 - e.alpha; G.cal = false;
+    }
+    if (h == null) return;
+    h = ((h + scrAngle()) % 360 + 360) % 360;
+    G.head = h; G.oriOk = true;
+    if (G.hs == null) G.hs = h; else G.hs = (G.hs + n180(h - G.hs) * 0.25 + 360) % 360;
+    gTick();
+  }
+  function onPos(p) {
+    G.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; G.acc = p.coords.accuracy; G.err = '';
+    gTick();
+  }
+  function onPosErr(er) {
+    if (er && er.code === 1) G.err = '沒有取得「位置」權限。請到 iPhone「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」，再回來重開指南針。';
+    else if (er && er.code === 3) G.err = '定位逾時，請到空曠一點的地方再試。';
+    else G.err = '暫時抓不到位置，請稍等或到空曠處。';
+    gTick();
+  }
+  function gTick() { if (G.raf) return; G.raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 50); })(function () { G.raf = 0; gDraw(); }); }
+  function gDraw() {
+    if (!G.on || !gEl) return;
+    var pt = G.pt, hint = $g('ewGHint'), haveH = G.hs != null;
+    $g('ewGFwd').style.display = haveH ? '' : 'none';
+    $g('ewGFwdT').textContent = haveH ? '▲ 手機上方＝你面對的方向' : '圓盤上方＝北方（沒有手機方向資料）';
+    $g('ewGRose').setAttribute('transform', 'rotate(' + (haveH ? -G.hs : 0).toFixed(1) + ' 120 120)');
+    var msg = [];
+    if (G.err) msg.push(G.err);
+    if (G.oriOk === false) msg.push('沒有取得「動作與方向」權限，箭頭不會跟著手機轉，只能看方位。要開的話請關掉這頁重新打開，再按一次「開啟即時指南針」並選「允許」。');
+    else if (G.oriOk == null && G.pos && Date.now() - G.t0 > 4000 && !G.demo) msg.push('還沒收到手機方向資料，箭頭先以北方為上。');
+    if (G.cal) msg.push('指南針需要校正：把手機在空中畫幾次「8」字。');
+    gMsg(msg.join('\n'));
+    if (!G.pos) { hint.textContent = G.err ? '沒有位置' : '等待定位…（第一次可能要 5～20 秒）'; hint.className = 'ew-gps-hint'; $g('ewGArr').style.opacity = '.25'; return; }
+    var r = geo(G.pos.lat, G.pos.lon, pt.lat, pt.lon), acc = Math.round(G.acc || 0);
+    $g('ewGArr').style.opacity = '1';
+    $g('ewGDist').textContent = (r.d >= 1000 ? (r.d / 1000).toFixed(2) + ' km' : Math.round(r.d) + ' m');
+    $g('ewGAcc').textContent = acc ? '±' + acc + ' m' + (acc > 50 ? '（訊號弱）' : '') : '—';
+    var rel = haveH ? n180(r.b - G.hs) : r.b;
+    $g('ewGArr').setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 120 120)');
+    var near = r.d <= Math.max(25, acc), good = false, t;
+    if (near) { t = '已到附近了！（GPS 誤差 ±' + acc + ' m，請看現場標誌）'; good = true; }
+    else if (!haveH) t = '目標在你的' + d8(r.b, DIR8) + '方（約 ' + Math.round(r.b) + '°）';
+    else {
+      var a = Math.round(Math.abs(rel));
+      if (a <= 20) { t = '方向對了，往前走'; good = true; }
+      else if (a >= 150) t = '目標在你背後，請轉身';
+      else t = (rel > 0 ? '請往右轉約 ' : '請往左轉約 ') + a + '°';
+    }
+    hint.textContent = t; hint.className = 'ew-gps-hint' + (good ? ' good' : '');
+    $g('ewGRing').setAttribute('stroke', good ? '#ff8a65' : '#334155'); $g('ewGRing').setAttribute('stroke-width', good ? '7' : '3');
+  }
+  function gDemo() {
+    G.demo = 1; var k = 0;
+    var b0 = geo(G.pt.lat, G.pt.lon, G.pt.lat - 0.0009, G.pt.lon - 0.0006);
+    G.pos = { lat: G.pt.lat - 0.0009, lon: G.pt.lon - 0.0006 }; G.acc = 18; G.oriOk = true;
+    G.demoT = setInterval(function () { k++; G.hs = ((b0.b + 180) + 70 * Math.sin(k / 18) + 360) % 360; gTick(); }, 80);
+  }
+  function gStart(key) {
+    var L = LEGS[key], pk = LEGT[key]; if (!L || !pk) return;
+    gStop(); gBuild();
+    G.on = true; G.leg = key; G.pt = GPT[pk]; G.pos = null; G.acc = null; G.head = null; G.hs = null; G.oriOk = null; G.err = ''; G.cal = false; G.demo = 0; G.t0 = Date.now();
+    $g('ewGLeg').textContent = '往第 ' + L.no + ' 站 ' + L.to;
+    $g('ewGTo').textContent = '目標點：' + G.pt.name;
+    $g('ewGSrc').textContent = '📌 座標來源：' + G.pt.src + (G.pt.est ? '。' : '。座標為公開資料，誤差約 10～30 m。');
+    $g('ewGDemo').classList.toggle('hidden', !GPS_DEMO);
+    if (!locked) { lockBg(); G.lockedHere = true; } else G.lockedHere = false;
+    gEl.classList.remove('hidden');
+    var x = gEl.querySelector('.ew-gps-close'); if (x) x.focus({ preventScroll: true });
+    if (GPS_DEMO) { gDemo(); gDraw(); return; }
+    // iPhone：一定要在按鈕點擊當下要權限
+    var DOE = window.DeviceOrientationEvent;
+    if (DOE && typeof DOE.requestPermission === 'function') {
+      DOE.requestPermission().then(function (s) {
+        if (!G.on) return;
+        if (s === 'granted') { window.addEventListener('deviceorientation', onOri, true); } else { G.oriOk = false; }
+        gTick();
+      }).catch(function () { G.oriOk = false; gTick(); });
+    } else if (DOE) {
+      if ('ondeviceorientationabsolute' in window) window.addEventListener('deviceorientationabsolute', onOri, true);
+      else window.addEventListener('deviceorientation', onOri, true);
+    } else G.oriOk = false;
+    if (navigator.geolocation) G.wid = navigator.geolocation.watchPosition(onPos, onPosErr, { enableHighAccuracy: true, maximumAge: 2000, timeout: 30000 });
+    else G.err = '這個瀏覽器不能定位。';
+    gDraw();
+  }
+  function gStop() {
+    if (G.wid != null && navigator.geolocation) navigator.geolocation.clearWatch(G.wid);
+    G.wid = null;
+    window.removeEventListener('deviceorientation', onOri, true); window.removeEventListener('deviceorientationabsolute', onOri, true);
+    if (G.demoT) { clearInterval(G.demoT); G.demoT = null; }
+    var was = G.on; G.on = false; G.pos = null; G.acc = null; G.head = null; G.hs = null;
+    if (gEl) gEl.classList.add('hidden');
+    if (was && G.lockedHere && (!sheet || sheet.classList.contains('hidden'))) unlockBg();
+    G.lockedHere = false;
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.ew-gpsbtn'); if (b) { e.stopPropagation(); gStart(b.getAttribute('data-gleg')); } }, true);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && G.on) gStop(); });
+  window.addEventListener('pagehide', function () { if (G.on) gStop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && G.on) { e.stopImmediatePropagation(); gStop(); } }, true);
+  var tabsNav = document.getElementById('tabs'); if (tabsNav) tabsNav.addEventListener('click', function () { if (G.on) gStop(); });
   function setTop() { var n = document.getElementById('tabs'); if (n) sec.style.setProperty('--ewTop', n.offsetHeight + 'px'); }
   setTop(); window.addEventListener('resize', setTop);
   buildRides();
