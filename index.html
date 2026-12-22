@@ -322,6 +322,15 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .fr-stl{background:none!important;border:0!important;box-shadow:none!important;color:#5b6680;font-size:11px;padding:0}
 .fr-stl::before{display:none}
 .fr-nm{font-size:11px;font-weight:700;padding:1px 5px;border-radius:6px}
+.fr-lb{position:absolute;white-space:nowrap;background:rgba(255,255,255,.94);border:1px solid #c9d2e6;border-radius:6px;padding:1px 5px;font-size:11px;font-weight:700;line-height:1.25;color:#14213d;text-align:center}
+.fr-lb small{display:block;font-size:10px;font-weight:500;color:#4a5878}
+.fr-lb.h{background:#f5c542;border-color:#d9a514;color:#1b1b1b}
+.fr-far{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
+.fr-far:empty{display:none}
+.fr-far button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;padding:4px 6px}
+.fr-far button small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
+.fr-far button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fr-far button.on small{color:#cdd6ea}
 #frSheet{position:fixed;left:0;right:0;bottom:0;z-index:900;max-width:560px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
 #frSheet[hidden]{display:none}
 #frSheet h3{font-size:18px;margin:0;line-height:1.35}
@@ -629,6 +638,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
     <div class="card" id="frMapCard">
       <div class="fr-areas" id="frAreas"></div>
       <h2 id="frMapT" style="margin-top:12px">🗺️ 地圖</h2>
+      <div class="fr-far" id="frFar"></div>
       <div id="frMapBox"></div>
       <div class="fr-lg" id="frLg"></div>
       <div id="frNoPin"></div>
@@ -1743,27 +1753,35 @@ var FREE = [
       { k: 'hat', lv: 4, stay: 20, off: [0], op: '09:00-18:00', ko: '국제시장', zh: '國際市場', lat: 35.1011643, lon: 129.0281945, addr: '부산 중구 국제시장2길 55', buy: '便宜的針織帽、圍巾、襪子和雜貨', price: '以現場為準', hours: 'Google 寫週一到週六 09:00–18:00，週日多半不開', ev: '採買用，不是影片推薦', yt: '부산 국제시장', kw: '雜貨 圍巾 襪子 市場 針織帽' }
     ],
     un: ['국제시장（國際市場）Google 寫週一到週六營業，週日去可能多半沒開。', '남포모자（南浦帽子）的營業時間沒有查到。', '美妝現場退稅是部落格說法，結帳前先問。', '李家辣炒年糕的營業時間沒有查到。', '「거인통닭（巨人炸雞）」在 Google 地圖已標示永久歇業，沒有排進來。'] },
-  { id: 'gupo', d: 0, hotel: 1, noplan: 1, rings: [200, 500], ko: '구포', zh: '飯店周邊', sub: '便宜超市、超商、藥局', tag: '구포시장',
+  { id: 'gupo', d: 0, hotel: 1, noplan: 1, rings: [200, 500, 1000], ko: '구포', zh: '飯店周邊', sub: '連鎖超市、超商、藥局', tag: '구포시장',
     meets: [{ zh: '飯店', lat: 35.2084, lon: 129.0013 }],
-    how: '最划算的是 그랜드할인마트（Grand 折扣超市），類似全聯，走路 4 分，每天開到 23:00。週日 GS THE FRESH 公休。', top: [],
+    how: '走得到的有三家：最近的是 그랜드할인마트（Grand 折扣超市），在地超市，走路 4 分，每天開到 23:00；GS더프레시（GS THE FRESH）是大型連鎖，走路 10 分，週日公休；하나로마트（農協超市）20:00 就打烊。', top: [],
     stops: [
       { k: 'cvs', lv: 1, ko: 'CU 구포슈포맨점', zh: 'CU 龜浦店', lat: 35.2079, lon: 129.0008, dist: 72, exact: 1, addr: '부산 북구 구포동', buy: '往 Grand 折扣超市的方向。', price: '比超市貴一點', hours: '', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '營業時間沒有查到', tel: '', kw: '超商 CU 편의점 飲料 牛奶 咖啡 宵夜 晚上 止痛藥 暖暖包' },
       { k: 'cvs', lv: 1, ko: '이마트24 구포시장점', zh: 'emart24 龜浦市場店', lat: 35.2079, lon: 129.002, dist: 84, exact: 1, addr: '부산 북구 구포동', buy: '往龜浦市場的路上。', price: '比超市貴一點', hours: '', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '營業時間沒有查到', tel: '', kw: '超商 편의점 飲料 牛奶 咖啡 宵夜 晚上 止痛藥 暖暖包' },
       { k: 'cvs', lv: 1, ko: 'GS25 구포점', zh: 'GS25 龜浦店', lat: 35.209, lon: 129.0018, dist: 81, exact: 1, addr: '부산 북구 구포동 520', buy: '離飯店最近的 24 小時超商。單價比超市高，適合臨時補水和宵夜。', price: '比超市貴一點', hours: '24 小時', op: '24', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '', tel: '', kw: '超商 便利商店 24小時 편의점 水 飲料 牛奶 咖啡 宵夜 晚上 止痛藥 暖暖包' },
       { k: 'eat', lv: 1, ko: '돈꿀돼지국밥 본점', zh: '豬肉湯飯 本店', lat: 35.2088, lon: 129.0023, dist: 101, exact: 1, addr: '부산 북구 낙동대로1766번길 12', buy: '離飯店近的豬肉湯飯，돼지국밥（豬肉湯飯）9,000 韓元。', price: '豬肉湯飯 ₩9,000', hours: '06:30–22:00', op: '06:30-22:00', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '', tel: '+82-51-336-2123', kw: '宵夜 晚餐 豬肉湯飯 국밥' },
-      { k: 'mart', lv: 1, ko: '그랜드할인마트 구포점', zh: 'Grand 折扣超市 龜浦店', lat: 35.2073, lon: 129.0009, dist: 128, exact: 1, addr: '부산 북구 낙동대로1762번길 55', buy: '和飯店同一條街的在地折扣超市，門口就擺特價品。蔬果、零食、日用品都有。', price: '標價比超商便宜', hours: '08:00–23:00', op: '08:00-23:00', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '國定假日的時間沒有查到。退稅有沒有辦也沒有查到。', tel: '+82-51-334-3334', kw: '超市 折扣 便宜 全聯 零食 海苔 伴手禮 마트 飲料 牛奶 水 水果 零食 宵夜 晚上' },
+      { k: 'mart', lv: 1, ko: '그랜드할인마트 구포점', nm: '그랜드할인마트', zh: 'Grand 折扣超市 龜浦店', lat: 35.2073, lon: 129.0009, dist: 128, exact: 1, addr: '부산 북구 낙동대로1762번길 55', buy: '和飯店同一條街的在地超市（不是大型連鎖），門口擺特價品。蔬果、零食、日用品都有。', price: '標價沒有查到，超市通常比超商便宜', hours: '08:00–23:00', op: '08:00-23:00', pay: '先帶現金，Google 寫收信用卡，外國卡能不能刷沒有查到', ev: '', note: '國定假日的時間沒有查到。退稅有沒有辦也沒有查到。', tel: '+82-51-334-3334', kw: '超市 折扣 便宜 全聯 零食 海苔 伴手禮 마트 飲料 牛奶 水 水果 零食 宵夜 晚上' },
       { k: 'med', lv: 1, ko: '구포시장약국', zh: '龜浦市場藥局', lat: 35.2092, lon: 129.0034, dist: 211, exact: 1, addr: '부산 북구 낙동대로 1774', buy: '離飯店近，週日也開到 21:00。', price: '不適用', hours: '09:00–21:00，週日 10:00–21:00', op: { d: '09:00-21:00', 0: '10:00-21:00' }, pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '', tel: '+82-51-336-0814', kw: '藥局 感冒藥 약국' },
       { k: 'gift', lv: 1, ko: '구포시장', zh: '龜浦市場', lat: 35.2089, lon: 129.004, dist: 252, exact: 1, addr: '부산 북구 구포시장2길 7', buy: '傳統市場，逢 3、8 的日子有五日市集。', price: '', hours: '08:00–20:00', op: '08:00-20:00', pay: '帶現金，市場攤位常刷不過外國卡', ev: '', note: '各攤休息日不同', tel: '', kw: '市場 小吃 시장' },
       { k: 'med', lv: 1, ko: '구포성심병원', zh: '龜浦聖心醫院', lat: 35.2097, lon: 129.0047, dist: 341, exact: 1, addr: '부산 북구 낙동대로 1786', buy: '最近的綜合醫院，有急診專線 051-330-2090。', price: '不適用', hours: '', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '急診是否 24 小時、有沒有小兒科，沒有查到官方說明。緊急請撥 119', tel: '+82-51-330-2001', kw: '醫院 急診 병원 응급실' },
-      { k: 'mart', lv: 1, ko: 'GS더프레시 구포점', zh: 'GS THE FRESH 龜浦店', lat: 35.2057, lon: 129.0033, dist: 351, exact: 1, addr: '부산 북구 낙동대로1780번길 106', buy: '連鎖超市，品牌齊全、標價清楚。評論說價格有競爭力。', price: '標價比超商便宜', hours: '10:00–23:00，週日公休', op: '10:00-23:00', off: [0], pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '第 2、4 個週一也可能公休（推測），去之前看一下店門公告。', tel: '+82-51-342-1114', kw: '超市 GS 零食 伴手禮 泡麵 슈퍼 飲料 牛奶 水 水果 零食 宵夜 晚上' },
+      { k: 'mart', lv: 1, ko: 'GS더프레시 구포점', nm: 'GS더프레시', zh: 'GS THE FRESH 龜浦店', lat: 35.2057, lon: 129.0033, dist: 351, exact: 1, addr: '부산 북구 낙동대로1780번길 106', buy: '連鎖超市，品牌齊全、標價清楚。評論說價格有競爭力。', price: '標價沒有查到，超市通常比超商便宜', hours: '10:00–23:00，週日公休', op: '10:00-23:00', off: [0], pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '第 2、4 個週一也可能公休（推測），去之前看一下店門公告。', tel: '+82-51-342-1114', kw: '超市 GS 零食 伴手禮 泡麵 슈퍼 飲料 牛奶 水 水果 零食 宵夜 晚上' },
       { k: 'atm', lv: 1, ko: '부산은행 구포', zh: 'BNK 釜山銀行', lat: 35.2095, lon: 129.0057, dist: 418, exact: 1, addr: '부산 북구 백양대로', buy: '銀行分行，提款機就在分行。', price: '不適用', hours: '', pay: '提款用，外國卡能不能領沒有查到', ev: '', note: '分行 09:30 開門，提款機的時間沒有查到', tel: '', kw: 'ATM 提款 銀行 현금' },
       { k: 'gift', lv: 1, ko: '다이소 부산덕천점', zh: '大創 釜山德川店', lat: 35.2093, lon: 129.0059, dist: 430, exact: 1, addr: '부산 북구 백양대로 1200', buy: '評論說商品種類多，單價多在 5,000 韓元以下，適合買小禮物。', price: '多在 ₩5,000 以內', hours: '10:00–22:00', op: '10:00-22:00', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '', tel: '+82-51-332-6016', kw: '大創 文具 小禮物 다이소 Daiso' },
       { k: 'med', lv: 1, ko: '구포큰약국', zh: '龜浦大藥局（德川站地下）', lat: 35.2106, lon: 129.0058, dist: 476, exact: 1, addr: '부산 북구 금곡대로 지하14', buy: '在德川站裡，每天開到 21:00。', price: '不適用', hours: '08:30–21:00', op: '08:30-21:00', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '', tel: '', kw: '藥局 약국' },
-      { k: 'mart', lv: 1, ko: '북부산농협 하나로마트', zh: '農協 Hanaro Mart 德川', lat: 35.2096, lon: 129.0066, dist: 500, exact: 1, addr: '부산 북구 덕천동 403-9', buy: '農協直營，評論說價格便宜，適合買農產加工品。20:00 就打烊，要早點去。', price: '標價比超商便宜', hours: '09:00–20:00', op: '09:00-20:00', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '', tel: '+82-51-337-0525', kw: '超市 農協 하나로 人蔘 海苔 飲料 牛奶 水 水果 零食 宵夜 晚上' },
+      { k: 'mart', lv: 1, ko: '북부산농협 하나로마트', nm: '하나로마트', zh: '農協 Hanaro Mart 德川', lat: 35.2096, lon: 129.0066, dist: 500, exact: 1, addr: '부산 북구 덕천동 403-9', buy: '農協直營，評論說價格便宜，適合買農產加工品。20:00 就打烊，要早點去。', price: '標價沒有查到，超市通常比超商便宜', hours: '09:00–20:00', op: '09:00-20:00', pay: '先帶現金，外國卡能不能刷沒有查到', ev: '', note: '', tel: '+82-51-337-0525', kw: '超市 農協 하나로 人蔘 海苔 飲料 牛奶 水 水果 零食 宵夜 晚上' },
       { k: 'atm', lv: 1, ko: '신한은행 구포', zh: '新韓銀行', lat: 35.2106, lon: 129.0062, dist: 508, exact: 1, addr: '부산 북구 만덕대로 9', buy: '銀行分行，提款機就在分行。', price: '不適用', hours: '', pay: '提款用，外國卡能不能領沒有查到', ev: '', note: '分行 09:00 開門，提款機的時間沒有查到', tel: '', kw: 'ATM 提款 銀行 현금' },
-      { k: 'atm', lv: 1, ko: 'KB국민은행 구포', zh: 'KB 國民銀行', lat: 35.2105, lon: 129.0077, dist: 627, exact: 1, addr: '부산 북구 덕천동 399-4', buy: '銀行分行，提款機就在分行。', price: '不適用', hours: '', pay: '提款用，外國卡能不能領沒有查到', ev: '', note: '分行 09:00 開門，提款機的時間沒有查到', tel: '', kw: 'ATM 提款 銀行 현금' }
+      { k: 'atm', lv: 1, ko: 'KB국민은행 구포', zh: 'KB 國民銀行', lat: 35.2105, lon: 129.0077, dist: 627, exact: 1, addr: '부산 북구 덕천동 399-4', buy: '銀行分行，提款機就在分行。', price: '不適用', hours: '', pay: '提款用，外國卡能不能領沒有查到', ev: '', note: '分行 09:00 開門，提款機的時間沒有查到', tel: '', kw: 'ATM 提款 銀行 현금' },
+      { k: 'mart', lv: 1, ko: '탑마트 구포점', nm: '탑마트', zh: 'Top Mart 龜浦店', lat: 35.1989, lon: 128.9972, dist: 1120, far: 1, exact: 1, addr: '부산 북구 백양대로 1052', buy: '釜山在地的連鎖超市，生鮮多。走路可以到，但要半小時，回程提東西建議搭計程車。', price: '標價沒有查到', hours: '09:00–22:00，第 2、4 個週一公休', op: '09:00-22:00', offN: { 1: [2, 4] }, pay: '現金、信用卡（Google 資料），外國卡沒有逐一確認', ev: '', note: '國定假日的時間沒有查到。', tel: '+82-51-331-3000', go: '', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 탑마트 topmart' },
+      { k: 'mart', lv: 1, ko: '이마트 에브리데이 구포점', nm: '이마트 에브리데이', zh: 'emart everyday 龜浦店', lat: 35.1954, lon: 129.0092, dist: 1614, far: 1, exact: 1, addr: '부산 북구 시랑로 128', buy: 'emart 集團的社區型超市，有自有品牌商品。', price: '標價沒有查到', hours: '10:00–23:00，第 2、4 個週一公休', op: '10:00-23:00', offN: { 1: [2, 4] }, pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '國定假日的時間沒有查到。', tel: '+82-51-714-5565', go: '走路太遠，建議搭計程車。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 이마트 emart 易買得 노브랜드' },
+      { k: 'mart', lv: 1, ko: '롯데슈퍼 화명롯데캐슬카이저점', nm: '롯데슈퍼', zh: 'Lotte Super 華明店', lat: 35.2227, lon: 129.0096, dist: 1760, far: 1, addr: '부산 북구 화명동 941-5', buy: '樂天的社區型超市，在地鐵站旁的社區商場。', price: '標價沒有查到', hours: '', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: 'Google 寫的時間是平日 05:00–24:00、週末 24 小時，不像一般超市，去之前先打電話。第 2、4 個週一可能也公休（推測）。國定假日的時間沒有查到。', tel: '+82-51-365-4660', go: '地鐵 2 號線：덕천역（德川站）搭 1 站到 수정역（水亭站），出站就是。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 롯데슈퍼 lotte 樂天' },
+      { k: 'mart', lv: 1, ko: '메가마트 덕천점', nm: '메가마트', zh: 'Mega Mart 德川店', lat: 35.2142, lon: 129.0224, dist: 2023, far: 1, addr: '부산 북구 기찰로 164', buy: '大賣場等級，離飯店比較近的大型店，品項比社區超市多。', price: '標價沒有查到', hours: '09:00–22:30', op: '09:00-22:30', pay: '現金、信用卡（Google 資料），外國卡沒有逐一確認', ev: '', note: '第 2、4 個週一可能也公休（推測）。國定假日的時間沒有查到。', tel: '+82-51-241-6000', go: '地鐵 3 號線：덕천역（德川站）搭 2 站到 남산정역（南山亭站），再走一小段。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 메가마트 megamart' },
+      { k: 'mart', lv: 1, ko: 'GS더프레시 만덕점', nm: 'GS 만덕', zh: 'GS THE FRESH 萬德店', lat: 35.2109, lon: 129.0251, dist: 2180, far: 1, addr: '부산 북구 덕천로 188', buy: '和龜浦店同一個連鎖。龜浦店週日公休時的備案。', price: '標價沒有查到', hours: '10:00–23:00', op: '10:00-23:00', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '第 2、4 個週一可能也公休（推測）。國定假日的時間沒有查到。', tel: '+82-51-711-7100', go: '走路太遠，建議搭計程車。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 GS 슈퍼' },
+      { k: 'mart', lv: 1, ko: '롯데마트 화명점', nm: '롯데마트 화명', zh: '樂天超市 華明店（大賣場）', lat: 35.2352, lon: 129.013, dist: 3164, far: 1, exact: 1, addr: '부산 북구 화명대로 47', buy: '大型賣場，零食和伴手禮的選擇比社區超市多。', price: '標價沒有查到', hours: '10:00–23:00，第 2、4 個週一公休', op: '10:00-23:00', offN: { 1: [2, 4] }, pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '國定假日的時間沒有查到。', tel: '+82-51-604-2500', go: '地鐵 2 號線：덕천역（德川站）搭 2 站到 화명역（華明站），再走一小段。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 롯데마트 lotte mart 樂天 樂天瑪特' },
+      { k: 'mart', lv: 1, ko: 'GS더프레시 화명점', nm: 'GS 화명', zh: 'GS THE FRESH 華明店', lat: 35.2406, lon: 129.0149, dist: 3788, far: 1, exact: 1, addr: '부산 북구 대천천길 15', buy: '和龜浦店同一個連鎖。比較遠，順路再去。', price: '標價沒有查到', hours: '09:00–23:00', op: '09:00-23:00', pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '第 2、4 個週一可能也公休（推測）。國定假日的時間沒有查到。', tel: '+82-51-361-0101', go: '走路太遠，建議搭計程車。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 GS 슈퍼' },
+      { k: 'mart', lv: 1, ko: '이마트 사상점', nm: '이마트 사상', zh: 'emart 沙上店（大賣場）', lat: 35.1642, lon: 128.9789, dist: 5320, far: 1, exact: 1, addr: '부산 사상구 광장로 17', buy: 'emart 大賣場，這一帶最大的連鎖賣場之一，伴手禮一次買齊可以來這裡。', price: '標價沒有查到', hours: '10:00–23:00，第 2、4 個週一公休', op: '10:00-23:00', offN: { 1: [2, 4] }, pay: '現金、外國 Visa／Mastercard 多半可刷，這家分店沒有逐一確認', ev: '', note: '國定假日的時間沒有查到。', tel: '+82-51-329-1234', go: '地鐵 2 號線：덕천역（德川站）搭 6 站到 사상역（沙上站），再走一小段。', kw: '超市 連鎖 大賣場 零食 海苔 伴手禮 泡麵 마트 飲料 牛奶 水 水果 宵夜 晚上 이마트 emart 易買得' }
     ],
-    un: ['距離是直線，走路時間用直線多算 3 成，沒有實際走過。', '每家分店能不能刷外國卡都沒有逐一確認，身上先備現金。', '國定假日的營業時間沒有查到。', '單筆滿 ₩15,000 才能退稅，這幾家超市有沒有辦沒有查到，結帳前先問並帶護照。'] }
+    un: ['距離是直線，走路時間用直線多算 3 成，沒有實際走過。', '홈플러스（Homeplus）報導說全國賣場停業中，所以沒有標。', '每家分店能不能刷外國卡都沒有逐一確認，身上先備現金。', '國定假日的營業時間沒有查到。', '單筆滿 ₩15,000 才能退稅，這幾家超市有沒有辦沒有查到，結帳前先問並帶護照。'] }
 ];
 var FRP = [
   { k: 'gift', kind: '零食', ko: '도시락김', zh: '海苔', note: '16 小包裝分送最划算，又輕', price: '양반 16 小包約 ₩7,480', at: ['롯데마트 동부산점'], mart: 1, kw: '紫菜 김 伴手禮 零食 同事' },
@@ -1909,7 +1927,7 @@ FRALL.forEach(function (s) {
   var pr = FRP.filter(function (x) { return x.at2(s); });
   s.hay = frNorm([s.ko, s.zh, s.buy, s.addr, s.note, s.kw, s.tip, s.place, s.pay, s.a ? s.a.ko + s.a.zh : '', FRK[s.k][1], (s.floors || []).join(' ')].join(' ')) + '|' + pr.map(function (x) { return x.hay; }).join('|');
 });
-var frQ = '', frCat = '', frDay = 0, frAll = false, frSel = null, frMp = null, frLy = null, frMe = null, frWatch = null, frFitKey = '', frNear = false;
+var frQ = '', frCat = '', frDay = 0, frAll = false, frSel = null, frMp = null, frLy = null, frMe = null, frWatch = null, frFitKey = '', frNear = false, frFar = false;
 function frWords() { return frQ.trim().split(/\s+/).map(frNorm).filter(Boolean); }
 function frIn(o) { return (!frCat || o.k === frCat) && (!frDay || o.d === undefined || (frDay === 9 ? !!(o.a && o.a.hotel) : o.d === frDay)); }
 function frHit(o) {
@@ -1952,10 +1970,11 @@ function frOffDay(s) {                             // 你去的那天剛好公�
 function frWhen(s) { return s.a && s.a.hotel ? '每天晚上' : dayLab(s.d); }
 function frRow(s) {
   var b = s.a && (s.a === frA() || s.a.hotel) ? s.dist ? frMin(s, s.a.meets[0]) : frBack(s) : 0, w = frOffDay(s);
-  return '<button type="button" class="fr-row" data-it="' + s.id + '"><span class="ic" style="background:' + FRK[s.k][2] + '">' + FRK[s.k][0] + '</span><span><b>' + esc(s.ko) + '</b><small>' + esc(s.zh) + '</small>' + (s.k === 'spot' ? '' : '<small>' + frSt(s) + (s.pay ? '｜' + esc(s.pay.split('，')[0]) : '') + '</small>') + (w ? '<small style="color:var(--bad)">⚠️ ' + w + '</small>' : '') + '</span><span class="go">' + (b ? b + ' 分' : '看') + ' ›</span></button>';
+  return '<button type="button" class="fr-row" data-it="' + s.id + '"><span class="ic" style="background:' + FRK[s.k][2] + '">' + FRK[s.k][0] + '</span><span><b>' + esc(s.ko) + '</b><small>' + esc(s.zh) + '</small>' + (s.k === 'spot' ? '' : '<small>' + frSt(s) + (s.pay ? '｜' + esc(s.pay.split('，')[0]) : '') + '</small>') + (w ? '<small style="color:var(--bad)">⚠️ ' + w + '</small>' : '') + '</span><span class="go">' + (s.far ? frKm(s) : b ? b + ' 分' : '看') + ' ›</span></button>';
 }
+function frKm(s) { return (s.dist / 1000).toFixed(1) + ' km'; }
 function frProd(x) {
-  var at = FRALL.filter(function (s) { return x.at2(s); }).sort(function (p, q) { return p.d - q.d; }), q = encodeURIComponent(x.ko.split(' / ')[0]);
+  var at = FRALL.filter(function (s) { return !s.far && x.at2(s); }).sort(function (p, q) { return p.d - q.d; }), q = encodeURIComponent(x.ko.split(' / ')[0]);
   return '<div class="fr-pr"><span class="kd" style="background:' + FRK[x.k][2] + '">' + esc(x.kind) + '</span><b>' + esc(x.zh) + '</b><div style="font-size:15px">' + esc(x.ko) + '</div><div class="muted">' + esc(x.note) + (x.price ? '｜' + esc(x.price) : '') + '</div>' +
     (at.length ? '<div class="muted" style="margin-top:8px">行程中哪裡買得到</div><div class="fr-lk" style="margin-top:4px">' + at.map(function (s) { return '<button type="button" data-it="' + s.id + '">' + (s.d ? '第 ' + s.d + ' 天' : '飯店周邊') + '｜' + esc(s.ko.replace(/（.*/, '')) + '</button>'; }).join('') + '</div>' : '') +
     '<div class="fr-lk"><button type="button" data-cp="' + esc(x.ko) + '">複製韓文</button><a target="_blank" rel="noopener" href="https://search.naver.com/search.naver?where=image&query=' + q + '">🖼 看照片</a>' + (x.map ? '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(x.map) + '">NAVER 找附近的 ' + esc(x.map) + '</a>' : '') + '</div></div>';
@@ -2005,21 +2024,24 @@ function frCen(a) { return a.id === 'eworld' ? [35.8534, 128.56406] : [a.meets[0
 function renderFrMap() {
   var a = frA(), m = frM(), act = frActive(), box = $('frMapBox');
   var plan = frCalc(a, P.frL || 2).list, all = a.stops.filter(frHit), on = all.filter(function (s) { return s.lat; }), off = all.filter(function (s) { return !s.lat && s.back; }), none = all.filter(function (s) { return !s.lat && !s.back; });
+  var far = !!a.hotel && !frAll;
+  $('frFar').innerHTML = far ? '<button type="button" data-far="0"' + (frFar ? '' : ' class="on"') + '>🚶 走得到的<small>飯店 700 公尺內</small></button><button type="button" data-far="1"' + (frFar ? ' class="on"' : '') + '>🛒 所有連鎖超市<small>共 ' + a.stops.filter(function (s) { return s.k === 'mart'; }).length + ' 家，含要搭車的</small></button>' : '';
+  if (far && frFar) { all = all.filter(function (s) { return s.k === 'mart'; }); on = on.filter(function (s) { return s.k === 'mart'; }); }
   $('frMapT').textContent = '🗺️ ' + (frAll ? '整趟行程' : (a.hotel ? '飯店周邊' : a.zh)) + (act && !frAll ? '：符合的 ' + all.length + ' 家' : frAll ? '：點地區放大' : '：點標記看介紹和導航');
-  $('frLg').innerHTML = (frAll ? '' : '<span><i style="background:#f5c542"></i>' + (a.hotel ? '飯店' : '集合點') + '</span>') + Object.keys(FRK).filter(function (k) { return frAll ? k === 'spot' : a.stops.some(function (s) { return s.k === k; }); }).map(function (k) { return '<span><i style="background:' + FRK[k][2] + '"></i>' + FRK[k][1] + '</span>'; }).join('') + (a.noplan || frAll ? '' : '<span>數字是建議順序</span>');
+  $('frLg').innerHTML = (frAll ? '' : '<span><i style="background:#f5c542"></i>' + (a.hotel ? '飯店' : '集合點') + '</span>') + Object.keys(FRK).filter(function (k) { return frAll ? k === 'spot' : a.stops.some(function (s) { return s.k === k; }); }).map(function (k) { return '<span><i style="background:' + FRK[k][2] + '"></i>' + FRK[k][1] + '</span>'; }).join('') + (a.hotel && !frAll ? '<span>店名沒出現就把地圖放大</span>' : a.noplan || frAll ? '' : '<span>數字是建議順序</span>');
   $('frNoPin').innerHTML = none.length && !frAll ? '<div class="note">這幾家沒有座標，圖上沒畫，點開可以用地址導航：</div><div class="fr-lk" style="margin-top:4px">' + none.map(function (s) { return '<button type="button" data-it="' + s.id + '">' + esc(s.ko) + '</button>'; }).join('') + '</div>' : '';
-  if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = frMap(a, act ? on : plan) || '<div class="note" style="padding:12px">地圖元件還沒載入，請連上網路後重新整理。店家仍可從清單點開。</div>'; return; }
+  if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = frMap(a, (act ? on : plan).filter(function (s) { return !s.far || frFar; })) || '<div class="note" style="padding:12px">地圖元件還沒載入，請連上網路後重新整理。店家仍可從清單點開。</div>'; return; }
   if (!frMp) {
     frMp = L.map(box, { zoomControl: true, maxZoom: 19, zoomSnap: 0.5 });
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(frMp);
     frLy = L.layerGroup().addTo(frMp);
-    frMp.on('zoomend', frPins);
+    frMp.on('zoomend moveend', frPins);
   }
   frMp.invalidateSize();
-  var pts = frAll ? FREE.map(frCen).concat(FRX.filter(function (s) { return s.lat && frHit(s) && !frNearA(s); }).map(function (s) { return [s.lat, s.lon]; })) : [[m.lat, m.lon]].concat(on.map(function (s) { return [s.lat, s.lon]; }));
+  var pts = frAll ? FREE.map(frCen).concat(FRX.filter(function (s) { return s.lat && frHit(s) && !frNearA(s); }).map(function (s) { return [s.lat, s.lon]; })) : [[m.lat, m.lon]].concat((frFar || !on.some(function (s) { return !s.far; }) ? on : on.filter(function (s) { return !s.far; })).map(function (s) { return [s.lat, s.lon]; }));
   if (off.length && !frAll) pts.push(frHub(a));
-  var key = (frAll ? '*' : a.id) + '|' + frCat + '|' + frQ + '|' + frDay + '|' + m.lat;
-  if (key !== frFitKey) { frFitKey = key; if (pts.length > 1) frMp.fitBounds(pts, { paddingTopLeft: [frAll ? 62 : 40, 30], paddingBottomRight: [frAll ? 50 : 40, 34], maxZoom: 18, animate: false }); else frMp.setView(pts[0], 17, { animate: false }); }
+  var key = (frAll ? '*' : a.id) + '|' + frCat + '|' + frQ + '|' + frDay + '|' + m.lat + '|' + frFar;
+  if (key !== frFitKey) { frFitKey = key; if (pts.length > 1) frMp.fitBounds(pts, { paddingTopLeft: [frAll ? 62 : frFar ? 56 : 40, frFar ? 50 : 30], paddingBottomRight: [frAll ? 50 : frFar ? 60 : 40, frFar ? 58 : 34], maxZoom: 18, animate: false }); else frMp.setView(pts[0], 17, { animate: false }); }
   frPins();
 }
 function frNearA(s) { return FREE.some(function (x) { var c = frCen(x); return hav(s.lat, s.lon, c[0], c[1]) < 700; }); }
@@ -2063,11 +2085,17 @@ function frPins() {
     }
     if (a.hotel && a.rings) a.rings.forEach(function (r) { L.circle([m.lat, m.lon], { radius: r, color: '#8a93a8', weight: 1, dashArray: '4 5', fill: false, interactive: false }).bindTooltip('直線 ' + r + ' m').addTo(frLy); });
     place(m.lat, m.lon);
-    L.marker([m.lat, m.lon], { icon: L.divIcon({ className: '', html: '<div class="fr-pin" style="background:#f5c542;color:#1b1b1b">' + (a.hotel ? '宿' : '集') + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] }), zIndexOffset: 900 }).bindTooltip(a.hotel ? '飯店' : '集合點').addTo(frLy);
+    L.marker([m.lat, m.lon], { icon: L.divIcon({ className: '', html: '<div class="fr-pin" style="background:#f5c542;color:#1b1b1b">' + (a.hotel ? '宿' : '集') + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] }), zIndexOffset: 900 }).bindTooltip(a.hotel ? '飯店' : '集合點').on('click', function () { if (frFar) { frFar = false; renderFrMap(); } }).addTo(frLy);
+    var nb = 0;                                     // 全部連鎖的視野很大，飯店旁那幾家併進飯店標記
+    if (a.hotel && frFar) { on = on.filter(function (s) { return s.k === 'mart'; }); nb = on.filter(function (s) { return !s.far; }).length; on = on.filter(function (s) { return s.far; }); }
+    if (a.hotel) on.sort(function (x, y) { return (y.k === 'mart') - (x.k === 'mart'); });
+    var lb = [];
     on.forEach(function (s) {
       var n = plan.indexOf(s), k = shop(s, n >= 0 && !act && !a.noplan ? n + 1 : FRK[s.k][0]);
-      if (act && on.length <= 5) k[0].bindTooltip(esc(s.ko.replace(/（.*/, '')), { permanent: true, direction: 'bottom', offset: [k[1], 13], className: 'fr-nm' });
+      if (a.hotel) { if (s.k === 'mart' || act && on.length <= 5) lb.push([s, k[1]]); }
+      else if (act && on.length <= 5) k[0].bindTooltip(esc(s.ko.replace(/（.*/, '')), { permanent: true, direction: 'bottom', offset: [k[1], 13], className: 'fr-nm' });
     });
+    if (a.hotel) frLabels(m, lb, used, nb);
     FRX.forEach(function (s) { if (s.k === 'spot' && s.lat && s.d === a.d && !act && hav(s.lat, s.lon, m.lat, m.lon) < 1200 && hav(s.lat, s.lon, a.meets[0].lat, a.meets[0].lon) > 150) shop(s, FRK.spot[0]); });
     if (off.length) L.marker(frHub(a), { icon: L.divIcon({ className: '', html: frPin((a.id === 'eworld' ? '園內 ' : '館內 ') + off.length + ' 處', '#14213d', 'sq'), iconSize: [70, 28], iconAnchor: [35, 14] }) }).on('click', function () { frGroup(off); }).addTo(frLy);
   }
@@ -2075,6 +2103,22 @@ function frPins() {
     L.circleMarker([frMe.lat, frMe.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2459d6', fillOpacity: 1 }).bindTooltip('我在這裡').addTo(frLy);
     if (frSel && frSel.lat) L.polyline([[frMe.lat, frMe.lon], [frSel.lat, frSel.lon]], { color: '#2459d6', weight: 4, dashArray: '2 8', interactive: false }).addTo(frLy);
   }
+}
+function frLabels(m, lb, used, nb) {                   // 飯店和超市標出店名；疊到的先不顯示，放大就會出現
+  var box = used.map(function (u) { return [u[0] - 14, u[1] - 14, u[0] + 14, u[1] + 14]; });
+  function put(lat, lon, dx, ko, zh, cls) {
+    var p = frMp.latLngToLayerPoint([lat, lon]), o = frMp.containerPointToLayerPoint([0, 0]), z = frMp.getSize(), x = p.x + dx, c, w, h;
+    [zh, ''].some(function (t) {
+      zh = t; w = Math.max(tw(ko, 11), tw(zh, 10)) + 14; h = zh ? 32 : 20;
+      return c = [[x - w / 2, p.y + 16], [x + 17, p.y - h / 2], [x - 17 - w, p.y - h / 2], [x - w / 2, p.y - 16 - h], [x - 14, p.y - 16 - h], [x + 14 - w, p.y - 16 - h], [x - 14, p.y + 16], [x + 14 - w, p.y + 16]].filter(function (q) { return q[0] > o.x + 2 && q[0] + w < o.x + z.x - 2 && q[1] > o.y + 2 && q[1] + h < o.y + z.y - 14 && !box.some(function (b) { return q[0] < b[2] && q[0] + w > b[0] && q[1] < b[3] && q[1] + h > b[1]; }); })[0];
+    });
+    if (!c) return;
+    box.push([c[0], c[1], c[0] + w, c[1] + h]);
+    L.marker([lat, lon], { interactive: false, keyboard: false, zIndexOffset: 800, icon: L.divIcon({ className: '', iconSize: [0, 0], html: '<div class="fr-lb ' + cls + '" style="width:' + w + 'px;left:' + (c[0] - p.x) + 'px;top:' + (c[1] - p.y) + 'px">' + esc(ko) + (zh ? '<small>' + esc(zh) + '</small>' : '') + '</div>' }) }).addTo(frLy);
+  }
+  function tw(t, n) { return String(t || '').split('').reduce(function (a, ch) { return a + (ch.charCodeAt(0) > 255 ? n : n * 0.62); }, 0); }
+  put(m.lat, m.lon, 0, '飯店', nb ? '旁邊還有 ' + nb + ' 家' : '', 'h');
+  lb.forEach(function (x) { put(x[0].lat, x[0].lon, x[1], x[0].nm || x[0].ko.replace(/（.*/, ''), x[0].zh.replace(/（.*/, '').replace(/ [^ ]+店$/, ''), ''); });
 }
 function frGroup(l) {
   $('frSheet').innerHTML = '<button type="button" class="x" data-x="1" aria-label="關閉">✕</button><h3>' + (l[0].a.id === 'eworld' ? '園內' : '館內') + '的店</h3><div class="note">位置以現場樓層圖為準。</div>' + l.map(frRow).join('');
@@ -2098,13 +2142,13 @@ function frOpen(s) {
   h += (s.note ? '<div class="note">' + esc(s.note) + '</div>' : '') +
     (s.floors ? '<h4>各樓層</h4>' + s.floors.map(function (f) { return '<div style="font-size:14px">' + esc(f) + '</div>'; }).join('') : '');
   h += '<h4>🚶 怎麼走</h4>';
-  if (m && s.lat) { var d = frDir(m, s); h += '<div style="font-size:14px">從' + (s.a.hotel ? '飯店' : '集合點') + '往<b>' + d.t + '</b>，慢走約 <b>' + b + ' 分</b>。' + (b > 25 ? '有點遠，搭計程車比較省力。' : '') + '</div>'; }
+  if (m && s.lat) { var d = frDir(m, s); h += '<div style="font-size:14px">從' + (s.a.hotel ? '飯店' : '集合點') + '往<b>' + d.t + '</b>，' + (s.far && b > 35 ? '直線 <b>' + frKm(s) + '</b>。' : '慢走約 <b>' + b + ' 分</b>。') + (s.go ? esc(s.go) : b > 25 ? '有點遠，搭計程車比較省力。' : '') + '</div>'; }
   else if (b) h += '<div style="font-size:14px">從集合點慢走約 <b>' + b + ' 分</b>（推估），位置看現場樓層圖。</div>';
   if (b && t) h += '<div class="fr-back"><span>' + esc(t) + ' 集合，最晚 <b>' + frT(b + FR_BUF) + '</b> 離開這裡</span><button type="button" data-al2="' + s.id + '">⏰ 設鬧鐘</button></div>';
   h += '<div id="frLive"></div><div class="fr-nav">' + (s.lat ? '<button type="button" class="m" data-live="1">📍 從我現在的位置帶路</button>' : '') +
-    (s.lat ? '<a href="nmap://route/walk?dlat=' + s.lat + '&dlng=' + s.lon + '&dname=' + q(nm) + '&appname=' + q('kevincinsn.github.io') + '">NAVER 步行導航</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/to/' + q(nm) + ',' + s.lat + ',' + s.lon + '">Kakao 導航</a>' : '') +
+    (s.lat ? '<a href="nmap://route/' + (s.far && b > 35 ? 'public' : 'walk') + '?dlat=' + s.lat + '&dlng=' + s.lon + '&dname=' + q(nm) + '&appname=' + q('kevincinsn.github.io') + '">NAVER ' + (s.far && b > 35 ? '大眾運輸' : '步行導航') + '</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/to/' + q(nm) + ',' + s.lat + ',' + s.lon + '">Kakao 導航</a>' : '') +
     '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q(nm) + '">NAVER 找店名</a>' + (s.addr ? '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q(s.addr) + '">NAVER 找地址</a>' : '') + '</div>' +
-    (s.lat && !spot ? '<div class="note">「NAVER 步行導航」要先裝 NAVER Map App。' + (s.exact ? '' : '標記是用門牌推算，可能差 30 公尺；到附近找不到，就按「找店名」。') + '</div>' : '') +
+    (s.lat && !spot ? '<div class="note">「NAVER ' + (s.far && b > 35 ? '大眾運輸' : '步行導航') + '」要先裝 NAVER Map App。' + (s.exact ? '' : '標記是用門牌推算，可能差 30 公尺；到附近找不到，就按「找店名」。') + '</div>' : '') +
     '<div class="fr-lk">' + (s.yt ? '<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + q(s.yt) + '">▶ 看影片</a>' : '') + (s.addr ? '<button type="button" data-cp="' + esc(s.ko + ' ' + s.addr) + '">複製店名地址</button>' : '') + '</div>';
   if (s.lat) {
     var near = FRALL.filter(function (x) { return x !== s && x.lat && !(x.a && x.a.hotel && !(s.a && s.a.hotel)); }).map(function (x) { return [hav(s.lat, s.lon, x.lat, x.lon), x]; }).filter(function (x) { return x[0] < (spot ? 1200 : 400); }).sort(function (x, y) { return x[0] - y[0]; }).slice(0, spot ? 8 : 4);
@@ -2116,7 +2160,7 @@ function frOpen(s) {
   $('frSheet').innerHTML = h; $('frSheet').hidden = false; $('frSheet').scrollTop = 0;
 }
 function frStop() { if (frWatch !== null && navigator.geolocation) navigator.geolocation.clearWatch(frWatch); frWatch = null; frMe = null; }
-function frGoHotel() { frQ = $('frQ').value = ''; frCat = ''; frDay = 0; frAll = false; P.frA = 'gupo'; setTab('free'); setTimeout(function () { $('frMapCard').scrollIntoView(); }, 80); }
+function frGoHotel() { frQ = $('frQ').value = ''; frCat = ''; frDay = 0; frAll = false; frFar = false; P.frA = 'gupo'; setTab('free'); setTimeout(function () { $('frMapCard').scrollIntoView(); }, 80); }
 function frClose() { if ($('frSheet').hidden) return; frStop(); frSel = null; $('frSheet').hidden = true; frPins(); }
 function frGuide() {
   var s = frSel; if (!s || !s.lat) return;
@@ -2126,7 +2170,7 @@ function frGuide() {
   frWatch = navigator.geolocation.watchPosition(function (p) {
     if (!frSel || !$('frLive')) return;
     var q = { lat: p.coords.latitude, lon: p.coords.longitude }, d = hav(q.lat, q.lon, frSel.lat, frSel.lon);
-    if (d > 5000) { frStop(); $('frLive').innerHTML = '<div class="infobox">你不在這一區附近，到了現場再按。</div>'; frPins(); return; }
+    if (d > 9000) { frStop(); $('frLive').innerHTML = '<div class="infobox">你不在這一區附近，到了現場再按。</div>'; frPins(); return; }
     var first = !frMe, r = frDir(q, frSel); frMe = q;
     $('frLive').innerHTML = '<div class="fr-live"><svg viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="往' + r.t + '"><circle cx="28" cy="28" r="26" fill="#fff" stroke="#cfdcf7" stroke-width="2"/><g transform="rotate(' + r.deg.toFixed(0) + ' 28 28)"><path d="M28 8 L38 34 L28 28 L18 34z" fill="#c62f2f"/></g></svg><div>往<b>' + r.t + '</b>走，直線 <b>' + Math.round(d) + ' 公尺</b>，慢走約 <b>' + frMin(q, frSel) + ' 分</b><div class="muted">' + (d < 40 ? '就在附近，看一下招牌：' + esc(frSel.ko) : '圖示上方是北方，走動時會自動更新') + '</div></div></div>';
     if (first && frMp) frMp.fitBounds([[q.lat, q.lon], [frSel.lat, frSel.lon]], { padding: [40, 40], maxZoom: 18 });
@@ -2170,7 +2214,7 @@ function renderFree() {
   var hide = frAll || a.hotel;
   ['frTop', 'frRoute', 'frStops', 'frMore'].forEach(function (id) { $(id).style.display = hide ? 'none' : ''; });
   $('frMeet').closest('.card').style.display = hide ? 'none' : '';
-  if (hide) { if (!frAll) { $('frMore').style.display = ''; $('frMore').innerHTML = '<h2>🏨 飯店周邊：便宜超市排最前面</h2><div class="note">' + esc(a.how) + '</div>' + a.stops.slice().sort(function (x, y) { return (y.k === 'mart') - (x.k === 'mart') || x.dist - y.dist; }).map(frRow).join('') + '<h3>🎁 超市裡值得帶回台灣送人的</h3><div class="note">價格是首爾超市均價或網路價（2026/10 到 12 月查），以現場標價為準。點一下複製韓文給店員看。</div><div class="fr-say">' + FRP.filter(function (x) { return x.mart; }).map(function (x) { return '<button type="button" data-cp="' + esc(x.ko) + '">' + esc(x.zh) + '　<b>' + esc(x.ko) + '</b><small>' + (x.price ? '<b style="color:var(--bad)">' + esc(x.price) + '</b>｜' : '') + esc(x.note) + '</small></button>'; }).join('') + '</div><h3>⚠️ 先知道</h3>' + a.un.map(function (x) { return '<div class="note">・' + esc(x) + '</div>'; }).join('') + '<button class="btn ghost" type="button" id="frAtm">🏧 看飯店周邊的提款機</button>'; } return; }
+  if (hide) { if (!frAll) { $('frMore').style.display = ''; $('frMore').innerHTML = '<h2>🏨 飯店周邊：便宜超市排最前面</h2><div class="note">' + esc(a.how) + '</div>' + a.stops.slice().sort(function (x, y) { return (y.k === 'mart') - (x.k === 'mart') || x.dist - y.dist; }).filter(function (x) { return !x.far; }).map(frRow).join('') + '<h3>🚕 比較遠的連鎖超市</h3><div class="note">公里是離飯店的直線距離。超過 1 公里，提東西回來建議搭計程車。</div>' + a.stops.filter(function (x) { return x.far; }).map(frRow).join('') + '<h3>🎁 超市裡值得帶回台灣送人的</h3><div class="note">價格是首爾超市均價或網路價（2026/10 到 12 月查），以現場標價為準。點一下複製韓文給店員看。</div><div class="fr-say">' + FRP.filter(function (x) { return x.mart; }).map(function (x) { return '<button type="button" data-cp="' + esc(x.ko) + '">' + esc(x.zh) + '　<b>' + esc(x.ko) + '</b><small>' + (x.price ? '<b style="color:var(--bad)">' + esc(x.price) + '</b>｜' : '') + esc(x.note) + '</small></button>'; }).join('') + '</div><h3>⚠️ 先知道</h3>' + a.un.map(function (x) { return '<div class="note">・' + esc(x) + '</div>'; }).join('') + '<button class="btn ghost" type="button" id="frAtm">🏧 看飯店周邊的提款機</button>'; } return; }
   $('frTop').innerHTML = '<h2>🔥 ' + esc(a.ko) + '（' + esc(a.zh) + '）最多人推薦</h2>' + a.top.map(function (t, i) {
     return '<div class="fr-top' + (t[2] ? ' hot' : '') + '"><div class="r">' + (i + 1) + '</div><div><b>' + esc(t[0]) + '</b><div class="fr-ev">' + esc(t[1]) + '</div></div></div>';
   }).join('') + '<div class="fr-lk"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(a.ko + ' 맛집 소품샵') + '">▶ YouTube 搜尋</a><a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/' + encodeURIComponent(a.tag) + '/">IG #' + esc(a.tag) + '</a></div>' +
@@ -2212,6 +2256,7 @@ function frPos(ok) {
   toast('定位中…');
   navigator.geolocation.getCurrentPosition(ok, function () { toast('無法取得定位，請在設定允許 Safari 使用位置'); }, { enableHighAccuracy: true, timeout: 15000 });
 }
+$('frFar').addEventListener('click', function (e) { var b = e.target.closest('[data-far]'); if (!b) return; frFar = b.getAttribute('data-far') === '1'; renderFrMap(); });
 $('frAreas').addEventListener('click', function (e) { var b = e.target.closest('[data-a]'); if (!b) return; var v = b.getAttribute('data-a'); frAll = v === '*'; if (!frAll) P.frA = v; $('frGoOut').textContent = ''; renderFree(); saveP(); });
 $('frRoute').addEventListener('click', function (e) {
   if (e.target.closest('#frToMap')) { $('frMapCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
