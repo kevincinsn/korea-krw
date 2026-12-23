@@ -83,5 +83,6 @@ self.addEventListener('fetch', function (e) {
   }
   if (req.mode !== 'navigate') return;
   if (url.origin + url.pathname !== HOME && url.pathname.slice(-11) !== '/index.html') return;
-  netFirst(e, req, CACHE, HOME, fromPage);
+  // 主機允許瀏覽器沿用舊頁 10 分鐘，這裡每次都問有沒有新版
+  netFirst(e, new Request(HOME, { cache: 'no-cache' }), CACHE, HOME, fromPage);
 });
