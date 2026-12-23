@@ -246,7 +246,10 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ew-sh-zh{font-size:22px;font-weight:700;margin-top:4px}
 .ew-sh-rows{font-size:16px;line-height:1.6;margin:6px 0 10px;padding:10px 12px;background:#f6f7fa;border-radius:12px}
 .ew-sh-chk{font-size:14px;color:#8a5300;background:#fff3dc;border-radius:10px;padding:8px 10px;margin:8px 0}
+.ew-sh-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;padding:6px 0;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:17px}
+.ew-pl.ew-opt{opacity:.85}
 .ew-sh-close{display:block;width:100%;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;margin-top:12px}
+.ew-sh-close.ew-sh-x{flex:0 0 auto;width:44px;height:44px;margin:0;border-radius:50%;background:#eef1f6;color:var(--ink);font-size:17px}
 /* 官網照片、方位指向圖 */
 .ew-ph{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#eef1f6}
 .ew-ph a{display:block}
@@ -331,11 +334,28 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .fr-far button small{display:block;font-weight:500;font-size:11px;color:var(--sub)}
 .fr-far button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 .fr-far button.on small{color:#cdd6ea}
-#frSheet{position:fixed;left:0;right:0;bottom:0;z-index:900;max-width:560px;margin:0 auto;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);max-height:72vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+#frBg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1990;background:rgba(15,23,42,.45);-webkit-tap-highlight-color:transparent}
+#frBg[hidden]{display:none}
+#frSheet{position:fixed;left:0;right:0;bottom:0;z-index:1995;max-width:560px;margin:0 auto;background:#fff;color:var(--ink);font-size:16px;line-height:1.5;border-radius:20px 20px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.25);max-height:88vh;max-height:88dvh;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px calc(18px + env(safe-area-inset-bottom))}
 #frSheet[hidden]{display:none}
 #frSheet h3{font-size:18px;margin:0;line-height:1.35}
 #frSheet h4{font-size:14px;margin:14px 0 4px}
-#frSheet .x{float:right;width:44px;height:44px;margin:-6px -8px 0 6px;border:0;background:#eef1f6;border-radius:50%;font-size:17px}
+#frSheet .sh-h{position:sticky;top:0;z-index:1100;display:flex;align-items:center;gap:8px;background:#fff;margin:0 -16px 6px;padding:8px 12px 8px 16px;border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+#frSheet .sh-h .t{flex:1;min-width:0}
+#frSheet .x{flex:0 0 auto;width:44px;height:44px;border:0;background:#eef1f6;border-radius:50%;font-size:17px;color:var(--ink)}
+#frSheet .all{flex:0 0 auto;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:4px 12px;font-size:14px;font-weight:700;color:var(--ink)}
+.sh-map{height:210px;border-radius:12px;overflow:hidden;margin-top:10px;background:#eef1f6;border:1px solid var(--line);z-index:0;position:relative}
+.sh-cap{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5}
+.sh-end{width:100%;min-height:48px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:16px;font-weight:800;margin-top:16px}
+button.fr-top{width:100%;text-align:left;border:0;border-top:1px dashed var(--line);background:none;color:var(--ink);font:inherit;grid-template-columns:auto minmax(0,1fr) auto;min-height:52px;align-items:center}
+button.fr-top .go{color:var(--blue);font-size:13px;white-space:nowrap}
+.fr-stop .hd[data-it]{cursor:pointer}
+.fr-stop .hd .go{color:var(--blue);font-size:13px;white-space:nowrap;align-self:center}
+.daycard button.rt{color:inherit;font-family:inherit;line-height:inherit;min-height:34px}
+table.rank tr[data-bk]{cursor:pointer}
+table.rank tr[data-bk] .go{color:var(--blue)}
+.pcard{cursor:pointer}
+.pcard .tap{color:var(--blue);font-size:13px;margin-top:4px}
 .fr-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .fr-nav a,.fr-nav button{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;padding:6px}
 .fr-nav .m{background:var(--navy);color:#fff;border-color:var(--navy);grid-column:1 / -1}
@@ -367,7 +387,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .fr-map{display:block;width:100%;height:auto;background:#f7f8fb;border:1px solid var(--line);border-radius:12px;margin-top:10px}
 .fr-leg{color:var(--sub);font-size:13px;padding:6px 0 6px 12px;margin-left:14px;border-left:3px dotted #b9c2d6}
 .fr-stop{border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
-.fr-stop .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.fr-stop .hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
 .fr-stop .no{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .fr-stop .no.gift{background:var(--bad)}
 .fr-stop h3{margin:0;font-size:16px;line-height:1.35}
@@ -539,7 +559,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
     <div class="card">
       <h2>📍 集合點周邊推薦地圖</h2>
       <div id="mtMap" style="height:320px;border-radius:12px;overflow:hidden"></div>
-      <div class="note">紅色 ⭐ 是建議購買；點標記可看店名、價格、從集合點慢走幾分鐘。</div>
+      <div class="note">紅色 ⭐ 是建議購買；點標記或下面的店家，會打開介紹和位置，按 ✕ 回到清單。</div>
       <div id="mtNear"></div>
     </div>
     <div class="card">
@@ -575,7 +595,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
     </div>
     <div class="card" style="padding:8px">
       <div id="map"></div>
-      <div class="note" style="margin:6px 4px 0">編號圓點＝當天活動地點（依行程順序以虛線連接），淡色圈＝800 公尺範圍。點標記會開名稱並捲到下方卡片；點卡片地圖會移過去。</div>
+      <div class="note" style="margin:6px 4px 0">編號圓點＝當天活動地點（依行程順序以虛線連接），淡色圈＝800 公尺範圍。點標記、上面的行程地點或下面的卡片，都會打開介紹和位置，按 ✕ 回到原處。</div>
     </div>
     <div class="card">
       <input class="inp sm" id="poiSearch" type="search" placeholder="搜尋：銀行名、韓文、GS25、換錢…" autocomplete="off">
@@ -659,13 +679,12 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
     <div id="frStops"></div>
     <div class="card" id="frMore"></div>
     <div class="note" style="padding:0 4px 12px">2026/12/22 到 12/23 查，依 YouTube 影片、店家和品牌公開資料整理。</div>
-    <div id="frSheet" role="dialog" aria-label="店家介紹" hidden></div>
   </section>
 
   <section class="tab" id="tab-ew">
     <div class="card ew-hero">
       <h2>🎢 이월드（E-World 樂園）攻略</h2>
-      <div class="muted">대구（大邱）｜135 cm 兒童 3～4 小時玩法｜資料來自 E-World 官網，2026/12/13 查詢</div>
+      <div class="muted">대구（大邱）｜兒童 3～4 小時玩法｜資料來自 E-World 官網，2026/12/23 查詢</div>
       <div class="ew-now"><span>韓國現在時間</span><b id="ewClock">--:--</b></div>
       <div class="ew-offst" id="ewOff">離線照片：檢查中…</div>
       <div class="muted" style="margin-top:6px" id="ewClockNote">設施卡片會依韓國時間標出「還沒開／已收」</div>
@@ -682,7 +701,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 
     <!-- 名次 -->
     <div class="card ew-sec" id="ew-rank">
-      <h2>🏆 135 cm 可玩的 16 項（依推薦名次）</h2>
+      <h2>🏆 路線裡的 11 項（依推薦名次）</h2>
       <div class="muted">左邊色塊＝官方導覽圖（가이드맵）上的區域顏色和編號，和紙本或官網導覽圖一一對應。輕觸任一項會放大顯示，方便在現場對照招牌。玩過按右邊 ✓，只存在這支手機。</div>
       <div class="ew-zones">
         <span class="ew-zone z-dyn">다이나믹월드<small>動感世界</small></span>
@@ -690,24 +709,26 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
         <span class="ew-zone z-mag">매직월드<small>魔法世界</small></span>
         <span class="ew-zone z-fan">판타지월드<small>幻想世界</small></span>
       </div>
-      <p class="ew-note">編號、顏色、韓文名稱依官網導覽圖（2026 年 7 月版）。메가스윙（大擺錘）、스카이사이클（天空腳踏車）的編號和판타지월드（幻想世界）的顏色在圖上字小，是我判讀的，現場請再核對。</p>
+      <p class="ew-note">編號、顏色、韓文名稱依官網導覽圖（2026 年 7 月版）。메가스윙（大擺錘）的編號和판타지월드（幻想世界）的顏色在圖上字小，是我判讀的，現場請再核對。</p>
       <div id="ewRides"></div>
-      <p class="ew-note">3～4 小時裡，前 7 名一定排進路線，第 8 名以後看排隊和剩下的時間。假日人可能比較多。</p>
-      <h3>135 cm 不能玩的</h3>
+      <p class="ew-note"><b>身高：</b>這 11 項官網規定都是 120 cm 以上或更低，身高到了就能自己玩，不必大人陪坐。「以上」包含那個數字本身（官網寫 이상）。<b>排隊：</b>看起來要超過 20 分，就先玩同一區的下一項，走之前再回來看。</p>
+      <h3>➕ 順路，有空再加的 5 項</h3>
+      <div class="muted">都在路線旁邊，不用繞路。有的刺激、會濕、要大人陪，或開放時間不一定，所以不排進主路線。</div>
+      <div id="ewRides2"></div>
+      <h3>🚫 沒排進來的</h3>
       <ul class="ew-list ew-np">
-        <li><span class="ew-no z-dyn">3</span>탬버린（鈴鼓轉盤）：140 cm 以上</li>
-        <li><span class="ew-no z-dyn">14</span>에어레이스（空中飛行賽）：身高可以（120 cm 以上），但官網標「점검중（檢修中）」</li>
-        <li><span class="ew-no z-mag">10</span>미니카 레이싱（迷你賽車）、<span class="ew-no z-mag">9</span>미니 바이킹（迷你海盜船）、<span class="ew-no z-mag">8</span>날으는 코끼리（飛天小象）、<span class="ew-no z-mag">3</span>개구리점프（青蛙跳）：兒童專用，限 90～130 cm</li>
-        <li><span class="ew-no z-adv">14</span>뮤직 익스프레스（音樂快車）、<span class="ew-no z-adv">9</span>부메랑（迴力鏢雲霄飛車）、<span class="ew-no z-mag">5</span>코코몽 관람차（可可夢摩天輪）、<span class="ew-no z-mag">12</span>코코몽 비행선（可可夢飛船）：官網列為「운휴（停駛）」</li>
+        <li><b>停駛中（官網 2026/12/23 公告）</b>：<span class="ew-no z-dyn">11</span>스카이싸이클（天空腳踏車）、<span class="ew-no z-mag">14</span>닌자거북이（忍者龜）、<span class="ew-no z-adv">21</span>주주팜 회전목마（動物農場旋轉木馬）、<span class="ew-no z-adv">9</span>부메랑（迴力鏢雲霄飛車）、<span class="ew-no z-mag">5</span>코코몽 관람차（可可夢摩天輪）、<span class="ew-no z-mag">12</span>코코몽 비행선（可可夢飛船）</li>
+        <li><b>身高要 140 cm 以上</b>：<span class="ew-no z-dyn">3</span>탬버린（鈴鼓轉盤）</li>
+        <li><b>小小孩專用，限 90～130 cm</b>：<span class="ew-no z-mag">10</span>미니카 레이싱（迷你賽車）、<span class="ew-no z-mag">9</span>미니 바이킹（迷你海盜船）、<span class="ew-no z-mag">8</span>날으는 코끼리（飛天小象）、<span class="ew-no z-mag">3</span>개구리점프（青蛙跳）</li>
       </ul>
-      <p class="ew-note">官網 2026 年 7 月版導覽圖還標了 <span class="ew-no z-dyn">15</span>스카이드롭（自由落體，125 cm 以上）和 <span class="ew-no z-fan">25</span>워킹데드 라이드（陰屍路遊樂設施，140 cm 以上），但官網設施列表目前沒有，現況官網查不到。</p>
+      <p class="ew-note">停駛名單每天不一樣，當天進園前再看一次官網的 운휴정보（停駛資訊）。導覽圖上還有 <span class="ew-no z-dyn">15</span>스카이드롭（自由落體）和 <span class="ew-no z-fan">25</span>워킹데드 라이드（陰屍路），官網設施列表目前沒有，有沒有開查不到。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction" target="_blank" rel="noopener">官網設施列表</a>、<a href="https://eworld.kr/tower/joy/entertainment" target="_blank" rel="noopener">83 塔設施列表</a></p>
     </div>
 
     <!-- 路線 -->
     <div class="card ew-sec" id="ew-route">
       <h2>🚶 從正門出發的路線</h2>
-      <div class="muted">名次高的先玩，同一區一次玩完，中午剛好走到 83 塔吃飯，下午搭纜車下來玩魔法世界和幻想世界，最後回正門。</div>
+      <div class="muted">照園區地形繞一圈，每一區只去一次，不走回頭路。較晚開的 카멜백（駱駝背雲霄飛車）和 알라딘（阿拉丁迷宮）排在午餐後，走到時應該都開了。</div>
       <svg class="ew-map" viewBox="0 0 340 400" role="img" aria-label="路線示意圖（自繪，非官網地圖）" style="margin-top:10px">
         <defs><marker id="ewArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker></defs>
         <ellipse cx="62" cy="70" rx="52" ry="44" fill="#dfe6f3"/>
@@ -718,67 +739,54 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
         <text x="62" y="58" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">83타워</text><text x="62" y="73" font-size="11" text-anchor="middle" fill="#5b6680">83 塔（午餐）</text>
         <text x="172" y="66" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">다이나믹월드</text><text x="172" y="80" font-size="11" text-anchor="middle" fill="#5b6680">動感世界</text>
         <text x="280" y="106" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">어드벤처월드</text><text x="280" y="120" font-size="11" text-anchor="middle" fill="#5b6680">冒險世界</text>
-        <text x="210" y="262" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">매직월드</text><text x="210" y="276" font-size="11" text-anchor="middle" fill="#5b6680">魔法世界</text>
-        <text x="72" y="270" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">판타지월드</text><text x="72" y="284" font-size="11" text-anchor="middle" fill="#5b6680">幻想世界</text>
-        <path d="M178,368 C190,320 230,250 268,160" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
-        <path d="M262,140 C240,128 214,118 192,110" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
-        <path d="M152,98 C130,90 104,84 84,80" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
-        <path d="M62,96 C80,180 112,260 126,316" fill="none" stroke="#2459d6" stroke-width="4" stroke-dasharray="8 6"/>
-        <path d="M136,322 C150,300 168,270 184,244" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
-        <path d="M178,232 C150,232 124,236 100,240" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
-        <path d="M86,262 C110,310 140,350 160,372" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <text x="222" y="212" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">매직월드</text><text x="222" y="226" font-size="11" text-anchor="middle" fill="#5b6680">魔法世界</text>
+        <text x="78" y="206" font-size="12" text-anchor="middle" fill="#14213d" font-weight="700">판타지월드</text><text x="78" y="220" font-size="11" text-anchor="middle" fill="#5b6680">幻想世界</text>
+        <path d="M174,366 C180,336 184,300 180,262" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M168,230 C146,190 112,140 80,104" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M78,86 C104,86 130,92 154,102" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M190,110 C214,118 238,130 262,142" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M276,168 C262,310 160,326 96,264" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M80,268 C86,320 120,360 152,376" fill="none" stroke="#c62f2f" stroke-width="4" marker-end="url(#ewArr)"/>
+        <path d="M46,96 C8,220 40,350 150,384" fill="none" stroke="#2459d6" stroke-width="3" stroke-dasharray="6 6"/>
         <g font-weight="800" font-size="14" text-anchor="middle" fill="#fff">
           <circle cx="170" cy="382" r="14" fill="#0f1b33"/><text x="170" y="387">S</text>
-          <circle cx="280" cy="150" r="13" fill="#c62f2f"/><text x="280" y="155">1</text>
-          <circle cx="172" cy="108" r="13" fill="#c62f2f"/><text x="172" y="113">2</text>
-          <circle cx="62" cy="90" r="13" fill="#c62f2f"/><text x="62" y="95">3</text>
-          <circle cx="128" cy="326" r="13" fill="#2459d6"/><text x="128" y="331">4</text>
-          <circle cx="196" cy="232" r="13" fill="#c62f2f"/><text x="196" y="237">5</text>
-          <circle cx="78" cy="246" r="13" fill="#c62f2f"/><text x="78" y="251">6</text>
+          <circle cx="178" cy="244" r="13" fill="#c62f2f"/><text x="178" y="249">1</text>
+          <circle cx="62" cy="90" r="13" fill="#c62f2f"/><text x="62" y="95">2</text>
+          <circle cx="172" cy="108" r="13" fill="#c62f2f"/><text x="172" y="113">3</text>
+          <circle cx="280" cy="150" r="13" fill="#c62f2f"/><text x="280" y="155">4</text>
+          <circle cx="78" cy="252" r="13" fill="#c62f2f"/><text x="78" y="257">5</text>
         </g>
         <text x="170" y="398" font-size="10" text-anchor="middle" fill="#5b6680">정문（正門）</text>
-        <text x="8" y="392" font-size="10" fill="#5b6680">紅線＝步行　藍虛線＝스카이웨이（纜車）</text>
+        <text x="8" y="14" font-size="10" fill="#5b6680">紅線＝步行　藍虛線＝纜車（有開才搭）</text>
         <g transform="translate(300 360)"><circle r="22" fill="#fff" stroke="#14213d" stroke-width="1.5"/><g transform="rotate(265)"><path d="M-6,4L0,-17L6,4z" fill="#c62f2f"/></g><text x="-8" y="16" font-size="11" font-weight="800" fill="#c62f2f">北</text></g>
         <text x="300" y="396" font-size="9" text-anchor="middle" fill="#5b6680">北方約在左邊</text>
       </svg>
-      <p class="ew-note">這張是自己畫的示意圖，方向對、比例不準。正式地圖請看官網 가이드맵（導覽地圖）。第 4 站纜車下站的位置是依官網地圖推測，官網沒有標明。</p>
+      <p class="ew-note">這張是自己畫的示意圖，方向對、比例不準。正式地圖請看官網 가이드맵（導覽地圖）。</p>
       <div class="ew-north"><b>方位怎麼看</b>官方導覽圖上沒有指北標示，上方<b>不是北方</b>。我用 Google 地圖上各設施的位置比對：정문（正門）在園區西北角，83타워（83 塔）在正門的東方（略偏南），카멜백（駱駝背雲霄飛車）在園區最南邊，스카이웨이（空中纜車）從 83 塔往西下到正門。對回導覽圖：正門在最下面、83 塔在左上、纜車由上往下，所以<b>導覽圖的上方大約是東方</b>，北方在導覽圖的左邊。導覽圖是示意畫、比例不準，所以兩個指向圖不會完全對得上。每站的指向圖有兩個：左邊是實際東南西北（用 Google 地圖座標算出，取八方位），右邊是拿著導覽圖時該往哪邊走。現場以導覽圖和指標為主。</div>
       <a class="ew-big" href="https://eworld.kr/file/guideMap.pdf" target="_blank" rel="noopener">🗺️ 開官網 가이드맵（導覽地圖 PDF）</a>
       <p class="ew-off">在園區沒訊號時官網地圖打不開，建議出發前先打開一次存到「檔案」。</p>
-      <button type="button" class="ew-big ew-pre" id="ewPre">📥 手動補存設施照片</button><p class="ew-off" id="ewPreSt">離線照片：檢查中…</p><p class="ew-off">有網路時打開這一頁，就會自動在背景把 16 項設施的官網照片（17 張，約 1 MB）和這一頁存進這支手機，不用按。上面這顆按鈕只是手動補存。照片存在 Safari 裡，清除網站資料就會不見。</p>
+      <button type="button" class="ew-big ew-pre" id="ewPre">📥 手動補存設施照片</button><p class="ew-off" id="ewPreSt">離線照片：檢查中…</p><p class="ew-off">有網路時打開這一頁，就會自動在背景把設施的官網照片（14 張，約 1 MB）和這一頁存進這支手機，不用按。上面這顆按鈕只是手動補存。照片存在 Safari 裡，清除網站資料就會不見。</p>
 
-      <div class="ew-step"><div class="n s">S</div><h3>정문（正門）進園</h3><p>下車處官網查不到。以下假設從正門進園；如果車停在 83 塔那一側，就把路線倒過來走：先到 83 塔，搭纜車到正門，再往冒險世界。</p></div>
-      <div class="ew-step"><div class="n z-adv">1</div><h3>어드벤처월드（冒險世界）</h3><div class="ew-dir" data-leg="1"></div><p>進城堡大門後直走，穿過魔法世界的旋轉木馬廣場（先不停），往右上走到「어드벤처월드」標誌。</p><ol class="ew-play ew-pl"><li data-r="r1"></li><li data-r="r2"></li><li data-r="r7"></li></ol><p class="ew-note">카멜백 11:00 才開，太早到就先玩碰碰車。</p></div>
-      <div class="ew-step"><div class="n z-dyn">2</div><h3>다이나믹월드（動感世界）</h3><div class="ew-dir" data-leg="2"></div><p>往左上走，메가스윙（大擺錘）大轉盤一帶。</p><ol class="ew-play ew-pl"><li data-r="r3"></li><li data-r="r4"></li><li data-r="r5"></li><li data-r="r6"></li><li data-r="r10"></li></ol></div>
-      <div class="ew-step"><div class="n">3</div><h3>83타워（83 塔）午餐</h3><div class="ew-dir" data-leg="3"></div><p>沿上方步道往左走。1F 애슐리퀸즈（艾許莉皇后，自助吧）吃午餐，11:00 開；想單點就上 3F 스타셰프 키친（明星主廚廚房）；展望台在 77F，售票處在 4F。</p></div>
-      <div class="ew-step"><div class="n cable">4</div><h3>스카이웨이（空中纜車）下山</h3><div class="ew-dir" data-leg="4"></div><ol class="ew-play ew-pl"><li data-r="r16"></li></ol><p>官網寫纜車開到「파크정문（園區正門）」。搭乘時間官網查不到。小朋友上下車時官網寫由大人抱著。</p></div>
-      <div class="ew-step"><div class="n z-mag">5</div><h3>매직월드（魔法世界）</h3><div class="ew-dir" data-leg="5"></div><p>地圖中央，旋轉木馬廣場。</p><ol class="ew-play ew-pl"><li data-r="r8"></li><li data-r="r9"></li><li data-r="r11"></li><li data-r="r15"></li></ol></div>
-      <div class="ew-step"><div class="n z-fan">6</div><h3>판타지월드（幻想世界）</h3><div class="ew-dir" data-leg="6"></div><p>往左走，판타지월드 標誌一帶。</p><ol class="ew-play ew-pl"><li data-r="r12"></li><li data-r="r13"></li><li data-r="r14"></li></ol></div>
-      <div class="ew-step"><div class="n s">S</div><h3>回 정문（正門）</h3><div class="ew-dir" data-leg="B"></div><p>往下走回城堡大門。</p></div>
-      <p class="ew-note">站與站之間直線合計約 1.7 公里，實際走步道約 2 公里、30～45 分鐘（不含各區內走動和排隊）。官網沒有寫任何距離或步行時間；這些數字是用 Google 地圖上各設施位置量的直線距離，帶小孩每分鐘 50～70 公尺換算，實際走步道會再多一些。官網沒有園內步行導航，現場請看園內指標。</p>
+      <div class="ew-step"><div class="n s">S</div><h3>정문（正門）進園</h3><p>下車處官網查不到，以下假設從正門進園。如果車停在 83 塔那一側，就從第 2 站照順序走，매직월드（魔法世界）留到第 5 站之後玩，兩區就在隔壁。</p></div>
+      <div class="ew-step"><div class="n z-mag">1</div><h3>매직월드（魔法世界）</h3><div class="ew-dir" data-leg="1"></div><p>離正門最近，剛進園先玩這裡暖身。</p><ol class="ew-play ew-pl"><li data-r="r9"></li><li data-r="r11"></li><li data-r="r15"></li></ol></div>
+      <div class="ew-step"><div class="n">2</div><h3>83타워（83 塔）午餐</h3><div class="ew-dir" data-leg="2"></div><p>往上走到塔，最後一段是樓梯。1F 自助吧 11:00 開，早點吃人少。想看展望台，在 77F，售票處 4F。</p><div class="fr-lk"><button type="button" data-itk="애슐리퀸즈 대구이월드점（83타워 1F）">🍽 애슐리퀸즈（1F 自助吧）</button><button type="button" data-itk="스타셰프 키친（83타워 3F）">🍽 스타셰프 키친（3F）</button><button type="button" data-itk="리미니가든">🍝 리미니가든（4F）</button></div></div>
+      <div class="ew-step"><div class="n z-dyn">3</div><h3>다이나믹월드（動感世界）</h3><div class="ew-dir" data-leg="3"></div><p>下塔後往南走。先玩 허리케인（颶風雲霄飛車），它 18:20 就收。</p><ol class="ew-play ew-pl"><li data-r="r3"></li><li data-r="r4"></li><li data-r="r10"></li></ol><p class="ew-note">➕ 有空再加：</p><ol class="ew-play ew-pl ew-opt"><li data-r="r5"></li><li data-r="r18"></li></ol></div>
+      <div class="ew-step"><div class="n z-adv">4</div><h3>어드벤처월드（冒險世界）</h3><div class="ew-dir" data-leg="4"></div><p>園區最裡面，點心餐車也都在這裡。</p><ol class="ew-play ew-pl"><li data-r="r1"></li><li data-r="r2"></li><li data-r="r7"></li><li data-r="r17"></li></ol><p class="ew-note">查詢那天 카멜백 是 13:00 才開（冬天時間會調整）。太早到就先玩碰碰車和音樂快車。</p><div class="fr-lk"><button type="button" data-itk="비어가든 푸드트럭 존">🍡 카멜백 前的餐車</button><button type="button" data-itk="어드벤처 푸드트럭 스낵존">🍡 碰碰車旁的餐車</button></div></div>
+      <div class="ew-step"><div class="n z-fan">5</div><h3>판타지월드（幻想世界）</h3><div class="ew-dir" data-leg="5"></div><p>往正門方向走回來。這一區也有紀念品店，離開前順便逛。</p><ol class="ew-play ew-pl"><li data-r="r12"></li></ol><p class="ew-note">➕ 有空再加：</p><ol class="ew-play ew-pl ew-opt"><li data-r="r13"></li><li data-r="r14"></li></ol><p class="ew-note">알라딘（阿拉丁迷宮）不能穿拖鞋、涼鞋、洞洞鞋進去，大包包也不行。</p><div class="fr-lk"><button type="button" data-itk="비비프렌즈스토어">🎁 小熊周邊店</button></div></div>
+      <div class="ew-step"><div class="n s">S</div><h3>回 정문（正門）</h3><div class="ew-dir" data-leg="B"></div><p>直走回城堡大門。</p></div>
+      <p class="ew-note"><b>時間怎麼抓：</b>走路 40 分、午餐 50 分、11 項每項 10～15 分（含排隊），大約 3 小時半到 4 小時，是估算。站與站之間直線合計約 1.7 公里，實際走步道約 2 公里、30～45 分鐘（不含各區內走動和排隊）。官網沒有寫任何距離或步行時間；這些數字是用 Google 地圖上各設施位置量的直線距離，帶小孩每分鐘 50～70 公尺換算，實際走步道會再多一些。官網沒有園內步行導航，現場請看園內指標。</p>
     </div>
 
     <!-- 吃飯 -->
     <div class="card ew-sec" id="ew-food">
       <h2>🍜 吃飯在哪</h2>
       <h3>83타워（83 塔）裡</h3>
-      <table class="ew-tbl">
-        <tr><th>樓</th><th>餐廳</th><th>營業（官網）</th></tr>
-        <tr><td>1F</td><td><b>애슐리퀸즈（艾許莉皇后，自助吧、牛排）</b></td><td>平日 11～21<br>週末、假日 11～22</td></tr>
-        <tr><td>3F</td><td>스타셰프 키친（明星主廚廚房，2026/9 改裝開幕）。原本的 푸드폴리탄（美食街）就在這裡，Google 地圖標「暫停營業」</td><td>新店時間未確認<br>官網還寫舊店：平日 12～20:30、週末 11～20:30</td></tr>
-        <tr><td>4F</td><td>리미니가든（里米尼花園，沙拉、披薩、義大利麵）</td><td>平日 12～21<br>週末 11～21</td></tr>
-        <tr><td>4F</td><td>공차（貢茶）</td><td>平日 10:30～21<br>週末 10～22</td></tr>
-        <tr><td>78F</td><td>뉴욕뉴욕 바이 켄싱턴（紐約紐約 by 肯辛頓，牛排、早午餐）</td><td>12～22<br>官網請先預約</td></tr>
-      </table>
-      <p class="ew-note">帶小孩又人多，先去 1F 애슐리퀸즈：吃到飽、位子多，有兒童椅，官網和 Google 地圖都列有營業。成人平日午餐 ₩19,900、週末假日 ₩27,900，小學生 ₩12,900～15,900（第三方網站寫的，以現場為準）。3F 換成新店，菜單和時間到現場看。83타워 카페（83 塔咖啡）、카페루고（Café Lugo 咖啡）官網有列，樓層沒確認到（地圖上 카페루고 標在 4F）。2F 有溜冰場和 글로우사파리（螢光動物園）。</p>
+      <div class="muted">點一下看介紹、時間和位置。</div>
+      <div id="ewEatT"></div>
+      <p class="ew-note">帶小孩又人多，先去 1F 애슐리퀸즈：吃到飽、位子多，有兒童椅，官網和 Google 地圖都列有營業。成人平日午餐 ₩19,900、週末假日 ₩27,900，小學生 ₩12,900～15,900（第三方網站寫的，以現場為準）。3F 換成新店，菜單和時間到現場看。2F 有溜冰場和 글로우사파리（螢光動物園）。</p>
       <h3>園區各區（不用走到塔）</h3>
-      <ul class="ew-list">
-        <li><b>매직월드（魔法世界）</b>：네네치킨（NeNe 炸雞）、읍천리382（邑川里 382 飲料）、카니발푸드페어（嘉年華美食區）、뉴욕핫도그앤커피（紐約熱狗咖啡）、매직월드스낵（魔法世界小吃）</li>
-        <li><b>어드벤처월드（冒險世界）</b>：더 차이나（The China 中式）、맘스터치（Mom's Touch 漢堡）、와플대학（鬆餅大學）、몽테이너（蒙泰納）</li>
-        <li><b>판타지월드（幻想世界）</b>：피자몰（Pizza Mall 披薩）、할리스커피（Hollys 咖啡）、CU（CU 便利商店，10～22）</li>
-        <li><b>다이나믹월드（動感世界）</b>：한솥도시락（韓率便當）、프랭크버거（Frank 漢堡）、스테프핫도그（Steph 熱狗）</li>
-      </ul>
-      <p class="ew-note">幻想世界的 카페비비（Café Bibi）、뺑드프랑스（法國麵包店）週一、週二公休；이월드 닭꼬치（E-World 雞肉串）只有週末開。</p>
+      <div id="ewEatZ"></div>
+      <p class="ew-note">官網只寫在哪一區，沒有寫詳細位置，到了看招牌。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/facilities/cafeteria" target="_blank" rel="noopener">官網餐飲頁</a></p>
     </div>
 
@@ -786,7 +794,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
     <div class="card ew-sec" id="ew-fee">
       <h2>💰 費用（官網，韓元）</h2>
       <div class="muted">已買套票或團體票的人，以實際票種為準，不確定含哪些項目請問售票方。</div>
-      <div class="ew-fee"><div class="t">주간자유이용권（日間自由券：入園＋遊樂設施）</div><div class="p"><span>成人 <b>₩49,000</b></span><span>兒童 <b>₩39,000</b></span></div><div class="ew-note">上面 16 項設施（含 스카이웨이 纜車）都在自由券內，不用另付。官網沒逐項寫「含在自由券」，是依「自由券＝入園＋遊樂設施」推定。</div></div>
+      <div class="ew-fee"><div class="t">주간자유이용권（日間自由券：入園＋遊樂設施）</div><div class="p"><span>成人 <b>₩49,000</b></span><span>兒童 <b>₩39,000</b></span></div><div class="ew-note">上面的設施（含 스카이웨이 纜車）都在自由券內，不用另付。官網沒逐項寫「含在自由券」，是依「自由券＝入園＋遊樂設施」推定。</div></div>
       <div class="ew-fee"><div class="t">83타워 전망대（83 塔展望台，77F）</div><div class="p"><span>成人 <b>₩18,000</b></span><span>兒童 <b>₩14,000</b></span></div><div class="ew-note">不在自由券內；持自由券本人 5 折（以成人價計約 ₩9,000）。官網票價表標題被圖片蓋住，依頁面位置與備註判斷是展望台。</div></div>
       <div class="ew-fee"><div class="t">야간자유이용권（夜間自由券，17:00 後）</div><div class="p"><span>成人 <b>₩35,000</b></span><span>兒童 <b>₩33,000</b></span></div><div class="ew-note">白天去用不到。</div></div>
       <div class="ew-fee"><div class="t">83타워 아이스링크（83 塔溜冰場，2F）</div><div class="p"><span>成人 平日 ₩12,000／週末 ₩13,500</span></div><div class="p"><span>兒童 平日 ₩10,000／週末 ₩11,000</span></div><div class="ew-note">持自由券：成人 ₩8,500／₩9,000，兒童 ₩7,000／₩7,500；手套另收 ₩500。不在路線裡，想玩才付。</div></div>
@@ -802,7 +810,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
       <ul class="ew-list">
         <li><b>位置</b>：官網地圖上在園區左上角，和 정문（正門）在對角線兩端。</li>
         <li><b>距離</b>：官網查不到；路線裡的公尺數是估算。</li>
-        <li><b>怎麼去</b>：스카이웨이（空中纜車）從 파크정문（園區正門）到 83 塔 4 樓，離地 49 公尺，營運 10:00～21:50。</li>
+        <li><b>怎麼去</b>：스카이웨이（空中纜車）從 파크정문（園區正門）到 83 塔 4 樓，離地 49 公尺，10:00 到關園前 10 分。官網 2026/12/22 停駛、12/23 沒列停駛，12/13 也停過，所以路線不靠它，<b>現場確認</b>有開再搭。</li>
         <li><b>樓層</b>：77F 展望台；售票處 4F，平日 11:00～21:00、週末 11:00～22:00，關門前 30 分鐘停止入場。83F 스카이라운지（空中酒廊）官網標「準備開幕」。</li>
       </ul>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction/49" target="_blank" rel="noopener">空中纜車</a>、<a href="https://eworld.kr/tower/joy/entertainment/12" target="_blank" rel="noopener">展望台</a></p>
@@ -819,10 +827,11 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
       <p class="ew-note">依官網 12 月行事曆整理；12 月行事曆沒有標休園日。</p>
       <h3>設施時間</h3>
       <ul class="ew-list">
-        <li>카멜백（駱駝背雲霄飛車）11:00 開，스카이싸이클（天空腳踏車）11:30 開，닌자거북이（忍者龜）13:30 開。</li>
-        <li>허리케인（颶風雲霄飛車）、스카이싸이클、제트레이스（噴射飛機）、주주팜 회전목마（動物農場旋轉木馬）18:20 就收。</li>
+        <li>下面是官網 2026/12/23（平日，10:00～21:00 開園）的時間，假日可能不同，<b>現場確認</b>。</li>
+        <li>晚開的：카멜백（駱駝背雲霄飛車）13:00、알라딘（阿拉丁迷宮）12:30、에어레이스（空中飛行賽）13:30、허리케인（颶風雲霄飛車）11:00。</li>
+        <li>早收的：허리케인、제트레이스（噴射飛機）、에어레이스 18:20，벌룬레이스（熱氣球）、알라딘 19:50。</li>
         <li>官網寫 카멜백 和 허리케인 冬季時間可能調整。</li>
-        <li>當天是否運轉，以現場與官網「운휴정보（停駛資訊）」為準。比較晚進園的話，第 1、2 站先玩。</li>
+        <li>當天是否運轉，以現場與官網「운휴정보（停駛資訊）」為準。下午才進園的話，先玩 18:20 就收的那幾項。</li>
       </ul>
       <h3>其他</h3>
       <ul class="ew-list">
@@ -848,6 +857,8 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 
   <div class="foot">Designed by Kevin</div>
 </div>
+<div id="frBg" hidden></div>
+<div id="frSheet" role="dialog" aria-modal="true" aria-label="介紹和位置" hidden></div>
 
 <!-- ===== 維護專區 ===== -->
 <div id="mz" aria-hidden="true">
@@ -1552,13 +1563,14 @@ function fetchRoutes() {
 }
 function legTxt(l) { if (!l) return ''; var m = Math.round(l.t / 60); return (l.d >= 1000 ? (l.d / 1000).toFixed(1) + ' km' : Math.round(l.d) + ' m') + '・' + (m >= 60 ? Math.floor(m / 60) + ' 小時 ' + (m % 60) + ' 分' : Math.max(1, m) + ' 分'); }
 /* 自理／自由活動：值得吃、值得買 */
-var EAT = {"areas":[{"id":"hwangni","day":1,"type":"自理晚餐+自由活動","lat":35.8388987,"lon":129.2098001},{"id":"eworld","day":2,"type":"自理午餐+自由活動","lat":35.85456,"lon":128.56119},{"id":"dongseong","day":2,"type":"自由逛街(有供餐)","lat":35.8729707,"lon":128.5958276},{"id":"lotte","day":3,"type":"自由逛街(有供餐)","lat":35.192307,"lon":129.2125516},{"id":"biff","day":4,"type":"自理晚餐+自由活動","lat":35.0987648,"lon":129.0289801}],"markers":[{"area":"hwangni","kind":"eat","zh":"皇南獨孤食堂","addr":"경북 경주시 포석로1050번길 16","price":"12,000–43,000","approx":true,"lat":35.8378,"lon":129.2105},{"area":"hwangni","kind":"eat","zh":"小屋 SOO-OK","addr":"경북 경주시 포석로1050번길 29","price":"5,500–14,900","approx":true,"lat":35.838,"lon":129.211},{"area":"hwangni","kind":"eat","zh":"鄉花亭","addr":"경북 경주시 사정로57번길 17","price":"15,900–31,000","approx":true,"lat":35.8405,"lon":129.21},{"area":"hwangni","kind":"eat","zh":"校洞麵屋","addr":"경북 경주시 첨성로 119","price":"7,000–16,000","approx":true,"lat":35.836,"lon":129.2115},{"area":"hwangni","kind":"buy","buy":true,"zh":"皇南麵包（伴手禮）","addr":"경북 경주시 태종로 783","price":"1,400/個、20入 28,000","approx":true,"lat":35.8385,"lon":129.2125},{"area":"hwangni","kind":"gift","buy":true,"zh":"大陵苑藝術倉庫：瞻星台鑰匙圈/磁鐵","addr":"경북 경주시 포석로1068번길 27-1","price":"待確認","hours":"平日11–19 週末11–20","approx":true,"lat":35.8395,"lon":129.2108},{"area":"eworld","kind":"eat","zh":"園內自助餐廳 豬排飯","price":"11,000–12,000"},{"area":"eworld","kind":"gift","zh":"E-World 限定小熊周邊","price":"待確認"},{"area":"dongseong","kind":"gift","buy":true,"zh":"Daiso 大邱東城路本店（4層）","addr":"대구 중구 중앙대로 377","price":"≤5,000","hours":"10–22","approx":true,"lat":35.87,"lon":128.5938},{"area":"biff","kind":"eat","zh":"18號餛飩","addr":"부산 중구 비프광장로 31 B1","price":"6,000–16,000","approx":true,"lat":35.0986,"lon":129.0285},{"area":"biff","kind":"eat","zh":"奶奶伽倻小麥冷麵","addr":"부산 중구 광복로 56-14","price":"6,000–9,000","approx":true,"lat":35.0995,"lon":129.0292},{"area":"biff","kind":"eat","zh":"李在模披薩 本店（週日公休）","addr":"부산 중구 광복중앙로 31 2층","price":"9,000–36,000","approx":true,"lat":35.0995,"lon":129.0318},{"area":"biff","kind":"eat","zh":"國際市場・富平罐頭市場路邊攤（現金）","price":"2,000–7,000","lat":35.1011643,"lon":129.0281925},{"area":"biff","kind":"gift","buy":true,"zh":"Daiso 釜山國際市場店：貼紙/文具/髮飾/小包零食","addr":"부산 중구 중구로 13","price":"≤5,000","hours":"10–22","approx":true,"lat":35.1005,"lon":129.0265}],"articles":[["慶州","https://www.funliday.com/posts/?p=145677"],["慶州","https://www.trvlogue.com/zh-Hant/gyeongju-sook-restaurant"],["慶州","https://www.gyeongju.go.kr/webzine/GJstory/vol147/html/sub2-11.html"],["E-World","https://aclipse.net/daegus-mini-disneyland-my-e-world-experience/"],["E-World","https://mom-mom.net/en/travel/places/6360a735a784973b9fcddf9c"],["南浦洞","https://www.funliday.com/posts/?p=122536"],["南浦洞","https://travelmapjourney.com/busan-nampo-food-alley-guide/"],["釜山伴手禮","https://www.beauty321.com/post/67691"]]};
+var EAT = {"areas":[{"id":"hwangni","day":1,"type":"自理晚餐+自由活動","lat":35.8388987,"lon":129.2098001},{"id":"eworld","day":2,"type":"自理午餐+自由活動","lat":35.85456,"lon":128.56119},{"id":"dongseong","day":2,"type":"自由逛街(有供餐)","lat":35.8729707,"lon":128.5958276},{"id":"lotte","day":3,"type":"自由逛街(有供餐)","lat":35.192307,"lon":129.2125516},{"id":"biff","day":4,"type":"自理晚餐+自由活動","lat":35.0987648,"lon":129.0289801}],"markers":[{"area":"hwangni","kind":"eat","ko":"황남두꺼비식당"},{"area":"hwangni","kind":"eat","ko":"소옥"},{"area":"hwangni","kind":"eat","ko":"향화정"},{"area":"hwangni","kind":"eat","ko":"교동면옥 경주대릉원점"},{"area":"hwangni","kind":"buy","ko":"황남빵 본점","buy":true},{"area":"hwangni","kind":"gift","ko":"대릉원 예술창고","buy":true},{"area":"eworld","kind":"eat","ko":"애슐리퀸즈 대구이월드점（83타워 1F）"},{"area":"eworld","kind":"eat","ko":"맘스터치"},{"area":"eworld","kind":"eat","ko":"회오리감자"},{"area":"eworld","kind":"gift","ko":"비비프렌즈스토어","buy":true},{"area":"dongseong","kind":"eat","ko":"삼송빵집 본점"},{"area":"dongseong","kind":"gift","ko":"다이소 대구동성로본점","buy":true},{"area":"lotte","kind":"buy","ko":"롯데마트 동부산점","buy":true},{"area":"biff","kind":"eat","ko":"18번완당"},{"area":"biff","kind":"eat","ko":"할매가야밀면"},{"area":"biff","kind":"eat","ko":"이재모피자 본점"},{"area":"biff","kind":"eat","ko":"국제시장"},{"area":"biff","kind":"gift","ko":"다이소 부산국제시장점","buy":true}],"articles":[["慶州","https://www.funliday.com/posts/?p=145677"],["慶州","https://www.trvlogue.com/zh-Hant/gyeongju-sook-restaurant"],["慶州","https://www.gyeongju.go.kr/webzine/GJstory/vol147/html/sub2-11.html"],["E-World","https://aclipse.net/daegus-mini-disneyland-my-e-world-experience/"],["E-World","https://mom-mom.net/en/travel/places/6360a735a784973b9fcddf9c"],["南浦洞","https://www.funliday.com/posts/?p=122536"],["南浦洞","https://travelmapjourney.com/busan-nampo-food-alley-guide/"],["釜山伴手禮","https://www.beauty321.com/post/67691"]]};
 var EAT_ICON = { eat: '🍽', buy: '🛍', gift: '🎁' }, EAT_LABEL = { eat: '值得吃', buy: '伴手禮', gift: '小禮物' };
 function eatFor(stops) {
   var ids = {}; stops.forEach(function (s) { ids[s.pl.id] = 1; });
   var areas = EAT.areas.filter(function (a) { return ids[a.id]; });
   return { areas: areas, marks: EAT.markers.filter(function (m) { return areas.some(function (a) { return a.id === m.area; }); }) };
 }
+function eatRow(m) { return frRow(m.s, m.buy ? '⭐ 建議購買' : ''); }
 function renderEat(stops) {
   var e = eatFor(stops);
   if (!e.areas.length) { $('dayEat').style.display = 'none'; return e; }
@@ -1573,12 +1585,7 @@ function renderEat(stops) {
       var ms = e.marks.filter(function (m) { return m.area === a.id && m.kind === k; });
       if (!ms.length) return;
       h += '<div class="muted" style="margin-top:6px;font-size:12px">' + EAT_ICON[k] + ' ' + EAT_LABEL[k] + '</div>';
-      ms.forEach(function (m) {
-        var q = m.addr || m.zh;
-        h += '<div style="margin:4px 0;font-size:14px">' + (m.buy ? '<b style="color:var(--bad)">⭐建議購買</b> ' : '') + '<b>' + esc(m.zh) + '</b>' +
-          '<div class="muted" style="font-size:12px">₩' + esc(m.price || '待確認') + (m.hours ? '｜' + esc(m.hours) : '') + (m.approx ? '｜地圖位置約略，導航請按 NAVER' : '') + '</div>' +
-          (m.addr ? '<div class="links"><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(q) + '">NAVER</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + encodeURIComponent(q) + '">Kakao</a></div>' : '') + '</div>';
-      });
+      h += ms.map(eatRow).join('');
     });
     h += '</div>';
   });
@@ -1595,11 +1602,7 @@ function mtSlow(a, b, c, d) { return Math.max(1, Math.ceil(hav(a, b, c, d) * 1.3
 function renderMtMap() {
   var se = mtSess(), m = P.mtPt === 'alt' && se.alt_meet ? se.alt_meet : se.meet, area = MT_AREA[se.id];
   var ms = EAT.markers.filter(function (x) { return x.area === area; });
-  $('mtNear').innerHTML = ms.length ? ms.map(function (x) {
-    var w = isFinite(x.lat) ? '慢走約 ' + mtSlow(m.lat, m.lon, x.lat, x.lon) + ' 分' : '園區內';
-    return '<div style="margin:6px 0;font-size:14px">' + EAT_ICON[x.kind] + ' ' + (x.buy ? '<b style="color:var(--bad)">⭐建議購買</b> ' : '') + '<b>' + esc(x.zh) + '</b><div class="muted" style="font-size:12px">₩' + esc(x.price || '待確認') + '｜' + w + (x.approx ? '｜位置約略' : '') + '</div>' +
-      (x.addr ? '<div class="links"><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent(x.addr) + '">NAVER</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/search/' + encodeURIComponent(x.addr) + '">Kakao</a></div>' : '') + '</div>';
-  }).join('') : '<div class="muted">這一段暫無推薦店家資料。</div>';
+  $('mtNear').innerHTML = ms.length ? ms.map(eatRow).join('') : '<div class="muted">這一段暫無推薦店家資料。</div>';
   if (typeof L === 'undefined' || !$('tab-meet').classList.contains('on')) return;
   if (!mtMapObj) {
     mtMapObj = L.map('mtMap', { zoomControl: true });
@@ -1616,7 +1619,7 @@ function renderMtMap() {
     if (!isFinite(x.lat)) return;
     pts.push([x.lat, x.lon]);
     L.marker([x.lat, x.lon], { icon: L.divIcon({ className: '', html: '<div class="mk" style="background:' + (x.buy ? '#c62f2f' : '#5c3d99') + ';font-size:14px">' + EAT_ICON[x.kind] + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] }) })
-      .bindPopup('<b>' + (x.buy ? '⭐建議購買 ' : '') + esc(x.zh) + '</b><br>₩' + esc(x.price || '待確認') + '<br>從集合點慢走約 ' + mtSlow(m.lat, m.lon, x.lat, x.lon) + ' 分' + (x.approx ? '<br><span style="color:#888">位置約略</span>' : '')).addTo(mtLayer);
+      .on('click', function () { frOpen(x.s); }).addTo(mtLayer);
   });
   if (pts.length > 1) mtMapObj.fitBounds(pts, { padding: [30, 30], maxZoom: 17 }); else mtMapObj.setView(pts[0], 16);
 }
@@ -1624,18 +1627,20 @@ $('dayEat').addEventListener('click', function (e) { var b = e.target.closest('[
 /* ---------- 自由活動：美食與伴手禮路線 ----------
    座標：OpenStreetMap 的街道＋店家門牌推算（誤差約 30 公尺），導航一律用地址開 NAVER／Kakao。
    lv：1＝快走也要去、2＝標準、3＝時間夠再去。stay＝停留分鐘。back／leg＝沒有座標時的步行分鐘（推估）。 */
+var EWP = { d: '10:00-21:00', 5: '10:00-22:00', 6: '10:00-22:00', 0: '10:00-22:00' };             // 樂園 12 月開園時間
+var EWH = { d: '10:30-20:30', 5: '10:30-21:30', 6: '10:30-21:30', 0: '10:30-21:30' };   // 樂園小吃：開園 30 分後到關園前 30 分
 var FREE = [
   { id: 'hwangni', d: 1, ko: '황리단길', zh: '皇理團路', sub: '十元麵包、薯條、烤玉米', tag: '황리단길',
     meets: [{ zh: 'CU 便利店一帶（北端，靠近大陵苑）', lat: 35.8388987, lon: 129.2098001 }, { zh: '瞻星台停車場', lat: 35.83472, lon: 129.21902 }],
     how: '整條街是南北向直路。先走到最遠的小物店（比較早關），再一路吃回集合點，越走離集合點越近。',
     top: [
-      ['십원빵（十元麵包）', 'YouTube 14 支有 8 支；IG 2 篇整理文都有', 1],
-      ['황남쫀드기（皇南쫀드기，烤過灑粉的懷舊軟Q餅）', 'YouTube 14 支有 6 支；IG 3793 讚的整理文有列', 1],
-      ['황남옥수수（皇南烤玉米）', 'YouTube 14 支有 4 支；IG 3793 讚的整理文有列', 0],
-      ['미피스토어（Miffy 專賣店，慶州限定款）', '小物類最多：YouTube 3 支、IG 3 篇', 1],
-      ['첨성대초콜릿（瞻星台生巧克力）', 'IG 3 篇，當伴手禮', 1],
-      ['황남샌드（皇南夾心餅乾）', 'IG 2 篇，盒裝伴手禮', 0],
-      ['브뤼셀프라이（布魯塞爾薯條）', 'IG 3793 讚的整理文有列、部落格 2 篇', 0]
+      ['십원빵（十元麵包）', 'YouTube 14 支有 8 支；IG 2 篇整理文都有', 1, '경주 황금십원빵'],
+      ['황남쫀드기（皇南쫀드기，烤過灑粉的懷舊軟Q餅）', 'YouTube 14 支有 6 支；IG 3793 讚的整理文有列', 1, '황남쫀드기'],
+      ['황남옥수수（皇南烤玉米）', 'YouTube 14 支有 4 支；IG 3793 讚的整理文有列', 0, '황남옥수수'],
+      ['미피스토어（Miffy 專賣店，慶州限定款）', '小物類最多：YouTube 3 支、IG 3 篇', 1, '미피스토어 경주'],
+      ['첨성대초콜릿（瞻星台生巧克力）', 'IG 3 篇，當伴手禮', 1, '첨성대초콜릿'],
+      ['황남샌드（皇南夾心餅乾）', 'IG 2 篇，盒裝伴手禮', 0, '황남샌드'],
+      ['브뤼셀프라이（布魯塞爾薯條）', 'IG 3793 讚的整理文有列、部落格 2 篇', 0, '브뤼셀프라이 황리단길점']
     ],
     stops: [
       { k: 'gift', lv: 2, stay: 10, ko: '배리삼릉공원', zh: '慶州主題紀念品店', lat: 35.8389, lon: 129.2098, addr: '경북 경주시 포석로 1095', buy: '황남빵（皇南麵包）造型手機支架、첨성대（瞻星台）開瓶器、傳統茶禮盒，慶州才有的小物', price: '', hours: '10:00–19:00，比較早關，先逛', ev: 'IG 的皇理團路小物店 7 選有列（2026/12）', yt: '배리삼릉공원 경주 소품샵', kw: '伴手禮 紀念品 磁鐵 開瓶器 手機支架 茶' },
@@ -1654,42 +1659,79 @@ var FREE = [
       { k: 'eat', lv: 2, stay: 8, ko: '황남옥수수', kw: '玉米 點心', zh: '皇南烤玉米', lat: 35.83806, lon: 129.20977, addr: '경북 경주시 포석로 1085', buy: '起司粉烤玉米', price: '₩3,000，奶油款 ₩5,000', hours: '11:00–20:30', ev: 'YouTube 4 支、IG 3793 讚的點心整理文有列', yt: '황남옥수수' },
       { k: 'eat', lv: 1, stay: 8, ko: '황남쫀드기', zh: '皇南쫀드기（懷舊軟Q餅）', lat: 35.83869, lon: 129.2099, addr: '경북 경주시 포석로1092번길 4', buy: '甜鹹粉口味，邊走邊撕著吃', price: '₩4,000，組合 ₩5,000–6,000', hours: '11:00–20:30', ev: 'YouTube 6 支、IG 3793 讚的點心整理文有列', yt: '황남쫀드기' },
       { k: 'eat', lv: 4, stay: 10, meal: 1, ko: '황남우엉김밥', zh: '皇南牛蒡飯捲', lat: 35.83707, lon: 129.20975, addr: '경북 경주시 포석로 1074', buy: '甜辣牛蒡絲放在飯捲上，想邊走邊吃當正餐，買這個最快', price: '', hours: '09:00–20:00', ev: 'YouTube 4 支', yt: '황남우엉김밥 경주', kw: '김밥 飯捲 紫菜飯捲 晚餐 正餐' },
-      { k: 'eat', lv: 4, stay: 10, ko: '황리당', zh: '瞻星台造型甜筒', addr: '경북 경주시 황남동 106-6', buy: '첨성대 와플콘（瞻星台鬆餅甜筒）冰淇淋，拍照用', price: '₩6,500', hours: '', ev: 'IG 591 讚的必吃 3 選第 1 名', note: 'IG 和 Google 寫的地址不同，出發前先用店名查。', yt: '황리당 첨성대 와플콘', kw: '冰淇淋 甜點' },
-      { k: 'gift', lv: 4, stay: 8, ko: '첨성대초콜릿', zh: '瞻星台生巧克力', addr: '경북 경주시 황남동 307-1', buy: '做成瞻星台形狀的生巧克力，3 種口味', price: '₩13,000 起', hours: '', ev: 'IG 3 篇（必吃 3 選第 2 名、點心整理文、紀念品影片）', yt: '첨성대초콜릿 경주', kw: '伴手禮 巧克力 禮盒 甜點' },
-      { k: 'eat', lv: 4, stay: 60, meal: 1, ko: '황리화덕가', zh: '窯烤披薩', addr: '경북 경주시 사정로50번길 12', buy: '坐下來吃的晚餐，有兒童椅', price: '一人約 ₩10,000–30,000', hours: '11:00–21:00', ev: 'YouTube 1 支（113 萬次觀看）', yt: '황리화덕가 경주', kw: '披薩 晚餐 正餐 餐廳' },
-      { k: 'eat', lv: 4, stay: 10, ko: '이치니산도', zh: '水果三明治', addr: '경북 경주시 사정로 58', buy: '水果鮮奶油三明治', price: '', hours: '11:30–19:00，傍晚後可能已關', ev: 'YouTube 2 支', yt: '이치니산도 경주', kw: '甜點 三明治' },
-      { k: 'gift', lv: 4, stay: 10, ko: '황남빵 본점', zh: '皇南麵包 本店', addr: '경북 경주시 태종로 783', buy: '老牌紅豆餅，禮盒好帶；在街口外面，要另外繞', price: '1 個 ₩1,400，20 入 ₩28,000', hours: '08:00–22:00', ev: '慶州代表伴手禮，影片裡沒特別統計', yt: '황남빵 본점', kw: '紅豆 禮盒 伴手禮' },
+      { k: 'eat', lv: 4, stay: 10, ko: '황리당', zh: '瞻星台造型甜筒', ap: [35.8366, 129.2097, 330, '皇理團路上，哪一段沒有查到'], addr: '경북 경주시 황남동 106-6', buy: '첨성대 와플콘（瞻星台鬆餅甜筒）冰淇淋，拍照用', price: '₩6,500', hours: '', ev: 'IG 591 讚的必吃 3 選第 1 名', note: 'IG 和 Google 寫的地址不同，出發前先用店名查。', yt: '황리당 첨성대 와플콘', kw: '冰淇淋 甜點' },
+      { k: 'gift', lv: 4, stay: 8, ko: '첨성대초콜릿', zh: '瞻星台生巧克力', lat: 35.8354, lon: 129.2102, addr: '경북 경주시 포석로 1058-7 시장 마동 58호', buy: '做成瞻星台形狀的生巧克力，3 種口味', price: '₩13,000 起', hours: '10:00–21:00', note: '在市場建築裡的 58 號攤位，比較小間，找不到就把店名給人看。', ev: 'IG 3 篇（必吃 3 選第 2 名、點心整理文、紀念品影片）', yt: '첨성대초콜릿 경주', kw: '伴手禮 巧克力 禮盒 甜點' },
+      { k: 'eat', lv: 4, stay: 60, meal: 1, ko: '황리화덕가', zh: '窯烤披薩', lat: 35.83567, lon: 129.20844, addr: '경북 경주시 사정로50번길 12', buy: '坐下來吃的晚餐，有兒童椅', price: '一人約 ₩10,000–30,000', hours: '11:00–21:00', ev: 'YouTube 1 支（113 萬次觀看）', yt: '황리화덕가 경주', kw: '披薩 晚餐 正餐 餐廳' },
+      { k: 'eat', lv: 4, stay: 10, ko: '이치니산도', zh: '水果三明治', lat: 35.83643, lon: 129.20937, addr: '경북 경주시 사정로 58', buy: '水果鮮奶油三明治', price: '', hours: '11:30–19:00，傍晚後可能已關', ev: 'YouTube 2 支', yt: '이치니산도 경주', kw: '甜點 三明治' },
+      { k: 'gift', lv: 4, stay: 10, ko: '황남빵 본점', zh: '皇南麵包 本店', lat: 35.8408, lon: 129.21375, exact: 1, addr: '경북 경주시 태종로 783', buy: '老牌紅豆餅，禮盒好帶；在街口外面，要另外繞', price: '1 個 ₩1,400，20 入 ₩28,000', hours: '08:00–22:00', ev: '慶州代表伴手禮，影片裡沒特別統計', yt: '황남빵 본점', kw: '紅豆 禮盒 伴手禮' },
       { k: 'beauty', lv: 4, stay: 15, ko: '올리브영 경주황남점', zh: 'Olive Young 慶州皇南店', lat: 35.83653, lon: 129.20963, addr: '경북 경주시 포석로 1068', buy: '一般規模分店，適合補急用品，大採購留到南浦洞', price: '', hours: '10:30–22:00', ev: '採買用，不是影片推薦', yt: '올리브영 추천템', beauty: 1 },
       { k: 'eat', lv: 4, stay: 8, ko: '달방앗간', zh: '月亮磨坊，冰淇淋麻糬', lat: 35.83812, lon: 129.2097, addr: '경북 경주시 포석로 1085', buy: '젤라또 찹쌀떡（冰淇淋麻糬），冬天有草莓口味', price: '', hours: '11:00–21:00', ev: 'IG 46 讚，Google 4.4 分', yt: '달방앗간', kw: '麻糬 冰淇淋 草莓 甜點 點心' },
-      { k: 'eat', lv: 4, stay: 8, ko: '경주 얼굴빵 황리단길점', zh: '佛像臉雞蛋糕', lat: 35.83822, lon: 129.20968, addr: '경북 경주시 포석로 1087', buy: '얼굴빵（臉型雞蛋糕），拍照好玩', price: '₩10,000 以內', hours: '10:00–19:00', ev: 'IG 46 讚，Google 3.5 分', yt: '경주 얼굴빵 황리단길점', kw: '雞蛋糕 點心 甜點 拍照' }
+      { k: 'eat', lv: 4, stay: 8, ko: '경주 얼굴빵 황리단길점', zh: '佛像臉雞蛋糕', lat: 35.83822, lon: 129.20968, addr: '경북 경주시 포석로 1087', buy: '얼굴빵（臉型雞蛋糕），拍照好玩', price: '₩10,000 以內', hours: '10:00–19:00', ev: 'IG 46 讚，Google 3.5 分', yt: '경주 얼굴빵 황리단길점', kw: '雞蛋糕 點心 甜點 拍照' },
+      { k: 'eat', lv: 4, stay: 60, ko: '황남두꺼비식당', zh: '皇南蟾蜍食堂', lat: 35.8345, lon: 129.211, addr: '경북 경주시 포석로1050번길 16', buy: '坐下來吃的韓式套餐店，菜單以現場為準', price: '₩12,000–43,000', hours: '11:00–21:00', ev: '台灣部落格和旅遊文有列', yt: '황남두꺼비식당', kw: '晚餐 正餐 餐廳' },
+      { k: 'eat', lv: 4, stay: 50, ko: '소옥', zh: '小屋 SOO-OK', lat: 35.83455, lon: 129.2124, addr: '경북 경주시 포석로1050번길 29', buy: '韓屋裡的小餐廳，菜單以現場為準', price: '₩5,500–14,900', hours: '11:00–21:00', ev: '台灣旅遊文有單獨介紹', yt: '경주 소옥', kw: '晚餐 正餐 餐廳 韓屋' },
+      { k: 'eat', lv: 4, stay: 50, ko: '교동면옥 경주대릉원점', zh: '校洞麵屋，冷麵', lat: 35.8334, lon: 129.2152, addr: '경북 경주시 첨성로 119', buy: '냉면（冷麵）等麵食，菜單以現場為準', price: '₩7,000–16,000', hours: '09:30–20:30', ev: '台灣旅遊文有列', yt: '교동면옥 경주대릉원점', kw: '晚餐 正餐 餐廳 冷麵 麵' },
+      { k: 'gift', lv: 4, stay: 15, ko: '대릉원 예술창고', zh: '大陵苑藝術倉庫，瞻星台鑰匙圈、磁鐵', lat: 35.8359, lon: 129.2125, addr: '경북 경주시 포석로1068번길 27-1', buy: '慶州主題鑰匙圈、磁鐵等文創小物', price: '', hours: '平日 10:00–18:00，週六到 20:00，週日到 19:00，週三可能公休', op: { d: '10:00-18:00', 6: '10:00-20:00', 0: '10:00-19:00' }, off: [3], ev: '慶州市刊物有介紹', yt: '대릉원 예술창고', kw: '伴手禮 紀念品 磁鐵 鑰匙圈 文創' }
     ],
     un: ['連假期間的營業時間沒有查到公告，上面都是平常的時間。', '各店多半賣完就收，排隊時間沒有算進去。'] },
   { id: 'eworld', d: 2, ko: '이월드', zh: 'E-World 樂園', sub: '園內午餐與點心', tag: '이월드', noplan: 1,
     meets: [{ zh: '정문（正門）', lat: 35.85456, lon: 128.56119 }],
-    how: '午餐在 83 塔 1 樓的애슐리퀸즈（自助吧）吃，點心看到就買。最遠從 83 塔走回正門約 14 分。',
+    how: '午餐在 83 塔 1 樓的애슐리퀸즈（自助吧）吃，點心在冒險世界的餐車區買最齊。最遠的冒險世界走回正門約 18 分。',
     top: [
-      ['회오리감자（龍捲風馬鈴薯）', '介紹園內點心的影片有出現', 1],
-      ['닭강정（甜辣炸雞塊）', '同一支影片有出現', 0],
-      ['전구슬러시（燈泡冰沙）', '同一支影片有出現，拍照用', 0],
-      ['구슬아이스크림（珠珠冰淇淋）', '樂園官方頻道的點心影片（4.6 萬次觀看）', 0]
+      ['회오리감자（龍捲風馬鈴薯）', '介紹園內點心的影片有出現', 1, '회오리감자'],
+      ['닭강정（甜辣炸雞塊）', '同一支影片有出現', 0, '닭강정'],
+      ['전구슬러시（燈泡冰沙）', '同一支影片有出現，拍照用', 0, '전구슬러시'],
+      ['구슬아이스크림（珠珠冰淇淋）', '樂園官方頻道的點心影片（4.6 萬次觀看）', 0, '구슬아이스크림']
     ],
     stops: [
       { k: 'eat', meal: 1, lv: 1, stay: 60, ko: '애슐리퀸즈 대구이월드점（83타워 1F）', kw: '午餐 晚餐 正餐 餐廳 自助餐 吃到飽 艾許莉 不辣', zh: '艾許莉皇后，83 塔 1 樓自助吧', lat: 35.85331, lon: 128.56656, addr: '이월드 83타워 1층', buy: '吃到飽自助吧，韓式、西式、甜點都有，有兒童椅', price: '成人平日午餐 ₩19,900，週末假日 ₩27,900；小學生 ₩12,900–15,900（第三方網站）', hours: '平日 11:00–21:00，週末假日 11:00–22:00（官網）', op: { d: '11:00-21:00', 0: '11:00-22:00', 6: '11:00-22:00' }, ev: '官網和 Google 都列有營業，Google 4.0 分', yt: '애슐리퀸즈 이월드', note: '最後點餐是打烊前 1 小時。假日中午建議早點去。' },
       { k: 'eat', meal: 1, lv: 2, stay: 40, ko: '스타셰프 키친（83타워 3F）', kw: '午餐 正餐 餐廳 美食街 푸드폴리탄 主廚', zh: '明星主廚廚房，83 塔 3 樓', lat: 35.85331, lon: 128.56656, addr: '이월드 83타워 3층', buy: '主廚오세득（吳世得）參與的新餐廳區，2026/9 開幕，想單點可以去', price: '', hours: '', ev: '韓國新聞報導開幕', yt: '이월드 스타셰프 키친', note: '原本的푸드폴리탄（美食街）在同一層，Google 地圖標暫停營業。新店的營業時間、菜單和價格沒有查到。' },
-      { k: 'eat', lv: 1, stay: 8, ko: '회오리감자', zh: '龍捲風馬鈴薯', back: 14, buy: '園內小吃車，看到就買', price: '', hours: '', ev: 'YouTube 1 支', yt: '이월드 간식 회오리감자' },
-      { k: 'eat', lv: 1, stay: 8, ko: '전구슬러시', zh: '燈泡冰沙', back: 14, buy: '燈泡形杯子會亮，喝完可帶走', price: '', hours: '', ev: 'YouTube 1 支', yt: '이월드 전구슬러시' },
-      { k: 'gift', lv: 1, stay: 12, ko: '이월드 기념품샵', zh: '園區紀念品店', back: 14, buy: '園區限定小熊周邊', price: '', hours: '', ev: '影片裡沒看到有人特別推薦', yt: '이월드 굿즈' }
+      { k: 'eat', lv: 1, stay: 8, ko: '회오리감자', zh: '龍捲風馬鈴薯', z: ['adv', 'dyn'], at: '비어가든 푸드트럭 존（카멜백 雲霄飛車前）、어드벤처 푸드트럭 스낵존（범퍼카 碰碰車旁）、바이킹 푸드트럭 스낵존（大海盜船旁）', buy: '整顆馬鈴薯切成螺旋下鍋炸。雲霄飛車、碰碰車、海盜船旁的餐車都有賣', price: '₩4,000，50 cm 長版 ₩4,500（官網菜單）', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: 'YouTube 1 支', yt: '이월드 간식 회오리감자', kw: '點心 薯條 馬鈴薯 炸物' },
+      { k: 'eat', lv: 1, stay: 8, ko: '전구슬러시', zh: '燈泡冰沙', z: ['adv', 'mag'], unloc: 1, at: '固定位置沒有查到', buy: '燈泡形杯子會亮，喝完可帶走。官網菜單沒有這個名稱，現在還有沒有賣要到現場問', price: '', hours: '', ev: 'YouTube 1 支', yt: '이월드 전구슬러시', note: '官網上有賣冰沙的地方：어드벤처 푸드트럭 스낵존（碰碰車旁，샤인슬러시 ₩4,000）、비어가든 푸드트럭 존（카멜백 前）、매직월드스낵（魔法世界，쥬얼리슬러시）。先到這三處問。', kw: '冰沙 飲料 拍照' },
+      { k: 'gift', lv: 1, stay: 12, ko: '비비프렌즈스토어', zh: '小熊角色周邊店，E-World 紀念品', z: ['fan'], at: '판타지월드（幻想世界），틱톡샵、비비포포의샵、부의샵 三間都在這一區', buy: '비비프렌즈（E-World 的小熊角色）娃娃、髮箍、吊飾，園區限定', price: '', hours: '和園區開門、關門時間相同', op: EWP, ev: '官網紀念品店頁有列', yt: '이월드 굿즈', kw: '伴手禮 紀念品 娃娃 小熊 이월드 기념품샵 髮箍' },
+      { k: 'eat', lv: 4, stay: 30, ko: '닭강정', zh: '甜辣炸雞塊', z: ['adv'], at: '어드벤처 푸드트럭 스낵존（冒險世界，범퍼카 碰碰車旁）', buy: '씨앗닭강정（撒堅果的甜辣炸雞塊），旁邊還有타꼬야끼（章魚燒）', price: '₩5,000（官網菜單）', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 炸雞 章魚燒 不辣' },
+      { k: 'eat', lv: 4, stay: 30, ko: '구슬아이스크림', zh: '珠珠冰淇淋', z: ['adv'], at: '비어가든 푸드트럭 존（冒險世界，카멜백 雲霄飛車前的 Ice Cream 餐車）', buy: '一顆一顆的珠珠冰淇淋（Minimelts）', price: '₩4,000（官網菜單）', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 冰淇淋 甜點' },
+      { k: 'eat', lv: 4, stay: 30, ko: '비어가든 푸드트럭 존', zh: '카멜백 前的餐車區', z: ['adv'], at: '어드벤처월드（冒險世界），카멜백（駱駝背雲霄飛車）前', buy: '회오리감자（龍捲風馬鈴薯）、구슬아이스크림（珠珠冰淇淋）、슬러시（冰沙）', price: '約 ₩4,000 起', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 餐車 冰沙 冰淇淋 薯條' },
+      { k: 'eat', lv: 4, stay: 30, ko: '어드벤처 푸드트럭 스낵존', zh: '碰碰車旁的餐車區', z: ['adv'], at: '어드벤처월드（冒險世界），범퍼카（碰碰車）旁', buy: '타꼬야끼（章魚燒）6 顆、닭강정（甜辣炸雞塊）、50 cm 회오리감자（龍捲風馬鈴薯）、샤인슬러시（冰沙）', price: '₩4,000–5,000', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 餐車 章魚燒 炸雞 冰沙' },
+      { k: 'eat', lv: 4, stay: 30, ko: '더 차이나', zh: 'The China 中式', z: ['adv'], at: '어드벤처월드（冒險世界）', buy: '짜장면（炸醬麵）等韓式中華料理', price: '', hours: '平日 11:00–19:00，週末 11:00–21:00', op: { d: '11:00-19:00', 0: '11:00-21:00', 6: '11:00-21:00' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 炸醬麵 中式' },
+      { k: 'eat', lv: 4, stay: 30, ko: '맘스터치', zh: 'Mom’s Touch 漢堡', z: ['adv'], at: '어드벤처월드（冒險世界）', buy: '싸이버거（雞腿排漢堡），韓國連鎖速食', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 漢堡 炸雞 速食' },
+      { k: 'eat', lv: 4, stay: 30, ko: '와플대학', zh: '鬆餅大學', z: ['adv'], at: '어드벤처월드（冒險世界）', buy: '와플（夾奶油的鬆餅）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 鬆餅 甜點' },
+      { k: 'eat', lv: 4, stay: 30, ko: '명랑핫도그', zh: '明朗熱狗，韓式炸熱狗', z: ['adv'], at: '어드벤처월드（冒險世界）', buy: '핫도그（韓式起司炸熱狗）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 熱狗 起司' },
+      { k: 'eat', lv: 4, stay: 30, ko: '몽테이너', zh: '蒙泰納', z: ['adv'], at: '어드벤처월드（冒險世界）', buy: '賣什麼沒有查到，路過再看', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '餐廳' },
+      { k: 'eat', lv: 4, stay: 30, ko: '한솥도시락', zh: '韓率便當', z: ['dyn'], at: '다이나믹월드（動感世界）', buy: '도시락（熱便當），連鎖便當店，最快又便宜', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 便當 不辣' },
+      { k: 'eat', lv: 4, stay: 30, ko: '프랭크버거', zh: 'Frank 漢堡', z: ['dyn'], at: '다이나믹월드（動感世界）', buy: '버거（漢堡）、薯條', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 漢堡 薯條 速食' },
+      { k: 'eat', lv: 4, stay: 30, ko: '스테프핫도그', zh: 'Steff 熱狗', z: ['dyn'], at: '다이나믹월드（動感世界）', buy: '핫도그（熱狗麵包）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 熱狗' },
+      { k: 'eat', lv: 4, stay: 30, ko: '앤티앤스프레즐', zh: 'Auntie Anne’s 椒鹽捲餅', z: ['dyn'], at: '다이나믹월드（動感世界）', buy: '프레즐（椒鹽捲餅）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 麵包' },
+      { k: 'eat', lv: 4, stay: 30, ko: '스트릿츄러스', zh: '街頭吉拿棒', z: ['dyn'], at: '다이나믹월드（動感世界）', buy: '츄러스（吉拿棒）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 甜點 吉拿棒' },
+      { k: 'eat', lv: 4, stay: 30, ko: '바이킹 푸드트럭 스낵존', zh: '海盜船旁的餐車區', z: ['dyn'], at: '다이나믹월드（動感世界），바이킹（大海盜船）旁', buy: '회오리감자（龍捲風馬鈴薯）等小吃', price: '約 ₩4,000 起', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 餐車 薯條' },
+      { k: 'eat', lv: 4, stay: 30, ko: '읍천리382', zh: '邑川里 382，咖啡和飲料', z: ['mag'], at: '매직월드（魔法世界）', buy: '커피（咖啡）和懷舊口味飲料', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '咖啡 飲料' },
+      { k: 'eat', lv: 4, stay: 30, ko: '네네치킨', zh: 'NeNe 炸雞', z: ['mag'], at: '매직월드（魔法世界）', buy: '치킨（韓式炸雞）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 炸雞', note: '官網還列著，但 Google 地圖標永久停業，到現場看有沒有開。' },
+      { k: 'eat', lv: 4, stay: 30, ko: '매직월드스낵', zh: '魔法世界小吃', z: ['mag'], at: '매직월드（魔法世界），안데르센하우스（安徒生之家）前', buy: '쥬얼리슬러시（冰沙）和小吃', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 冰沙' },
+      { k: 'eat', lv: 4, stay: 30, ko: '카니발푸드페어', zh: '嘉年華美食區', z: ['mag'], at: '매직월드（魔法世界）', buy: '好幾樣小吃在同一區', price: '', hours: '平日 12:00–19:00，週末 12:00–20:00', op: { d: '12:00-19:00', 0: '12:00-20:00', 6: '12:00-20:00' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 小吃' },
+      { k: 'eat', lv: 4, stay: 30, ko: '뉴욕핫도그앤커피', zh: '紐約熱狗咖啡', z: ['mag'], at: '매직월드（魔法世界）', buy: '핫도그（熱狗）、커피（咖啡）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 熱狗 咖啡' },
+      { k: 'eat', lv: 4, stay: 30, ko: '이월드 닭꼬치', zh: 'E-World 雞肉串', z: ['mag'], at: '매직월드（魔法世界）', buy: '닭꼬치（雞肉串）', price: '', hours: '官網寫只有週末開', op: '10:30-21:30', off: [1, 2, 3, 4, 5], ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '點心 雞肉串', note: '國定假日有沒有開沒有查到。' },
+      { k: 'eat', lv: 4, stay: 30, ko: '피자몰', zh: 'Pizza Mall 披薩', z: ['fan'], at: '판타지월드（幻想世界）', buy: '피자（披薩），坐下來吃', price: '', hours: '平日 10:00–19:00，週末 10:00–21:00', op: { d: '10:00-19:00', 0: '10:00-21:00', 6: '10:00-21:00' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 披薩 不辣' },
+      { k: 'eat', lv: 4, stay: 30, ko: '카페비비＆뺑드프랑스', zh: 'Café Bibi 咖啡和麵包', z: ['fan'], at: '판타지월드（幻想世界）', buy: '커피（咖啡）、빵（麵包）', price: '', hours: '12:00–19:00，週一、週二公休', op: '12:00-19:00', off: [1, 2], ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '咖啡 麵包 甜點' },
+      { k: 'eat', lv: 4, stay: 30, ko: '할리스커피', zh: 'Hollys 咖啡', z: ['fan'], at: '판타지월드（幻想世界）', buy: '커피（咖啡）、케이크（蛋糕），可以坐著休息', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '咖啡 蛋糕 飲料' },
+      { k: 'eat', lv: 4, stay: 30, ko: '나뚜루', zh: 'Natuur 冰淇淋', z: ['fan'], at: '판타지월드（幻想世界）', buy: '아이스크림（冰淇淋）', price: '', hours: '開園 30 分後到關園前 30 分', op: EWH, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '冰淇淋 甜點' },
+      { k: 'eat', lv: 4, stay: 30, ko: 'CU 이월드점', zh: 'CU 便利商店', z: ['fan'], at: '판타지월드（幻想世界）', buy: '水、飯糰、暖暖包，園內唯一查到的超商', price: '', hours: '10:00–22:00', op: '10:00-22:00', ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '超商 便利商店 水 飯糰 暖暖包' },
+      { k: 'eat', lv: 4, stay: 30, ko: '리미니가든', zh: '里米尼花園，沙拉、披薩、義大利麵', z: ['tower'], at: '83타워（83 塔）4F', buy: '파스타（義大利麵）、피자（披薩）', price: '', hours: '平日 12:00–21:00，週末 11:00–21:00', op: { d: '12:00-21:00', 0: '11:00-21:00', 6: '11:00-21:00' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 正餐 餐廳 義大利麵 披薩 不辣' },
+      { k: 'eat', lv: 4, stay: 30, ko: '공차', zh: '貢茶', z: ['tower'], at: '83타워（83 塔）4F', buy: '버블티（珍珠奶茶）', price: '', hours: '平日 10:30–21:00，週末 10:00–22:00', op: { d: '10:30-21:00', 0: '10:00-22:00', 6: '10:00-22:00' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '飲料 珍珠奶茶' },
+      { k: 'eat', lv: 4, stay: 30, ko: '뉴욕뉴욕 바이 켄싱턴', zh: '紐約紐約 by 肯辛頓，牛排、早午餐', z: ['tower'], at: '83타워（83 塔）78F', buy: '스테이크（牛排）、브런치（早午餐），看得到夜景', price: '', hours: '12:00–22:00', op: '12:00-22:00', ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '午餐 晚餐 正餐 餐廳 牛排 夜景', note: '官網請先預約。' },
+      { k: 'eat', lv: 4, stay: 30, ko: '83타워 카페', zh: '83 塔咖啡', z: ['tower'], at: '83타워（83 塔），樓層沒有查到', buy: '커피（咖啡）', price: '', hours: '平日 12:00–20:30，週末 11:00–20:30', op: { d: '12:00-20:30', 0: '11:00-20:30', 6: '11:00-20:30' }, ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '咖啡' },
+      { k: 'eat', lv: 4, stay: 30, ko: '카페루고', zh: 'Café Lugo 咖啡', z: ['tower'], at: '83타워（83 塔），地圖上標在 4F', buy: '커피（咖啡）', price: '', hours: '12:00–20:00，週一、週二公休', op: '12:00-20:00', off: [1, 2], ev: '官網餐飲頁有列', yt: '이월드 먹거리', kw: '咖啡' },
+      { k: 'gift', lv: 4, stay: 12, ko: '매직월드 기프트샵', zh: '魔法世界紀念品店', z: ['mag'], at: '매직월드（魔法世界）', buy: '玩具、髮箍和小禮物，旁邊的스위티존（Sweet Zone）賣糖果', price: '', hours: '和園區開門、關門時間相同', op: EWP, ev: '官網紀念品店頁有列', yt: '이월드 굿즈', kw: '伴手禮 紀念品 玩具 糖果' },
+      { k: 'gift', lv: 4, stay: 12, ko: '83타워 기념품샵', zh: '83 塔紀念品店和糖果店', z: ['tower'], at: '83타워（83 塔）', buy: '83 塔主題紀念品；另外有캔디룸（糖果店）', price: '', hours: '和展望台相同，平日 11:00–21:00，週末 11:00–22:00', op: { d: '11:00-21:00', 0: '11:00-22:00', 6: '11:00-22:00' }, ev: '官網紀念品店頁有列', yt: '83타워 기념품', kw: '伴手禮 紀念品 糖果' }
     ],
-    un: ['83 塔 3 樓的푸드폴리탄（美食街）在 Google 地圖標暫停營業，新聞說同一層改成스타셰프 키친，官網還沒更新。', '小吃車的位置和價格，官網查不到，以現場為準。', '點心走回正門一律用最遠的 14 分計算，實際通常更短。'] },
+    un: ['83 塔 3 樓的푸드폴리탄（美食街）在 Google 地圖標暫停營業，新聞說同一層改成스타셰프 키친，官網還沒更新。', '園內餐廳只查得到在哪一區，地圖畫的是那一區的大概位置，不是店門口。', '전구슬러시（燈泡冰沙）官網菜單沒有列，固定位置沒有查到。', '走回正門的時間是從那一區的中心估算。'] },
   { id: 'dongseong', d: 2, ko: '동성로', zh: '東城路', sub: '玉米麵包、小物店', tag: '동성로',
     meets: [{ zh: '東城路北端（預估的下車處）', lat: 35.8729707, lon: 128.5958276 }],
     how: '先去北邊離集合點近的 신기루잡화점（蜃氣樓雜貨店），其他小物店集中在 동성로5길（東城路5街）。往南逛過去，最後到三松麵包帶點心，再走回集合點。',
     top: [
-      ['삼송빵집 통옥수수빵（三松麵包店的玉米麵包）', 'YouTube 至少 5 支，大邱點心最多人推', 1],
-      ['신기루잡화점（蜃氣樓雜貨店）', 'IG 小物店最多人推：3 篇，大邱磁鐵和地鐵鑰匙圈', 1],
-      ['피에스베이커리 소라빵（螺旋麵包）', 'IG 9184 讚，留言有人嫌貴', 0],
-      ['태산만두（泰山餃子）', 'IG 正餐整理文留言最多人點名', 1],
-      ['잇츠 IT’S（小物店）', 'YouTube 2 支、IG 1289 讚的整理文有列', 0]
+      ['삼송빵집 통옥수수빵（三松麵包店的玉米麵包）', 'YouTube 至少 5 支，大邱點心最多人推', 1, '삼송빵집 본점'],
+      ['신기루잡화점（蜃氣樓雜貨店）', 'IG 小物店最多人推：3 篇，大邱磁鐵和地鐵鑰匙圈', 1, '신기루잡화점'],
+      ['피에스베이커리 소라빵（螺旋麵包）', 'IG 9184 讚，留言有人嫌貴', 0, '피에스베이커리'],
+      ['태산만두（泰山餃子）', 'IG 正餐整理文留言最多人點名', 1, '태산만두'],
+      ['잇츠 IT’S（小物店）', 'YouTube 2 支、IG 1289 讚的整理文有列', 0, '잇츠 IT’S']
     ],
     stops: [
       { k: 'gift', lv: 2, stay: 20, ko: '신기루잡화점', zh: '蜃氣樓雜貨店，韓屋裡的懷舊小物', lat: 35.8729, lon: 128.5925, addr: '대구 중구 서성로14길 92', buy: '대구（大邱）路牌磁鐵、地鐵站名鑰匙圈，還有 Hello Kitty、三麗鷗、Monchhichi 娃娃', price: '', hours: '11:00–21:00', ev: 'IG 最多人推的大邱小物店：3 篇（1 萬讚、1289 讚、1017 讚）', yt: '신기루잡화점 대구', kw: '伴手禮 紀念品 磁鐵 鑰匙圈 娃娃 凱蒂貓 三麗鷗' },
@@ -1705,8 +1747,8 @@ var FREE = [
       { k: 'eat', meal: 1, lv: 4, stay: 45, ko: '태산만두', zh: '泰山餃子，老字號', lat: 35.8668, lon: 128.5942, addr: '대구 중구 달구벌대로 2109-32', buy: '군만두（煎餃）、비빔만두（拌菜煎餃，會辣）', price: '₩10,000 以內', hours: '11:00–21:00，週一公休', off: [1], ev: 'IG 1458 讚的東城路美食整理文，留言最多人點名', yt: '태산만두 대구', kw: '晚餐 正餐 餐廳 餃子 水餃' },
       { k: 'eat', lv: 1, stay: 10, ko: '삼송빵집 본점', kw: '玉米麵包 麵包 三松 伴手禮', zh: '三松麵包店 本店', lat: 35.8683791, lon: 128.593532, addr: '대구 중구 중앙대로 397', buy: '통옥수수빵（整顆玉米粒的麵包）', price: '', hours: '08:00–22:00', ev: 'YouTube 至少 5 支、IG', yt: '삼송빵집 통옥수수빵' },
       { k: 'beauty', lv: 4, stay: 30, ko: '올리브영 대구 타운', zh: 'Olive Young 大邱 Town，3 層樓', lat: 35.86766, lon: 128.5964, addr: '대구 중구 동성로5길 33', buy: '美妝的備案：如果南浦洞那天時間不夠，就在這裡買', price: '', hours: '10:30–22:30', ev: '採買用，不是影片推薦', yt: '올리브영 추천템', beauty: 1 },
-      { k: 'eat', lv: 4, stay: 10, ko: '근대골목단팥빵 본점', zh: '近代胡同紅豆麵包', addr: '대구 중구 남성로 7-1', buy: '크림단팥빵（奶油紅豆麵包）。在近代胡同那一側，逛那邊時順手買比較近', price: '크림단팥빵 ₩3,800', hours: '09:00–21:00', ev: '大邱代表點心，影片沒特別統計', yt: '근대골목단팥빵 본점', kw: '紅豆 麵包 伴手禮' },
-      { k: 'gift', lv: 4, stay: 15, ko: '소솜', zh: '小物店', addr: '대구 중구 동성로1길 29-9', buy: '文具、角色小物', price: '', hours: '12:00–21:00', ev: 'Threads 有人推薦', yt: '소솜 대구 소품샵', kw: '文具 貼紙 鑰匙圈' },
+      { k: 'eat', lv: 4, stay: 10, ko: '근대골목단팥빵 본점', zh: '近代胡同紅豆麵包', lat: 35.86903, lon: 128.58823, addr: '대구 중구 남성로 7-1', buy: '크림단팥빵（奶油紅豆麵包）。在近代胡同那一側，逛那邊時順手買比較近', price: '크림단팥빵 ₩3,800', hours: '09:00–21:00', ev: '大邱代表點心，影片沒特別統計', yt: '근대골목단팥빵 본점', kw: '紅豆 麵包 伴手禮' },
+      { k: 'gift', lv: 4, stay: 15, ko: '소솜', zh: '小物店', lat: 35.86706, lon: 128.5951, addr: '대구 중구 동성로1길 29-9', buy: '文具、角色小物', price: '', hours: '12:00–21:00', ev: 'Threads 有人推薦', yt: '소솜 대구 소품샵', kw: '文具 貼紙 鑰匙圈' },
       { k: 'eat', meal: 1, lv: 4, stay: 60, ko: '거송갈비찜 본점', zh: '巨松燉排骨', lat: 35.86739, lon: 128.59091, addr: '대구 중구 남성로 40', buy: '갈비찜（鐵鍋燉排骨），預設會辣，最後拿來炒飯', price: '一人約 ₩10,000–20,000', hours: '11:00–21:00', ev: 'IG 2093 讚，好幾支大邱影片都有去', yt: '거송갈비찜 본점', kw: '晚餐 正餐 餐廳 排骨 燉排骨 辣', note: '不收訂位，假日下午要排隊。離近代胡同比較近。' },
       { k: 'eat', meal: 1, lv: 4, stay: 40, ko: '국일따로국밥', zh: '大邱牛肉湯飯老店，24 小時', lat: 35.87106, lon: 128.59322, addr: '대구 중구 국채보상로 571', buy: '따로국밥（牛肉湯和白飯分開上），微辣', price: '₩10,000–20,000', hours: '24 小時', op: '24', ev: 'IG 大邱必吃清單有列，Google 3.9 分', yt: '국일따로국밥', kw: '晚餐 正餐 餐廳 牛肉湯 湯飯 宵夜 早餐' },
       { k: 'eat', meal: 1, lv: 4, stay: 40, ko: '군위식당', zh: '軍威食堂，豬肉湯飯', lat: 35.87211, lon: 128.59322, addr: '대구 중구 경상감영길 101', buy: '돼지국밥（豬肉湯飯）、순대국밥（米血腸湯飯）', price: '₩10,000–20,000', hours: '09:00–21:00，週三公休', off: [3], ev: 'IG 18 讚，Google 4.3 分', yt: '군위식당', kw: '晚餐 正餐 餐廳 豬肉湯飯 湯 早餐' }
@@ -1716,9 +1758,9 @@ var FREE = [
     meets: [{ zh: '尾浦站', lat: 35.1581707, lon: 129.1728278 }],
     how: '行程會到尾浦搭海岸列車，手冊沒有寫這裡有自由時間。空檔不長的話，只買車站旁邊的冰淇淋麻糬。',
     top: [
-      ['해운대전통시장（海雲台傳統市場）', 'IG 5.1 萬讚，小吃街，離尾浦站 1 公里左右', 0],
-      ['호랑이젤라떡（老虎冰淇淋麻糬）', 'IG 4.9 萬讚，走路到尾浦站幾分鐘', 1],
-      ['자연도소금빵（自然島鹽麵包）', 'IG 6211 讚的整理文有列，留言兩極', 0]
+      ['해운대전통시장（海雲台傳統市場）', 'IG 5.1 萬讚，小吃街，離尾浦站 1 公里左右', 0, '해운대전통시장'],
+      ['호랑이젤라떡（老虎冰淇淋麻糬）', 'IG 4.9 萬讚，走路到尾浦站幾分鐘', 1, '호랑이젤라떡 부산해운대본점'],
+      ['자연도소금빵（自然島鹽麵包）', 'IG 6211 讚的整理文有列，留言兩極', 0, '자연도소금빵 해운대']
     ],
     stops: [
       { k: 'eat', lv: 1, stay: 10, ko: '호랑이젤라떡 부산해운대본점', zh: '老虎冰淇淋麻糬', lat: 35.15861, lon: 129.17098, addr: '부산 해운대구 달맞이길62번길 38', buy: '젤라떡（麻糬包義式冰淇淋），餅乾、開心果、海鹽牛奶口味', price: '', hours: '12:00–16:00、17:30–21:30', op: '12:00-16:00,17:30-21:30', ev: 'IG 4.9 萬讚', yt: '호랑이젤라떡 부산해운대본점', kw: '麻糬 冰淇淋 甜點 點心 餅乾', note: '下午 16:00–17:30 休息。' },
@@ -1735,8 +1777,8 @@ var FREE = [
     meets: [{ zh: '下車處', lat: 35.192307, lon: 129.2125516 }],
     how: '這裡的影片多半在講品牌折扣，很少講吃的。要買零食伴手禮，去同一塊園區的樂天超市最划算。',
     top: [
-      ['롯데마트（樂天超市）零食', '樂天超市必買影片，18 萬次觀看，講的是整個連鎖，不是這一家', 1],
-      ['品牌折扣', '看過的 4 支影片，重點都在精品和服飾', 0]
+      ['롯데마트（樂天超市）零食', '樂天超市必買影片，18 萬次觀看，講的是整個連鎖，不是這一家', 1, '롯데마트 동부산점'],
+      ['品牌折扣', '看過的 4 支影片，重點都在精品和服飾', 0, '롯데프리미엄아울렛 동부산점']
     ],
     stops: [
       { k: 'gift', lv: 1, stay: 35, ko: '롯데마트 동부산점', kw: '零食 餅乾 泡麵 超市 伴手禮 退稅', zh: '樂天超市', back: 10, leg: 10, addr: '부산 기장군 기장읍 기장해안로 147', buy: '餅乾糖果、洋芋片、泡麵、飲料、柿餅，可多包分送', price: '', hours: '10:00–22:00', ev: 'YouTube 1 支（18 萬次觀看）', note: '結帳前先問退稅，帶護照。', yt: '롯데마트 필수 구매 한국 과자' },
@@ -1752,12 +1794,12 @@ var FREE = [
     meets: [{ zh: 'BIFF 廣場', lat: 35.0987648, lon: 129.0289801 }],
     how: '先往東買釜山紀念品，再往西北去富平罐頭市場吃，最後回廣場旁吃糖餅，集合前邊等邊吃。',
     top: [
-      ['씨앗호떡（堅果黑糖餅）', 'YouTube 至少 8 支、IG 必吃清單有列，南浦洞最多人推', 1],
-      ['파니스안젤리쿠스 생크림스틱（鮮奶油麵包條）', 'IG 3.2 萬讚', 1],
-      ['신창동커피（草莓蛋糕、水果三明治）', 'IG 3 篇，其中一篇是合作文', 0],
-      ['이가네떡볶이（李家辣炒年糕）', 'YouTube 2 支', 0],
-      ['비빔당면（拌粉條）', 'YouTube 2 支、IG 整理文有列', 0],
-      ['부산 브랜드숍 BIG SHOP（釜山品牌店）', '釜山觀光官網推薦，IG 和 YouTube 沒看到', 1]
+      ['씨앗호떡（堅果黑糖餅）', 'YouTube 至少 8 支、IG 必吃清單有列，南浦洞最多人推', 1, '승기씨앗호떡'],
+      ['파니스안젤리쿠스 생크림스틱（鮮奶油麵包條）', 'IG 3.2 萬讚', 1, '파니스안젤리쿠스'],
+      ['신창동커피（草莓蛋糕、水果三明治）', 'IG 3 篇，其中一篇是合作文', 0, '신창동커피'],
+      ['이가네떡볶이（李家辣炒年糕）', 'YouTube 2 支', 0, '부평깡통시장・이가네떡볶이'],
+      ['비빔당면（拌粉條）', 'YouTube 2 支、IG 整理文有列', 0, '원조비빔당면'],
+      ['부산 브랜드숍 BIG SHOP（釜山品牌店）', '釜山觀光官網推薦，IG 和 YouTube 沒看到', 1, '부산 브랜드숍 BIG SHOP']
     ],
     stops: [
       { k: 'hat', lv: 3, stay: 20, ko: '남포지하상가', zh: '南浦洞地下街', lat: 35.0983, lon: 129.0306, kw: '圍巾 襪子 配件 衣服 針織帽', addr: '부산 남포지하쇼핑센터', buy: '帽子、圍巾、配件，小店一間接一間', price: '', hours: '10:00–20:00，比其他店早關，先來這裡', ev: '採買用，不是影片推薦', yt: '남포지하상가' },
@@ -1772,9 +1814,9 @@ var FREE = [
       { k: 'beauty', lv: 3, stay: 30, ko: '올리브영 남포 타운', zh: 'Olive Young 南浦 Town，首都圈以外最大', lat: 35.0982, lon: 129.0292, beauty: 1, addr: '부산 중구 비프광장로 40', floors: ['1 樓：各類人氣商品，趕時間只逛這層', '2 樓：彩妝、香氛', '3 樓：洗護髮、身體用品、零食', '4 樓：保養、面膜，有諮詢人員'], buy: '美妝主場，4 層樓約 900 坪，有會中文的店員', price: '', hours: '10:00–22:30，最晚關，放後面', ev: '採買用，不是影片推薦', note: '單筆滿 ₩15,000 可問現場退稅，帶護照。', yt: '올리브영 추천템' },
       { k: 'eat', lv: 1, stay: 10, ko: '승기씨앗호떡', kw: '糖餅 黑糖餅 點心', zh: '堅果黑糖餅', lat: 35.0987, lon: 129.0290, addr: '부산 중구 남포동3가 15', buy: '剛起鍋很燙，糖漿會流，先吹涼', price: '₩2,000–3,000，帶現金', hours: '11:00–22:00', ev: 'YouTube 至少 8 支、IG 台灣人必吃清單有列（씨앗호떡 整體）', note: '旁邊的 아저씨씨앗호떡 也有名，哪攤排得短就買哪攤。', yt: '남포동 씨앗호떡' },
       { k: 'eat', lv: 4, stay: 45, meal: 1, op: '10:30-15:45,16:15-20:00', ko: '18번완당', zh: '18 號餛飩', lat: 35.09885, lon: 129.0287, addr: '부산 중구 비프광장로 31', buy: '坐下來吃的正餐，清湯餛飩不辣', price: '₩6,000–16,000', hours: '週末 10:30–15:45、16:15–20:00', ev: 'YouTube 有人推、IG 3377 讚的整理文有列', yt: '18번완당 남포동', kw: '晚餐 正餐 餐廳 不辣 湯' },
-      { k: 'eat', lv: 4, stay: 40, meal: 1, ko: '할매가야밀면', zh: '奶奶伽倻小麥冷麵', addr: '부산 중구 광복로 56-14', buy: '釜山名物밀면（小麥冷麵）', price: '₩6,000–9,000', hours: '10:15–21:30', ev: 'YouTube 有人推', yt: '할매가야밀면 남포동', kw: '晚餐 正餐 冷麵 餐廳' },
-      { k: 'eat', lv: 4, stay: 60, meal: 1, off: [0], ko: '이재모피자 본점', zh: '李在模披薩 本店', addr: '부산 중구 광복중앙로 31', buy: '影片有人推，但週日公休', price: '₩9,000–36,000', hours: '週日公休', ev: 'YouTube 有人推', yt: '이재모피자 본점', kw: '披薩 晚餐 餐廳' },
-      { k: 'hat', lv: 4, stay: 15, ko: '남포모자', zh: '南浦帽子（帽子專門店）', addr: '부산 중구 남포동3가 12-1', buy: '地下街沒看到喜歡的再去', price: '', hours: '', ev: '採買用，不是影片推薦', yt: '챙 보닛햇 겨울' },
+      { k: 'eat', lv: 4, stay: 40, meal: 1, ko: '할매가야밀면', zh: '奶奶伽倻小麥冷麵', lat: 35.09896, lon: 129.03122, addr: '부산 중구 광복로 56-14', buy: '釜山名物밀면（小麥冷麵）', price: '₩6,000–9,000', hours: '10:15–21:30', ev: 'YouTube 有人推', yt: '할매가야밀면 남포동', kw: '晚餐 正餐 冷麵 餐廳' },
+      { k: 'eat', lv: 4, stay: 60, meal: 1, off: [0], ko: '이재모피자 본점', zh: '李在模披薩 本店', lat: 35.1021, lon: 129.0307, addr: '부산 중구 광복중앙로 31', buy: '影片有人推，但週日公休', price: '₩9,000–36,000', hours: '週日公休', ev: 'YouTube 有人推', yt: '이재모피자 본점', kw: '披薩 晚餐 餐廳' },
+      { k: 'hat', lv: 4, stay: 15, ko: '남포모자', zh: '南浦帽子（帽子專門店）', lat: 35.0988, lon: 129.0306, addr: '부산 중구 남포동3가 12-1', buy: '地下街沒看到喜歡的再去', price: '', hours: '', ev: '採買用，不是影片推薦', yt: '챙 보닛햇 겨울' },
       { k: 'hat', lv: 4, stay: 20, off: [0], op: '09:00-18:00', ko: '국제시장', zh: '國際市場', lat: 35.1011643, lon: 129.0281945, addr: '부산 중구 국제시장2길 55', buy: '便宜的針織帽、圍巾、襪子和雜貨', price: '以現場為準', hours: 'Google 寫週一到週六 09:00–18:00，週日多半不開', ev: '採買用，不是影片推薦', yt: '부산 국제시장', kw: '雜貨 圍巾 襪子 市場 針織帽' },
       { k: 'eat', meal: 1, lv: 4, stay: 70, ko: '미친막창 본점', zh: '烤肥腸，送拉麵和紅豆冰', lat: 35.09943, lon: 129.0269, addr: '부산 중구 광복로 16-2', buy: '막창（烤豬腸）、삼겹살（五花肉）。拉麵和紅豆冰無限供應是影片說的', price: '一人約 ₩20,000–30,000', hours: '14:00–02:00', ev: 'IG 2185 讚，Google 4.7 分', yt: '미친막창 본점', kw: '晚餐 正餐 餐廳 烤肉 肥腸 大腸 宵夜' },
       { k: 'eat', meal: 1, lv: 4, stay: 40, ko: '1969부원동칼국수 남포본점', zh: '1969 富原洞刀削麵', lat: 35.09794, lon: 129.03319, addr: '부산 중구 구덕로22번길 3', buy: '굴칼국수（牡蠣刀削麵，冬天才有）、비빔국수（拌麵，會辣）', price: '₩10,000 左右', hours: '10:50–19:30', ev: 'IG 1606 讚，Google 4.5 分', yt: '1969부원동칼국수 남포본점', kw: '晚餐 正餐 餐廳 麵 湯 牡蠣 不辣', note: '影片說是米其林必比登推薦，沒有另外查證。晚上 19:30 就關，要早點去。' },
@@ -1784,7 +1826,8 @@ var FREE = [
       { k: 'eat', lv: 4, stay: 10, ko: '밀곳', zh: 'Milgot 麵包店，艾草糯米糕', lat: 35.10173, lon: 129.02574, addr: '부산 중구 부평1길 49', buy: '머쑥머쑥（艾草糯米糕，₩6,000）、크림빵（鮮奶油麵包）', price: '₩10,000 以內', hours: '10:00–21:00', ev: 'IG 2830 讚，Google 4.3 分', yt: '밀곳', kw: '麵包 甜點 點心 艾草 麻糬' },
       { k: 'eat', meal: 1, lv: 4, stay: 40, ko: '남포동 대가돼지국밥', zh: '豬肉湯飯，24 小時', lat: 35.09846, lon: 129.03014, addr: '부산 중구 구덕로 52', buy: '돼지국밥（豬肉湯飯），不辣，有中文菜單', price: '₩10,000–20,000', hours: '24 小時', op: '24', ev: 'IG 99 讚，Google 4.7 分', yt: '남포동 대가돼지국밥', kw: '晚餐 正餐 餐廳 豬肉湯飯 湯 不辣 宵夜 早餐' },
       { k: 'eat', meal: 1, lv: 4, stay: 80, ko: '일신명품한우', zh: '韓牛，一樓選肉、二樓烤', lat: 35.10193, lon: 129.0256, addr: '부산 중구 중구로43번길 42', buy: '1++ 등급 한우（最高等級韓牛）', price: '一人約 ₩40,000–70,000', hours: '11:00–15:00、16:00–21:30，週日公休', op: '11:00-15:00,16:00-21:30', off: [0], ev: 'IG 3944 讚，Google 4.8 分', yt: '일신명품한우', kw: '晚餐 正餐 餐廳 烤肉 韓牛 牛肉' },
-      { k: 'eat', meal: 1, lv: 4, stay: 60, nofit: 1, ko: '어머니간장게장', zh: '醬油蟹，在中央站旁', lat: 35.10349, lon: 129.03506, addr: '부산 중구 대청로137번길 8-2', buy: '간장게장（生醃醬油蟹）配白飯，是生的', price: '一人約 ₩20,000–30,000', hours: '平日 11:30–20:00，週六到 15:00，週日公休', op: { d: '11:30-20:00', 6: '11:30-15:00' }, off: [0], ev: 'IG 93 讚，Google 4.7 分', yt: '어머니간장게장', kw: '晚餐 正餐 餐廳 螃蟹 生醃 海鮮' }
+      { k: 'eat', meal: 1, lv: 4, stay: 60, nofit: 1, ko: '어머니간장게장', zh: '醬油蟹，在中央站旁', lat: 35.10349, lon: 129.03506, addr: '부산 중구 대청로137번길 8-2', buy: '간장게장（生醃醬油蟹）配白飯，是生的', price: '一人約 ₩20,000–30,000', hours: '平日 11:30–20:00，週六到 15:00，週日公休', op: { d: '11:30-20:00', 6: '11:30-15:00' }, off: [0], ev: 'IG 93 讚，Google 4.7 分', yt: '어머니간장게장', kw: '晚餐 正餐 餐廳 螃蟹 生醃 海鮮' },
+      { k: 'gift', lv: 4, stay: 20, ko: '다이소 부산국제시장점', zh: '大創 國際市場店', lat: 35.09912, lon: 129.02776, exact: 1, addr: '부산 중구 중구로 13', buy: '貼紙、文具、髮飾、小包零食，一次買多份最省', price: '多在 ₩5,000 以內', hours: '10:00–22:00', ev: '實用型，不是影片推薦', yt: '한국 다이소 추천템', kw: 'daiso 大創 文具 貼紙 髮飾 零食 伴手禮' }
     ],
     un: ['국제시장（國際市場）Google 寫週一到週六營業，週日去可能多半沒開。', '남포모자（南浦帽子）的營業時間沒有查到。', '美妝現場退稅是部落格說法，結帳前先問。', '李家辣炒年糕的營業時間沒有查到。', '「거인통닭（巨人炸雞）」在 Google 地圖已標示永久歇業，沒有排進來。'] },
   { id: 'gupo', d: 0, hotel: 1, noplan: 1, rings: [200, 500, 1000], ko: '구포', zh: '飯店周邊', sub: '連鎖超市、超商、藥局', tag: '구포시장',
@@ -1829,11 +1872,11 @@ var FRP = [
   { k: 'gift', kind: '特產', ko: '곶감 / 감말랭이', zh: '柿餅、柿乾', note: '乾貨類，回台灣前再確認能不能帶', at: ['롯데마트 동부산점', '국제시장'], mart: 1, kw: '水果乾 伴手禮' },
   { k: 'gift', kind: '特產', ko: '홍삼스틱', zh: '紅蔘條', note: '超市常有買一送一', at: ['롯데마트 동부산점', '국제시장'], mart: 1, kw: '人蔘 高麗蔘 人參 保健 長輩 伴手禮' },
   { k: 'gift', kind: '小物', ko: '자석 / 키링', zh: '磁鐵、鑰匙圈', note: '每個城市各有自己的款式', at: ['배리삼릉공원', '신기루잡화점', '부산 브랜드숍 BIG SHOP', '미피스토어 경주'], kw: '紀念品 吊飾 冰箱貼 伴手禮' },
-  { k: 'gift', kind: '小物', ko: '문구 / 스티커', zh: '文具、貼紙', note: '大創最便宜，ARTBOX 款式多', at: ['다이소 대구동성로본점', '아트박스 대구동성로점', '아트박스 부산광복1호점', '천마문구완구백화점', '소솜', '다이소 부산덕천점'], kw: '筆 筆記本 手帳 紙膠帶 伴手禮' },
+  { k: 'gift', kind: '小物', ko: '문구 / 스티커', zh: '文具、貼紙', note: '大創最便宜，ARTBOX 款式多', at: ['다이소 대구동성로본점', '아트박스 대구동성로점', '아트박스 부산광복1호점', '천마문구완구백화점', '소솜', '다이소 부산국제시장점', '다이소 부산덕천점'], kw: '筆 筆記本 手帳 紙膠帶 伴手禮' },
   { k: 'gift', kind: '衣物', ko: '양말', zh: '襪子', note: '韓國製造型襪，一雙約 ₩1,000–2,000', at: ['국제시장', '남포지하상가', '다이소 대구동성로본점', '버터샵 동성로점'], kw: '造型襪 伴手禮' },
   { k: 'gift', kind: '衣物', ko: '패딩 / 운동화 / 가방', zh: '外套、球鞋、包包', note: 'Outlet 折扣，結帳選韓元，帶護照問退稅', at: ['롯데프리미엄아울렛 동부산점', '남포지하상가'], kw: '衣服 鞋子 羽絨衣 皮包 精品 品牌 nike 圍巾 手套 褲子 童裝 outlet 毛衣 內衣' },
   { k: 'gift', kind: '餐具', ko: '수저 세트 / 냄비', zh: '韓式扁筷湯匙、泡麵鍋', note: '國際市場和大創比較便宜', at: ['국제시장', '다이소 대구동성로본점', '롯데마트 동부산점'], kw: '筷子 湯匙 鍋子 碗 杯子 廚具 保溫瓶' },
-  { k: 'gift', kind: '應急', ko: '핫팩', zh: '暖暖包', note: '便利商店也有，大創最便宜', at: ['다이소 대구동성로본점', '롯데마트 동부산점', '다이소 부산덕천점'], mart: 1, kw: '保暖 手套 雨傘 口罩 濕紙巾 充電線 充電器 轉接頭 電池 돼지코' },
+  { k: 'gift', kind: '應急', ko: '핫팩', zh: '暖暖包', note: '便利商店也有，大創最便宜', at: ['다이소 대구동성로본점', '롯데마트 동부산점', '다이소 부산국제시장점', '다이소 부산덕천점'], mart: 1, kw: '保暖 手套 雨傘 口罩 濕紙巾 充電線 充電器 轉接頭 電池 돼지코' },
   { k: 'gift', kind: '應急', ko: '약국（타이레놀 / 감기약）', zh: '藥局（止痛藥、感冒藥）', note: '街上找「약」字招牌；便利商店也賣少量타이레놀（止痛退燒藥）。急病打 119', at: ['구포시장약국', '구포큰약국'], map: '약국', kw: '感冒 頭痛 發燒 腸胃藥 止瀉 暈車藥 ok繃 貼布 藥品 生病 醫院' },
   { k: 'beauty', kind: '精華', ko: '토리든 다이브인 세럼', zh: 'Torriden 玻尿酸精華', note: '榜單精華第一名', kw: '精華液 保濕 torriden' },
   { k: 'beauty', kind: '面膜', ko: '토리든 다이브인 마스크팩', zh: 'Torriden 玻尿酸面膜', note: '榜單面膜第一名', kw: '保濕 torriden 伴手禮' },
@@ -1864,14 +1907,14 @@ var FRX = [
   { k: 'spot', d: 3, ko: '청사포 다릿돌전망대', zh: '青沙浦踏石展望台', lat: 35.1638919, lon: 129.1961296, buy: '伸到海上的玻璃步道，旁邊有紅白燈塔', tip: '青沙浦以조개구이（烤貝）出名，要坐下來吃，趕行程時不建議。', kw: '海邊 燈塔 拍照 海鮮 烤貝' },
   { k: 'spot', d: 3, ko: '해동용궁사', zh: '海東龍宮寺', lat: 35.1884335, lon: 129.2229764, buy: '蓋在海邊岩石上的寺廟', tip: '參道兩旁有어묵（魚板串）、씨앗호떡（堅果糖餅）小攤，多半收現金。', kw: '寺廟 海邊 拍照 魚板 糖餅 小吃' },
   { k: 'spot', d: 4, ko: '감천문화마을', zh: '甘川文化村', lat: 35.0963371, lon: 129.0087897, buy: '彩色山城，和小王子拍照', tip: '小吃攤帶現金。奶油夾心餅乾 Busan Bada Sand 在村裡有分店。', kw: '彩繪村 小王子 拍照 小吃' },
-  { k: 'gift', d: 4, place: '甘川文化村', ko: '부산바다샌드 감천점（Busan Bada Sand - Hills）', zh: '釜山奶油夾心餅乾', addr: '부산 사하구 감내2로 127', buy: '奶油、起司、巧克力夾心餅乾禮盒，可以跟店員要保冷劑', price: '', hours: '', ev: 'IG 台灣人推薦（2484 讚），當伴手禮', yt: '부산바다샌드', kw: '伴手禮 禮盒 餅乾 夾心 甜點 紀念品', note: '甘川店的營業時間沒有查到。' },
+  { k: 'gift', d: 4, place: '甘川文化村', ko: '부산바다샌드 감천점（Busan Bada Sand - Hills）', zh: '釜山奶油夾心餅乾', lat: 35.09778, lon: 129.00846, addr: '부산 사하구 감내2로 127', buy: '奶油、起司、巧克力夾心餅乾禮盒，可以跟店員要保冷劑', price: '', hours: '', ev: 'IG 台灣人推薦（2484 讚），當伴手禮', yt: '부산바다샌드', kw: '伴手禮 禮盒 餅乾 夾心 甜點 紀念品', note: '甘川店的營業時間沒有查到。' },
   { k: 'spot', d: 4, ko: '부산근현대역사관', zh: '釜山近現代歷史館', lat: 35.1027497, lon: 129.0314784, buy: '老銀行改成的歷史館', tip: '離國際市場走路就到。', kw: '博物館 室內' },
   { k: 'spot', d: 4, ko: '용두산공원', zh: '龍頭山公園（釜山塔）', lat: 35.1004923, lon: 129.0326268, buy: '市中心的小山公園，有釜山塔', tip: '下山就是光復路，釜山官方紀念品店 BIG SHOP 在光復路東段。', kw: '釜山塔 夜景 公園 拍照' },
   { k: 'spot', d: 5, ko: '장림포구（부네치아）', zh: '長林浦口，釜山威尼斯', lat: 35.0793218, lon: 128.9509838, buy: '彩色小屋和漁船，拍照用', tip: '附近店少，想買的前一天先買好。', kw: '拍照 港口' },
   { k: 'spot', d: 5, ko: '영도 해녀촌（중리）', zh: '影島海女村', lat: 35.0693326, lon: 129.0669502, buy: '海女現撈海鮮配拉麵', tip: '多半只收現金。', kw: '海鮮 午餐 海女 生魚片 拉麵' },
   { k: 'spot', d: 5, ko: '김해가야테마파크', zh: '金海伽倻主題公園', lat: 35.2502808, lon: 128.8930789, buy: '伽倻古國主題園區', tip: '園區外面沒什麼店，伴手禮最後機會在機場。', kw: '主題公園 樂園' },
   { k: 'spot', d: 5, ko: '김해국제공항 국제선', zh: '金海國際機場', lat: 35.1723159, lon: 128.9458858, buy: '入境大廳有 24 小時 ATM；退稅也在這裡辦', tip: '出境安檢後的免稅店有가득샌드（厚夾心餅乾），海鹽焦糖是釜山限定。', kw: '免稅店 退稅 atm 換錢 機場' },
-  { k: 'gift', d: 5, place: '金海機場，出境安檢後的免稅店', ko: '가득샌드', zh: '厚夾心餅乾，釜山限定海鹽焦糖', buy: '10 mm 厚夾心：草莓、濟州橘子、海鹽焦糖（釜山限定）', price: '', hours: '', ev: 'IG 台灣人推薦（5631 讚）；留言多說好吃但貴、偏甜', yt: '가득샌드 김해공항', kw: '伴手禮 禮盒 餅乾 夾心 甜點 免稅', note: '有人留言說沒找到櫃位，出境後先問免稅店店員。登機前多留 10 分鐘。' },
+  { k: 'gift', d: 5, place: '金海機場，出境安檢後的免稅店', ko: '가득샌드', zh: '厚夾心餅乾，釜山限定海鹽焦糖', ap: [35.1723159, 128.9458858, 180, '機場出境安檢後的免稅店，櫃位沒有查到'], buy: '10 mm 厚夾心：草莓、濟州橘子、海鹽焦糖（釜山限定）', price: '', hours: '', ev: 'IG 台灣人推薦（5631 讚）；留言多說好吃但貴、偏甜', yt: '가득샌드 김해공항', kw: '伴手禮 禮盒 餅乾 夾心 甜點 免稅', note: '有人留言說沒找到櫃位，出境後先問免稅店店員。登機前多留 10 分鐘。' },
   { k: 'eat', ko: '해림이네', zh: '青沙浦烤貝', lat: 35.16256, lon: 129.19434, d: 3, place: '青沙浦', addr: '부산 해운대구 청사포로 159', buy: '조개구이（烤貝）、전복구이（烤鮑魚）、해물라면（海鮮泡麵）', price: '', hours: '10:00–03:00', ev: 'IG 釜山整理文有列，Google 4.6 分', yt: '해림이네', kw: '午餐 晚餐 正餐 餐廳 海鮮 烤貝 泡麵' },
   { k: 'eat', ko: '해운대31cm해물칼국수 송정본점', zh: '31cm 海鮮刀削麵，往龍宮寺的路上', lat: 35.1817, lon: 129.19998, d: 3, place: '松亭', addr: '부산 해운대구 송정동 158-2', buy: '해물칼국수（海鮮刀削麵）、해물파전（海鮮蔥餅）', price: '一人約 ₩10,000–20,000', hours: '11:00–21:00，週二公休', off: [2], ev: 'IG 6211 讚的釜山美食整理文，Google 4.3 分', yt: '해운대31cm해물칼국수 송정본점', kw: '午餐 晚餐 正餐 餐廳 麵 海鮮 不辣 蛤蜊' }
 ];
@@ -1887,14 +1930,14 @@ var FRST = {
 };
 var FR_BUF = 10;
 function frA() { return FREE.filter(function (a) { return a.id === P.frA; })[0] || FREE[0]; }
-function frM() {
-  var a = frA(), v = (P.frM || {})[a.id];
+function frM(x) {
+  var a = x || frA(), v = (P.frM || {})[a.id];
   if (v && v.lat) return v;
   return a.meets[+v || 0] || a.meets[0];
 }
 function frMin(p, q) { return mtSlow(p.lat, p.lon, q.lat, q.lon); }
-function frBack(s) { var a = frA(), m = frM(); return s.lat ? frMin(s, m) : s.back ? s.back + (m === a.meets[0] ? 0 : frMin(a.meets[0], m)) : 0; }
-function frList(a, lv) { var e = (P.frE || {})[a.id]; return a.noplan ? a.stops : a.stops.filter(function (s) { return s.lv <= lv || s.id === e; }); }
+function frBack(s) { var a = s.a || frA(), m = frM(a); return s.lat ? frMin(s, m) : s.back ? s.back + (m === a.meets[0] ? 0 : frMin(a.meets[0], m)) : 0; }
+function frList(a, lv) { var e = (P.frE || {})[a.id]; return a.hotel ? a.stops : a.noplan ? a.stops.filter(function (s) { return s.lv <= 3; }) : a.stops.filter(function (s) { return s.lv <= lv || s.id === e; }); }
 function frLeg(prev, s) {
   if (s.lat && prev.lat) return frMin(prev, s);
   if (prev === frM()) return frBack(s);
@@ -1907,8 +1950,8 @@ function frCalc(a, lv) {
   w += frBack(ls[ls.length - 1]);
   return { list: ls, walk: w, stay: st, total: w + st + FR_BUF };
 }
-function frT(off) {
-  var t = (P.frT || {})[frA().id]; if (!t) return '';
+function frT(off, id) {
+  var t = (P.frT || {})[id || frA().id]; if (!t) return '';
   var x = t.split(':'), m = (+x[0] * 60 + +x[1] - off + 1440) % 1440;
   return mtPad(Math.floor(m / 60)) + ':' + mtPad(m % 60);
 }
@@ -1950,7 +1993,14 @@ function frMap(a, ls) {
 }
 /* ---- 搜尋整趟行程、地圖標記、店家介紹 ---- */
 var FRALL = [];
-FREE.forEach(function (a) { a.stops.forEach(function (s, i) { s.id = a.id + i; s.a = a; s.d = a.d || 0; FRALL.push(s); }); });
+/* 樂園店家只查得到在哪一區：座標取那一區的代表點，地圖上畫圓圈表示「大概在這一帶」 */
+var FRZ = { gate: [35.85456, 128.56119, '정문（正門）', 70], adv: [35.84994, 128.56594, '어드벤처월드（冒險世界）', 90], dyn: [35.85131, 128.56606, '다이나믹월드（動感世界）', 80], tower: [35.85331, 128.56656, '83타워（83 塔）', 50], mag: [35.85269, 128.56381, '매직월드（魔法世界）', 70], fan: [35.8534, 128.56406, '판타지월드（幻想世界）', 60] };
+FREE.forEach(function (a) { a.stops.forEach(function (s, i) {
+  s.id = a.id + i; s.a = a; s.d = a.d || 0; FRALL.push(s);
+  if (s.z) { s.z = [].concat(s.z); s.back = Math.max.apply(0, s.z.map(function (z) { return frMin({ lat: FRZ[z][0], lon: FRZ[z][1] }, a.meets[0]); })); }
+}); });
+function frK(ko) { return FRALL.filter(function (s) { return s.ko === ko; })[0]; }
+EAT.markers.forEach(function (m) { FREE.forEach(function (a) { a.stops.forEach(function (x) { if (x.ko === m.ko) m.s = x; }); }); m.lat = m.s.lat; m.lon = m.s.lon; });
 FRX.forEach(function (s, i) { s.id = 'x' + i; s.a = null; FRALL.push(s); });
 function frWhere(s) { return s.a ? (s.a.id === 'lotte' ? '樂天 Outlet' : s.a.zh.split(' ')[0]) : s.place || s.zh.split('，')[0]; }
 function frNorm(t) { return String(t || '').toLowerCase().replace(/晒/g, '曬').replace(/[\s・（）()，、。&'’\-\/]/g, ''); }
@@ -1961,9 +2011,15 @@ FRP.forEach(function (x) {
 });
 FRALL.forEach(function (s) {
   var pr = FRP.filter(function (x) { return x.at2(s); });
-  s.hay = frNorm([s.ko, s.zh, s.buy, s.addr, s.note, s.kw, s.tip, s.place, s.pay, s.a ? s.a.ko + s.a.zh : '', FRK[s.k][1], (s.floors || []).join(' ')].join(' ')) + '|' + pr.map(function (x) { return x.hay; }).join('|');
+  s.hay = frNorm([s.ko, s.zh, s.buy, s.addr, s.at, s.note, s.kw, s.tip, s.place, s.pay, s.a ? s.a.ko + s.a.zh : '', FRK[s.k][1], (s.floors || []).join(' ')].join(' ')) + '|' + pr.map(function (x) { return x.hay; }).join('|');
 });
 var frQ = '', frCat = '', frDay = 0, frAll = false, frSel = null, frMp = null, frLy = null, frMe = null, frWatch = null, frFitKey = '', frNear = false, frFar = false;
+(function () {                                      // E-World 分頁的餐廳清單
+  var ew = FREE.filter(function (a) { return a.id === 'eworld'; })[0];
+  function rows(z) { return ew.stops.filter(function (x) { return x.k === 'eat' && (z === 'tower' ? /83타워/.test(x.ko + (x.at || '')) : x.lv > 3 && x.z && x.z[0] === z); }).map(function (x) { return frRow(x); }).join(''); }
+  $('ewEatT').innerHTML = rows('tower');
+  $('ewEatZ').innerHTML = ['mag', 'adv', 'fan', 'dyn'].map(function (z) { return '<details class="fr-det"' + (z === 'adv' ? ' open' : '') + '><summary>' + FRZ[z][2] + '</summary>' + rows(z) + '</details>'; }).join('');
+})();
 function frWords() { return frQ.trim().split(/\s+/).map(frNorm).filter(Boolean); }
 function frIn(o) { return (!frCat || o.k === frCat) && (!frDay || o.d === undefined || (frDay === 9 ? !!(o.a && o.a.hotel) : o.d === frDay)); }
 function frHit(o) {
@@ -2004,9 +2060,10 @@ function frOffDay(s) {                             // 你去的那天剛好公�
   return h && !h.length ? '你第 ' + s.d + ' 天去的時候公休' : '';
 }
 function frWhen(s) { return s.a && s.a.hotel ? '每天晚上' : dayLab(s.d); }
-function frRow(s) {
-  var b = s.a && (s.a === frA() || s.a.hotel) ? s.dist ? frMin(s, s.a.meets[0]) : frBack(s) : 0, w = frOffDay(s);
-  return '<button type="button" class="fr-row" data-it="' + s.id + '"><span class="ic" style="background:' + FRK[s.k][2] + '">' + FRK[s.k][0] + '</span><span><b>' + esc(s.ko) + '</b><small>' + esc(s.zh) + '</small>' + (s.k === 'spot' ? '' : '<small>' + frSt(s) + (s.pay ? '｜' + esc(s.pay.split('，')[0]) : '') + '</small>') + (w ? '<small style="color:var(--bad)">⚠️ ' + w + '</small>' : '') + '</span><span class="go">' + (s.far ? frKm(s) : b ? b + ' 分' : '看') + ' ›</span></button>';
+function frRow(s, star) {
+  star = typeof star === 'string' ? star : '';
+  var b = s.a ? s.dist ? frMin(s, s.a.meets[0]) : frBack(s) : 0, w = frOffDay(s);
+  return '<button type="button" class="fr-row" data-it="' + s.id + '"><span class="ic" style="background:' + FRK[s.k][2] + '">' + FRK[s.k][0] + '</span><span>' + (star ? '<small style="color:var(--bad);font-weight:700">' + star + '</small>' : '') + '<b>' + esc(s.ko) + '</b><small>' + esc(s.zh) + '</small>' + (s.at ? '<small>📍 ' + esc(s.at) + '</small>' : '') + (s.k === 'spot' ? '' : '<small>' + frSt(s) + (s.pay ? '｜' + esc(s.pay.split('，')[0]) : '') + '</small>') + (w ? '<small style="color:var(--bad)">⚠️ ' + w + '</small>' : '') + '</span><span class="go">' + (s.far ? frKm(s) : b ? b + ' 分' : '看') + ' ›</span></button>';
 }
 function frKm(s) { return (s.dist / 1000).toFixed(1) + ' km'; }
 function frProd(x) {
@@ -2075,13 +2132,21 @@ function renderFrMap() {
   }
   frMp.invalidateSize();
   var pts = frAll ? FREE.map(frCen).concat(FRX.filter(function (s) { return s.lat && frHit(s) && !frNearA(s); }).map(function (s) { return [s.lat, s.lon]; })) : [[m.lat, m.lon]].concat((frFar || !on.some(function (s) { return !s.far; }) ? on : on.filter(function (s) { return !s.far && (act || !s.nofit); })).map(function (s) { return [s.lat, s.lon]; }));
-  if (off.length && !frAll) pts.push(frHub(a));
+  if (off.length && !frAll) frOffs(a, off).forEach(function (o) { pts.push(o.c); });
   var key = (frAll ? '*' : a.id) + '|' + frCat + '|' + frQ + '|' + frDay + '|' + m.lat + '|' + frFar;
-  if (key !== frFitKey) { frFitKey = key; if (pts.length > 1) frMp.fitBounds(pts, { paddingTopLeft: [frAll ? 62 : frFar ? 56 : 40, frFar ? 50 : 30], paddingBottomRight: [frAll ? 50 : frFar ? 60 : 40, frFar ? 58 : 34], maxZoom: 18, animate: false }); else frMp.setView(pts[0], 17, { animate: false }); }
+  if (key !== frFitKey) { frFitKey = key; if (pts.length > 1) frMp.fitBounds(pts, { paddingTopLeft: [frAll || a.id === 'eworld' ? 66 : frFar ? 56 : 40, frFar ? 50 : 30], paddingBottomRight: [frAll || a.id === 'eworld' ? 52 : frFar ? 60 : 40, frFar ? 58 : 34], maxZoom: 18, animate: false }); else frMp.setView(pts[0], 17, { animate: false }); }
   frPins();
 }
 function frNearA(s) { return FREE.some(function (x) { var c = frCen(x); return hav(s.lat, s.lon, c[0], c[1]) < 700; }); }
 function frHub(a) { return a.id === 'eworld' ? [35.8534, 128.56406] : [a.meets[0].lat + 0.0004, a.meets[0].lon - 0.0006]; }
+function frOffs(a, off) {                           // 沒有門牌座標的店：樂園依分區放，其他放在館內
+  if (!off.length) return [];
+  if (a.id !== 'eworld') return [{ c: frHub(a), t: '館內 ' + off.length + ' 處', n: '館內的店', l: off }];
+  return ['mag', 'fan', 'tower', 'dyn', 'adv', 'gate'].map(function (z) {
+    var l = off.filter(function (s) { return s.z && s.z.indexOf(z) >= 0 && !s.unloc; });
+    return { c: [FRZ[z][0], FRZ[z][1]], t: FRZ[z][2].replace(/.*（|）/g, '') + ' ' + l.length, n: FRZ[z][2] + '的店', l: l, up: z === 'fan' || z === 'tower' };
+  }).filter(function (o) { return o.l.length; });
+}
 function frPins() {
   if (!frMp || !frLy) return;
   var a = frA(), m = frM(), act = frActive(), plan = frCalc(a, P.frL || 2).list, all = a.stops.filter(frHit), used = [];
@@ -2143,11 +2208,7 @@ function frPins() {
     });
     if (a.hotel) frLabels(m, lb, used.filter(function (u) { return u !== hp; }), nb);
     FRX.forEach(function (s) { if (s.k === 'spot' && s.lat && s.d === a.d && !act && hav(s.lat, s.lon, m.lat, m.lon) < 1200 && hav(s.lat, s.lon, a.meets[0].lat, a.meets[0].lon) > 150) shop(s, FRK.spot[0]); });
-    if (off.length) L.marker(frHub(a), { icon: L.divIcon({ className: '', html: frPin((a.id === 'eworld' ? '園內 ' : '館內 ') + off.length + ' 處', '#14213d', 'sq'), iconSize: [70, 28], iconAnchor: [35, 14] }) }).on('click', function () { frGroup(off); }).addTo(frLy);
-  }
-  if (frMe) {
-    L.circleMarker([frMe.lat, frMe.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2459d6', fillOpacity: 1 }).bindTooltip('我在這裡').addTo(frLy);
-    if (frSel && frSel.lat) L.polyline([[frMe.lat, frMe.lon], [frSel.lat, frSel.lon]], { color: '#2459d6', weight: 4, dashArray: '2 8', interactive: false }).addTo(frLy);
+    frOffs(a, off).forEach(function (o) { var w = 26 + o.t.length * 12; L.marker(o.c, { icon: L.divIcon({ className: '', html: frPin(o.t, '#14213d', 'sq'), iconSize: [w, 28], iconAnchor: [o.up && !/83/.test(o.t) ? w * 0.85 : w / 2, o.up ? 40 : 14] }) }).on('click', function () { frGroup(o.l, o.n); }).addTo(frLy); });
   }
 }
 function frLabels(m, lb, used, nb) {                   // 飯店和超市標出店名；疊到的先不顯示，放大就會出現
@@ -2166,61 +2227,206 @@ function frLabels(m, lb, used, nb) {                   // 飯店和超市標出�
   put(m.lat, m.lon, [0, 0], '飯店', nb ? '旁邊還有 ' + nb + ' 家' : '', 'h');
   lb.forEach(function (x) { put(x[0].lat, x[0].lon, x[1], x[0].nm || x[0].ko.replace(/（.*/, ''), x[0].zh.replace(/（.*/, '').replace(/ [^ ]+店$/, ''), ''); });
 }
-function frGroup(l) {
-  $('frSheet').innerHTML = '<button type="button" class="x" data-x="1" aria-label="關閉">✕</button><h3>' + (l[0].a.id === 'eworld' ? '園內' : '館內') + '的店</h3><div class="note">位置以現場樓層圖為準。</div>' + l.map(frRow).join('');
-  $('frSheet').hidden = false; $('frSheet').scrollTop = 0;
+/* 全站共用：點任何一項就從下面打開「介紹＋位置」，按 ✕ 回到剛剛那個清單的同一個位置。
+   一層一層記住：從介紹裡再點別家，按 ✕ 會先回到上一家。 */
+var SH = [], shMp = null, shMe = null, shPts = null, shTgt = null, shY = 0, shFocus = null;
+function shOpen(h, sel) {
+  if (SH.length) SH[SH.length - 1].y = $('frSheet').scrollTop;
+  else {
+    shFocus = document.activeElement; shY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.body.style.top = (-shY) + 'px'; document.body.classList.add('ew-lock');
+  }
+  SH.push({ h: h, sel: sel || null, y: 0 }); shDraw();
 }
+function shDraw() {
+  var t = SH[SH.length - 1], b = $('frSheet');
+  frStop(); if (shMp) { shMp.remove(); shMp = null; } shMe = null; shPts = null; shTgt = null;
+  frSel = t.sel;
+  b.innerHTML = t.h() + '<button type="button" class="sh-end" data-x="1">✕ ' + (SH.length > 1 ? '回上一個' : '關閉，回到清單') + '</button>';
+  b.hidden = false; $('frBg').hidden = false;
+  shMapDraw(); b.scrollTop = t.y;
+  if ($('tab-free').classList.contains('on')) frPins();
+}
+function shBack() { if (!SH.length) return; SH.pop(); if (SH.length) shDraw(); else shEnd(); }
+function shEnd() {
+  SH = []; frStop(); if (shMp) { shMp.remove(); shMp = null; } shMe = null; shPts = null; frSel = null;
+  if ($('frSheet').hidden) return;
+  $('frSheet').hidden = true; $('frBg').hidden = true; $('frSheet').innerHTML = '';
+  document.body.classList.remove('ew-lock'); document.body.style.top = ''; window.scrollTo(0, shY);
+  if (shFocus && shFocus.focus && document.contains(shFocus)) shFocus.focus({ preventScroll: true });
+  if ($('tab-free').classList.contains('on')) frPins();
+}
+function shHead(t) { return '<div class="sh-h"><div class="t">' + t + '</div>' + (SH.length > 1 ? '<button type="button" class="all" data-xa="1">全部關閉</button>' : '') + '<button type="button" class="x" data-x="1" aria-label="關閉，回到' + (SH.length > 1 ? '上一個' : '清單') + '">✕</button></div>'; }
+function shMap(pts, cap) { shPts = pts; return '<div class="sh-map" id="shMap"></div>' + (cap ? '<div class="sh-cap">' + cap + '</div>' : ''); }
+function shMapDraw() {
+  var box = $('shMap'); if (!box || !shPts) return;
+  if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = '<div class="note" style="padding:12px">地圖要有網路才看得到。下面的方向、地址和導航按鈕照常能用。</div>'; return; }
+  shMp = L.map(box, { zoomControl: true, maxZoom: 19, zoomSnap: 0.5, dragging: !L.Browser.mobile, scrollWheelZoom: false });
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(shMp);
+  var bd = null;
+  function ext(lat, lon, r) { var dy = (r || 0) / 111000, dx = dy / Math.cos(lat * Math.PI / 180), b = L.latLngBounds([lat - dy, lon - dx], [lat + dy, lon + dx]); bd = bd ? bd.extend(b) : b; }
+  shPts.forEach(function (p) {
+    if (p.r) { L.circle([p.lat, p.lon], { radius: p.r, color: '#c62f2f', weight: 2, fillColor: '#c62f2f', fillOpacity: 0.12, interactive: false }).addTo(shMp); ext(p.lat, p.lon, p.r); }
+    else ext(p.lat, p.lon);
+    var m = p.l ? L.marker([p.lat, p.lon], { icon: L.divIcon({ className: '', html: frPin(p.l, p.c, p.on ? 'on' : ''), iconSize: [28, 28], iconAnchor: [14, 14] }), zIndexOffset: p.on ? 1000 : 0, interactive: false, keyboard: false }).addTo(shMp) : null;
+    if (p.t) (m || L.circleMarker([p.lat, p.lon], { radius: 1, opacity: 0, interactive: false }).addTo(shMp)).bindTooltip(esc(p.t), { permanent: true, direction: 'bottom', offset: m ? [0, 13] : [0, 0], className: 'fr-nm' });
+  });
+  shMp.fitBounds(bd, { paddingTopLeft: [46, 34], paddingBottomRight: [40, 44], maxZoom: 17.5, animate: false });
+}
+// E-World 設施視窗也用同一種小地圖：正門＋那一區的圓圈
+window.krwZoneMap = function (box, z) {
+  if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = '<div class="note" style="padding:12px">地圖要有網路才看得到，照下面的方向走也可以。</div>'; return null; }
+  var keep = [shMp, shPts], g = FRZ.gate, m;
+  box.id = 'shMap'; shPts = [{ lat: g[0], lon: g[1], l: '門', c: '#8a5a00', t: '正門' }].concat((z === 'none' ? ['tower'] : [z]).map(function (k) { var c = FRZ[k]; return { lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }; }));
+  shMapDraw(); m = shMp; box.id = ''; shMp = keep[0]; shPts = keep[1];
+  return m;
+};
+function shLoc(s) {                                // 店家的小地圖；shTgt＝「帶路」要去的點
+  var a = s.a, m = a ? frM(a) : null, k = FRK[s.k], nm = s.ko.replace(/（.*/, ''), pts = [], cap = '';
+  if (m) pts.push({ lat: m.lat, lon: m.lon, l: a.hotel ? '宿' : '集', c: '#8a5a00', t: a.hotel ? '飯店' : '集合點' });
+  if (s.lat) { pts.push({ lat: s.lat, lon: s.lon, l: k[0], c: k[2], t: nm, on: 1 }); shTgt = { lat: s.lat, lon: s.lon }; if (s.k !== 'spot' && !s.exact) cap = '位置用門牌推算，可能差 30 公尺。'; }
+  else if (s.z) {
+    s.z.forEach(function (z) { var c = FRZ[z]; pts.push({ lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }); });
+    if (s.z.length === 1) shTgt = { lat: FRZ[s.z[0]][0], lon: FRZ[s.z[0]][1], zone: FRZ[s.z[0]][2] };
+    cap = s.unloc ? '<b style="color:var(--bad)">固定位置沒有查到。</b>紅圈是園內有賣冰沙的區域，先到這幾區問。' : '紅圈是大概位置（' + s.z.map(function (z) { return esc(FRZ[z][2]); }).join('、') + '），到了看招牌。';
+  }
+  else if (s.ap) { pts.push({ lat: s.ap[0], lon: s.ap[1], r: s.ap[2] }); cap = '<b style="color:var(--bad)">確切位置沒有查到。</b>' + esc(s.ap[3]) + '，先用下面的「找店名」看最新位置。'; }
+  else if (a && s.back) { pts = [{ lat: a.meets[0].lat, lon: a.meets[0].lon, r: 170, t: a.id === 'eworld' ? '園區正門' : a.zh + ' 館內' }]; cap = a.id === 'eworld' ? '在園內哪一區沒有查到，進園先問服務台。' : '在這棟裡面，樓層和櫃位看現場樓層圖。'; }
+  else return '<div class="infobox">位置沒有查到，請用下面的「找店名」。</div>';
+  return shMap(pts, cap);
+}
+function frGroup(l, n) { shOpen(function () { return shHead('<b style="font-size:17px">' + esc(n || '館內的店') + '</b>') + '<div class="note">位置以現場樓層圖和招牌為準。</div>' + l.map(function (s) { return frRow(s); }).join(''); }); }
+function prdOpen(x) { shOpen(function () { return shHead('<span class="tag" style="background:' + FRK[x.k][2] + ';color:#fff">可以買的</span>') + frProd(x); }); }
+/* 提款點、行程地點、銀行：用同一個視窗 */
+function poiFind(k) {
+  function f(l) { return l.filter(function (p) { return p.key === k; })[0]; }
+  return f(dayPois(dayStops())) || f(poiAll());
+}
+function poiAll() { return dayPois(ATM.places.map(function (p) { return { pl: p }; })); }
+function poiRow(p, at) {
+  var ko = poiKo(p), t = poiTitle(p), fee = feeOf(p);
+  return '<button type="button" class="fr-row" data-poi="' + esc(p.key) + '"><span class="ic" style="background:' + TYPE_COLOR[p.t] + '">' + TYPE_ICON[p.t] + '</span><span><b>' + esc(t) + '</b>' + (ko && t.indexOf(ko) < 0 ? '<small>' + esc(ko) + '</small>' : '') + '<small>' + (at ? '近 ' + esc(p.stop.pl.zh) + '｜' : '') + TYPE_LABEL[p.t] + (fee != null ? '｜手續費約 ' + won(fee) : '') + '</small></span><span class="go">' + fmt(p.d) + ' m ›</span></button>';
+}
+function poiOpen(k) {
+  var p = ATM && poiFind(k); if (!p) return;
+  shOpen(function () {
+    var b = BANKS[p.t === 'cvs' ? 'CVS' : p.bank] || BANKS.OTHER, fee = feeOf(p), ko = poiKo(p), t = poiTitle(p), pl = p.stop.pl, q = encodeURIComponent, dr = frDir(pl, p), un = '<span class="fr-un">未確認</span>';
+    shTgt = { lat: p.lat, lon: p.lon };
+    var near = poiAll().filter(function (x) { return x.key !== p.key; }).map(function (x) { return [hav(p.lat, p.lon, x.lat, x.lon), x]; }).filter(function (x) { return x[0] < 500; }).sort(function (x, y) { return x[0] - y[0]; }).slice(0, 4);
+    return shHead('<span class="tag" style="background:' + TYPE_COLOR[p.t] + ';color:#fff">' + TYPE_ICON[p.t] + ' ' + TYPE_LABEL[p.t] + '</span>') +
+      '<h3>' + esc(ko || t) + '</h3>' + (ko && ko !== t ? '<div class="muted">' + esc(t) + '</div>' : '') +
+      shMap([{ lat: pl.lat, lon: pl.lon, l: '📍', c: '#8a5a00', t: pl.zh.replace(/（.*/, '') }, { lat: p.lat, lon: p.lon, l: TYPE_ICON[p.t], c: TYPE_COLOR[p.t], t: ko || t, on: 1 }], '') +
+      '<div class="fr-kv"><span>距離</span><span>從 ' + esc(pl.zh) + ' 往<b>' + dr.t + '</b> ' + fmt(p.d) + ' 公尺，慢走約 <b>' + frMin(pl, p) + ' 分</b></span>' +
+      '<span>手續費</span><span>' + (p.t === 'fx' ? '依現場牌價' : fee != null ? '約 ' + won(fee) + '（參考值，以機台畫面為準）' : un) + '</span>' +
+      (p.t === 'fx' ? '' : '<span>外國卡</span><span>' + (b.global === false ? '<b style="color:var(--bad)">多半不能用</b>' : b.global ? '通常可以' : '未確認') + '</span><span>介面</span><span>' + (b.ui ? esc(b.ui) : un) + '</span>') + '</div>' +
+      (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
+      '<div id="frLive"></div><div class="fr-nav"><button type="button" class="m" data-live="1">📍 從我現在的位置帶路</button>' +
+      '<a href="nmap://route/walk?dlat=' + p.lat + '&dlng=' + p.lon + '&dname=' + q(ko || t) + '&appname=' + q('kevincinsn.github.io') + '">NAVER 步行導航</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/to/' + q(ko || t) + ',' + p.lat + ',' + p.lon + '">Kakao 導航</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google 地圖</a><button type="button" data-cp="' + esc(ko || t) + '">複製韓文名</button></div>' +
+      (near.length ? '<h4>附近還有</h4>' + near.map(function (x) { return poiRow(Object.assign({}, x[1], { d: x[0] })); }).join('') : '');
+  });
+}
+function plOpen(id) {                              // 行程地點：有景點介紹就開景點，飯店開飯店周邊
+  var pl = placeById(id); if (!pl) return;
+  var sp = FRX.filter(function (s) { return s.k === 'spot'; }).map(function (s) { return [hav(s.lat, s.lon, pl.lat, pl.lon), s]; }).sort(function (x, y) { return x[0] - y[0]; })[0];
+  if (id !== 'hotel' && sp && sp[0] < 350) { frOpen(sp[1]); return; }
+  var a = id === 'hotel' && FREE.filter(function (x) { return x.hotel; })[0], q = encodeURIComponent;
+  shOpen(function () {
+    shTgt = { lat: pl.lat, lon: pl.lon };
+    var near = a ? a.stops.filter(function (s) { return !s.far; }).sort(function (x, y) { return x.dist - y.dist; }) : FRALL.filter(function (s) { return s.lat && hav(s.lat, s.lon, pl.lat, pl.lon) < 800; });
+    return shHead('<span class="tag" style="background:#0b6b74;color:#fff">' + (a ? '🏨 飯店' : '📍 行程地點') + '</span>') + '<h3>' + esc(pl.ko) + '</h3><div class="muted">' + esc(pl.zh) + '</div>' +
+      shMap([{ lat: pl.lat, lon: pl.lon, l: a ? '宿' : '📍', c: '#c62f2f', t: pl.zh.replace(/（.*/, ''), on: 1 }], '') +
+      '<div id="frLive"></div><div class="fr-nav"><button type="button" class="m" data-live="1">📍 從我現在的位置帶路</button><a target="_blank" rel="noopener" href="https://map.kakao.com/link/to/' + q(pl.ko) + ',' + pl.lat + ',' + pl.lon + '">Kakao 導航</a><a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q(pl.ko) + '">NAVER 找地點</a></div>' +
+      (near.length ? '<h4>' + (a ? '走路到得了的店' : '附近的店') + '</h4>' + near.slice(0, 14).map(function (s) { return frRow(s); }).join('') : '');
+  });
+}
+function bkOpen(k) {
+  var b = BANKS[k]; if (!b) return;
+  shOpen(function () {
+    var l = ATM ? poiAll().filter(function (p) { return k === 'CVS' ? p.t === 'cvs' : p.bank === k && p.t !== 'cvs'; }) : [], g = {};
+    l.sort(function (x, y) { return x.d - y.d; }).forEach(function (p) { (g[p.stop.pl.id] = g[p.stop.pl.id] || []).push(p); });
+    var ks = ATM ? ATM.places.filter(function (p) { return g[p.id]; }) : [];
+    return shHead('<span class="tag" style="background:#1d4fb8;color:#fff">🏦 銀行手續費</span>') + '<h3>' + esc(b.ko) + '</h3><div class="muted">' + esc(b.zh) + '</div>' +
+      '<div class="fr-kv"><span>手續費</span><span>' + (b.fee != null ? '約 ' + won(b.fee) + '（參考值，以機台畫面為準）' : '<span class="fr-un">未確認</span>') + '</span><span>外國卡</span><span>' + (b.global ? '通常可以' : '<b style="color:var(--bad)">多半不能用</b>') + '</span><span>介面</span><span>' + (b.ui ? esc(b.ui) : '<span class="fr-un">未確認</span>') + '</span></div>' +
+      '<h4>行程附近的機台</h4>' + (ks.length ? ks.map(function (pl) { return '<div class="muted" style="margin-top:8px;font-weight:700">' + esc(pl.zh) + '</div>' + g[pl.id].slice(0, 3).map(function (p) { return poiRow(p); }).join(''); }).join('') : '<div class="note">' + (ATM ? '行程地點 800 公尺內沒有登記這家。' : '提款點資料還沒載入，有網路時再開一次。') + '</div>');
+  });
+}
+document.addEventListener('click', function (e) {    // 全站的清單都走這裡
+  var b = e.target.closest && e.target.closest('[data-xa],[data-x],[data-cp],[data-live],[data-al2],[data-it],[data-itk],[data-poi],[data-pl],[data-bk],[data-prd],#frBg');
+  if (!b) return;
+  if (b.id === 'frBg' || b.hasAttribute('data-xa')) { shEnd(); return; }
+  if (b.hasAttribute('data-x')) { shBack(); return; }
+  if (b.hasAttribute('data-cp')) { frCopy(b.getAttribute('data-cp')); return; }
+  if (b.hasAttribute('data-live')) { frGuide(); return; }
+  var id, s;
+  if ((id = b.getAttribute('data-al2'))) {
+    s = FRALL.filter(function (x) { return x.id === id; })[0]; var d = new Date();
+    mtRun(d.getFullYear() + '/' + mtPad(d.getMonth() + 1) + '/' + mtPad(d.getDate()) + ' ' + frT(frBack(s) + FR_BUF, s.a.id), P.frT[s.a.id] + ' 集合，從 ' + s.zh + ' 走回'); return;
+  }
+  if ((id = b.getAttribute('data-it'))) { s = FRALL.filter(function (x) { return x.id === id; })[0]; if (s) frOpen(s); return; }
+  if ((id = b.getAttribute('data-itk'))) { s = frK(id); if (s) frOpen(s); return; }
+  if ((id = b.getAttribute('data-poi'))) { poiOpen(id); return; }
+  if ((id = b.getAttribute('data-pl'))) { plOpen(id); return; }
+  if ((id = b.getAttribute('data-bk'))) { bkOpen(id); return; }
+  if ((id = b.getAttribute('data-prd'))) prdOpen(FRP[+id]);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && SH.length) { shBack(); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.getAttribute && e.target.getAttribute('role') === 'button') { e.preventDefault(); e.target.click(); }
+});
+$('frBg').addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
 function frDir(p, q) {
   var br = (Math.atan2((q.lon - p.lon) * Math.cos(q.lat * Math.PI / 180), q.lat - p.lat) * 180 / Math.PI + 360) % 360;
   return { deg: br, t: ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][Math.round(br / 45) % 8] };
 }
-function frOpen(s) {
-  if (s.a && (s.a !== frA() || frAll)) { P.frA = s.a.id; frAll = false; renderFree(); saveP(); }
-  if (frWatch !== null) frStop();
-  frSel = s; frPins();
-  if (frMp && s.lat && s.a) frMp.panTo([s.lat, s.lon]);
-  var m = s.a ? frM() : null, un = '<span class="fr-un">未確認</span>', b = s.a ? frBack(s) : 0, t = s.a && (P.frT || {})[s.a.id], q = encodeURIComponent, nm = s.ko.replace(/（.*?）/g, '').split('・')[0], spot = s.k === 'spot';
+function frOpen(s) { shOpen(function () { return frHtml(s); }, s); }
+function frHtml(s) {
+  var m = s.a ? frM(s.a) : null, un = '<span class="fr-un">未確認</span>', b = s.a ? frBack(s) : 0, t = s.a && (P.frT || {})[s.a.id], q = encodeURIComponent, nm = (s.z ? '이월드 ' : '') + s.ko.replace(/（.*?）/g, '').replace(/^이월드 |CU 이월드점/g, function (x) { return x.indexOf('CU') === 0 ? 'CU' : ''; }).split('・')[0], spot = s.k === 'spot';
   var pr = FRP.filter(function (x) { return x.at2(s); }), w = frOffDay(s);
-  var h = '<button type="button" class="x" data-x="1" aria-label="關閉">✕</button><span class="tag" style="background:' + FRK[s.k][2] + ';color:#fff">' + FRK[s.k][0] + ' ' + FRK[s.k][1] + '</span><h3>' + esc(s.ko) + '</h3><div class="muted">' + esc(s.zh) + '</div>' +
+  var h = shHead('<span class="tag" style="background:' + FRK[s.k][2] + ';color:#fff">' + FRK[s.k][0] + ' ' + FRK[s.k][1] + '</span>') + '<h3>' + esc(s.ko) + '</h3><div class="muted">' + esc(s.zh) + '</div>' +
     '<div class="fr-ans" style="margin-top:8px">🗓️ <b>' + frWhen(s) + '</b>　' + (spot ? '行程會到' : esc(s.a ? s.a.zh : s.place)) + (w ? '<div style="color:var(--bad)">⚠️ ' + w + '</div>' : '') + '</div>' +
-    '<p style="margin:8px 0 0">' + esc(s.buy) + '</p>' + (s.tip ? '<p style="margin:6px 0 0"><b>順便：</b>' + esc(s.tip) + '</p>' : '');
-  if (!spot) h += '<div class="fr-kv"><span>現在</span><span>' + frSt(s) + '</span><span>營業</span><span>' + (s.hours ? esc(s.hours) : un) + '</span><span>價格</span><span>' + (s.price ? esc(s.price) : un) + '</span><span>付款</span><span>' + (s.pay ? esc(s.pay) : '未確認，帶一點現金') + '</span>' + (s.dist ? '<span>距離</span><span>離飯店 ' + (s.dist >= 1000 ? (s.dist / 1000).toFixed(1) + ' 公里' : s.dist + ' 公尺') + '（直線）</span>' : '') + (s.ev ? '<span>推薦</span><span>' + esc(s.ev) + '</span>' : '') + (s.tel ? '<span>電話</span><span><a href="tel:' + esc(s.tel) + '" style="color:var(--blue)">' + esc(s.tel) + '</a></span>' : '') + (s.stay ? '<span>停留</span><span>約 ' + s.stay + ' 分</span>' : '') + (s.addr ? '<span>地址</span><span>' + esc(s.addr) + '</span>' : '') + '</div>';
+    '<p style="margin:8px 0 0">' + esc(s.buy) + '</p>' + shLoc(s) + (s.tip ? '<p style="margin:6px 0 0"><b>順便：</b>' + esc(s.tip) + '</p>' : '');
+  if (!spot) h += '<div class="fr-kv"><span>現在</span><span>' + frSt(s) + '</span><span>營業</span><span>' + (s.hours ? esc(s.hours) : un) + '</span><span>價格</span><span>' + (s.price ? esc(s.price) : un) + '</span><span>付款</span><span>' + (s.pay ? esc(s.pay) : '未確認，帶一點現金') + '</span>' + (s.dist ? '<span>距離</span><span>離飯店 ' + (s.dist >= 1000 ? (s.dist / 1000).toFixed(1) + ' 公里' : s.dist + ' 公尺') + '（直線）</span>' : '') + (s.ev ? '<span>推薦</span><span>' + esc(s.ev) + '</span>' : '') + (s.tel ? '<span>電話</span><span><a href="tel:' + esc(s.tel) + '" style="color:var(--blue)">' + esc(s.tel) + '</a></span>' : '') + (s.stay ? '<span>停留</span><span>約 ' + s.stay + ' 分</span>' : '') + (s.at ? '<span>位置</span><span>' + esc(s.at) + '</span>' : '') + (s.addr ? '<span>地址</span><span>' + esc(s.addr) + '</span>' : '') + '</div>';
   h += (s.note ? '<div class="note">' + esc(s.note) + '</div>' : '') +
     (s.floors ? '<h4>各樓層</h4>' + s.floors.map(function (f) { return '<div style="font-size:14px">' + esc(f) + '</div>'; }).join('') : '');
   h += '<h4>🚶 怎麼走</h4>';
   if (m && s.lat) { var d = frDir(m, s); h += '<div style="font-size:14px">從' + (s.a.hotel ? '飯店' : '集合點') + '往<b>' + d.t + '</b>，' + (s.far && b > 35 ? '直線 <b>' + frKm(s) + '</b>。' : '慢走約 <b>' + b + ' 分</b>。') + (s.go ? esc(s.go) : b > 25 ? '有點遠，搭計程車比較省力。' : '') + '</div>'; }
-  else if (b) h += '<div style="font-size:14px">從集合點慢走約 <b>' + b + ' 分</b>（推估），位置看現場樓層圖。</div>';
-  if (b && t) h += '<div class="fr-back"><span>' + esc(t) + ' 集合，最晚 <b>' + frT(b + FR_BUF) + '</b> 離開這裡</span><button type="button" data-al2="' + s.id + '">⏰ 設鬧鐘</button></div>';
-  h += '<div id="frLive"></div><div class="fr-nav">' + (s.lat ? '<button type="button" class="m" data-live="1">📍 從我現在的位置帶路</button>' : '') +
+  else if (b) h += '<div style="font-size:14px">從' + (s.a.id === 'eworld' ? '正門' : '集合點') + '慢走約 <b>' + b + ' 分</b>（推估）' + (s.z ? '。' : '，位置看現場樓層圖。') + '</div>';
+  if (b && t) h += '<div class="fr-back"><span>' + esc(t) + ' 集合，最晚 <b>' + frT(b + FR_BUF, s.a.id) + '</b> 離開這裡</span><button type="button" data-al2="' + s.id + '">⏰ 設鬧鐘</button></div>';
+  h += '<div id="frLive"></div><div class="fr-nav">' + (shTgt ? '<button type="button" class="m" data-live="1">📍 從我現在的位置帶路' + (shTgt.zone ? '到這一區' : '') + '</button>' : '') +
     (s.lat ? '<a href="nmap://route/' + (s.far && b > 35 ? 'public' : 'walk') + '?dlat=' + s.lat + '&dlng=' + s.lon + '&dname=' + q(nm) + '&appname=' + q('kevincinsn.github.io') + '">NAVER ' + (s.far && b > 35 ? '大眾運輸' : '步行導航') + '</a><a target="_blank" rel="noopener" href="https://map.kakao.com/link/to/' + q(nm) + ',' + s.lat + ',' + s.lon + '">Kakao 導航</a>' : '') +
     '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q(nm) + '">NAVER 找店名</a>' + (s.addr ? '<a target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + q(s.addr) + '">NAVER 找地址</a>' : '') + '</div>' +
-    (s.lat && !spot ? '<div class="note">「NAVER ' + (s.far && b > 35 ? '大眾運輸' : '步行導航') + '」要先裝 NAVER Map App。' + (s.exact ? '' : '標記是用門牌推算，可能差 30 公尺；到附近找不到，就按「找店名」。') + '</div>' : '') +
+    (s.lat && !spot ? '<div class="note">「NAVER ' + (s.far && b > 35 ? '大眾運輸' : '步行導航') + '」要先裝 NAVER Map App。' + (s.exact ? '' : '到附近找不到，就按「找店名」。') + '</div>' : '') +
     '<div class="fr-lk">' + (s.yt ? '<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + q(s.yt) + '">▶ 看影片</a>' : '') + (s.addr ? '<button type="button" data-cp="' + esc(s.ko + ' ' + s.addr) + '">複製店名地址</button>' : '') + '</div>';
   if (s.lat) {
     var near = FRALL.filter(function (x) { return x !== s && x.lat && !(x.a && x.a.hotel && !(s.a && s.a.hotel)); }).map(function (x) { return [hav(s.lat, s.lon, x.lat, x.lon), x]; }).filter(function (x) { return x[0] < (spot ? 1200 : 400); }).sort(function (x, y) { return x[0] - y[0]; }).slice(0, spot ? 8 : 4);
     if (near.length) h += '<h4>附近還有</h4>' + near.map(function (x) { return '<button type="button" class="fr-row" data-it="' + x[1].id + '"><span class="ic" style="background:' + FRK[x[1].k][2] + '">' + FRK[x[1].k][0] + '</span><span><b>' + esc(x[1].ko) + '</b><small>' + esc(x[1].zh) + '</small></span><span class="go">' + x[0] + ' m ›</span></button>'; }).join('');
     else if (spot) h += '<div class="note">走路範圍內沒有登記的店。</div>';
   }
-  if (pr.length) h += '<h4>這裡可以找</h4>' + pr.map(function (x) { return '<div style="font-size:14px;padding:4px 0">' + esc(x.zh) + '　<b>' + esc(x.ko) + '</b></div>'; }).join('');
+  if (pr.length) h += '<h4>這裡可以找</h4>' + pr.map(function (x) { return '<button type="button" class="fr-row" data-prd="' + FRP.indexOf(x) + '"><span class="ic" style="background:' + FRK[x.k][2] + '">' + FRK[x.k][0] + '</span><span><b>' + esc(x.zh) + '</b><small>' + esc(x.ko) + '</small></span><span class="go">看 ›</span></button>'; }).join('');
   if (s.k === 'hat') h += '<h4>給店員看的韓文（點一下複製）</h4>' + frSay(5);
-  $('frSheet').innerHTML = h; $('frSheet').hidden = false; $('frSheet').scrollTop = 0;
+  return h;
 }
 function frStop() { if (frWatch !== null && navigator.geolocation) navigator.geolocation.clearWatch(frWatch); frWatch = null; frMe = null; }
 function frGoHotel() { frQ = $('frQ').value = ''; frCat = ''; frDay = 0; frAll = false; frFar = false; P.frA = 'gupo'; setTab('free'); setTimeout(function () { $('frMapCard').scrollIntoView(); }, 80); }
-function frClose() { if ($('frSheet').hidden) return; frStop(); frSel = null; $('frSheet').hidden = true; frPins(); }
+function frClose() { shEnd(); }
 function frGuide() {
-  var s = frSel; if (!s || !s.lat) return;
+  var s = shTgt; if (!s) return;
   if (!navigator.geolocation) { toast('這支手機不支援定位'); return; }
   $('frLive').innerHTML = '<div class="note">定位中…</div>';
   frStop();
   frWatch = navigator.geolocation.watchPosition(function (p) {
-    if (!frSel || !$('frLive')) return;
-    var q = { lat: p.coords.latitude, lon: p.coords.longitude }, d = hav(q.lat, q.lon, frSel.lat, frSel.lon);
-    if (d > 9000) { frStop(); $('frLive').innerHTML = '<div class="infobox">你不在這一區附近，到了現場再按。</div>'; frPins(); return; }
-    var first = !frMe, r = frDir(q, frSel); frMe = q;
-    $('frLive').innerHTML = '<div class="fr-live"><svg viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="往' + r.t + '"><circle cx="28" cy="28" r="26" fill="#fff" stroke="#cfdcf7" stroke-width="2"/><g transform="rotate(' + r.deg.toFixed(0) + ' 28 28)"><path d="M28 8 L38 34 L28 28 L18 34z" fill="#c62f2f"/></g></svg><div>往<b>' + r.t + '</b>走，直線 <b>' + Math.round(d) + ' 公尺</b>，慢走約 <b>' + frMin(q, frSel) + ' 分</b><div class="muted">' + (d < 40 ? '就在附近，看一下招牌：' + esc(frSel.ko) : '圖示上方是北方，走動時會自動更新') + '</div></div></div>';
-    if (first && frMp) frMp.fitBounds([[q.lat, q.lon], [frSel.lat, frSel.lon]], { padding: [40, 40], maxZoom: 18 });
-    frPins();
+    if (shTgt !== s || !$('frLive')) return;
+    var q = { lat: p.coords.latitude, lon: p.coords.longitude }, d = hav(q.lat, q.lon, s.lat, s.lon);
+    if (d > 9000) { frStop(); $('frLive').innerHTML = '<div class="infobox">你不在這一區附近，到了現場再按。</div>'; return; }
+    var first = !frMe, r = frDir(q, s); frMe = q;
+    $('frLive').innerHTML = '<div class="fr-live"><svg viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="往' + r.t + '"><circle cx="28" cy="28" r="26" fill="#fff" stroke="#cfdcf7" stroke-width="2"/><g transform="rotate(' + r.deg.toFixed(0) + ' 28 28)"><path d="M28 8 L38 34 L28 28 L18 34z" fill="#c62f2f"/></g></svg><div>往<b>' + r.t + '</b>走，直線 <b>' + Math.round(d) + ' 公尺</b>，慢走約 <b>' + frMin(q, s) + ' 分</b><div class="muted">' + (d < (s.zone ? 80 : 40) ? '就在附近，看一下招牌' + (frSel ? '：' + esc(frSel.ko) : '') : '圖示上方是北方，走動時會自動更新') + '</div></div></div>';
+    if (!shMp) return;
+    if (!shMe) shMe = L.layerGroup().addTo(shMp);
+    shMe.clearLayers();
+    L.polyline([[q.lat, q.lon], [s.lat, s.lon]], { color: '#2459d6', weight: 4, dashArray: '2 8', interactive: false }).addTo(shMe);
+    L.circleMarker([q.lat, q.lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#2459d6', fillOpacity: 1 }).bindTooltip('我在這裡').addTo(shMe);
+    if (first) shMp.fitBounds([[q.lat, q.lon], [s.lat, s.lon]], { padding: [40, 40], maxZoom: 18 });
   }, function () { frStop(); $('frLive').innerHTML = '<div class="infobox">無法取得定位，請在設定允許 Safari 使用位置。</div>'; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 3000 });
 }
 function frCopy(t) {
@@ -2228,14 +2434,6 @@ function frCopy(t) {
 }
 $('tab-free').addEventListener('click', function (e) {
   var b;
-  if ((b = e.target.closest('[data-x]'))) { frClose(); return; }
-  if ((b = e.target.closest('[data-cp]'))) { frCopy(b.getAttribute('data-cp')); return; }
-  if ((b = e.target.closest('[data-live]'))) { frGuide(); return; }
-  if ((b = e.target.closest('[data-it]'))) { var id = b.getAttribute('data-it'), it0 = FRALL.filter(function (s) { return s.id === id; })[0]; if (it0) frOpen(it0); return; }
-  if ((b = e.target.closest('[data-al2]'))) {
-    var it = FRALL.filter(function (s) { return s.id === b.getAttribute('data-al2'); })[0], d = new Date();
-    mtRun(d.getFullYear() + '/' + mtPad(d.getMonth() + 1) + '/' + mtPad(d.getDate()) + ' ' + frT(frBack(it) + FR_BUF), P.frT[it.a.id] + ' 集合，從 ' + it.zh + ' 走回'); return;
-  }
   if ((b = e.target.closest('[data-w]'))) { frQ = $('frQ').value = b.getAttribute('data-w'); frSearch(); return; }
   if ((b = e.target.closest('[data-ml]'))) { P.frE = P.frE || {}; P.frE[frA().id] = b.getAttribute('data-ml'); renderFree(); saveP(); return; }
   if ((b = e.target.closest('#frDays [data-dy]'))) { frDay = +b.getAttribute('data-dy'); frSearch(); return; }
@@ -2260,9 +2458,10 @@ function renderFree() {
   var hide = frAll || a.hotel;
   ['frTop', 'frRoute', 'frStops', 'frMore'].forEach(function (id) { $(id).style.display = hide ? 'none' : ''; });
   $('frMeet').closest('.card').style.display = hide ? 'none' : '';
-  if (hide) { if (!frAll) { $('frMore').style.display = ''; $('frMore').innerHTML = '<h2>🏨 飯店周邊：便宜超市排最前面</h2><div class="note">' + esc(a.how) + '</div>' + a.stops.slice().sort(function (x, y) { return (y.k === 'mart') - (x.k === 'mart') || x.dist - y.dist; }).filter(function (x) { return !x.far; }).map(frRow).join('') + '<h3>🚕 比較遠的連鎖超市</h3><div class="note">公里是離飯店的直線距離。超過 1 公里，提東西回來建議搭計程車。</div>' + a.stops.filter(function (x) { return x.far; }).map(frRow).join('') + '<h3>🎁 超市裡值得帶回台灣送人的</h3><div class="note">價格是首爾超市均價或網路價（2026/10 到 12 月查），以現場標價為準。點一下複製韓文給店員看。</div><div class="fr-say">' + FRP.filter(function (x) { return x.mart; }).map(function (x) { return '<button type="button" data-cp="' + esc(x.ko) + '">' + esc(x.zh) + '　<b>' + esc(x.ko) + '</b><small>' + (x.price ? '<b style="color:var(--bad)">' + esc(x.price) + '</b>｜' : '') + esc(x.note) + '</small></button>'; }).join('') + '</div><h3>⚠️ 先知道</h3>' + a.un.map(function (x) { return '<div class="note">・' + esc(x) + '</div>'; }).join('') + '<button class="btn ghost" type="button" id="frAtm">🏧 看飯店周邊的提款機</button>'; } return; }
+  if (hide) { if (!frAll) { $('frMore').style.display = ''; $('frMore').innerHTML = '<h2>🏨 飯店周邊：便宜超市排最前面</h2><div class="note">' + esc(a.how) + '</div>' + a.stops.slice().sort(function (x, y) { return (y.k === 'mart') - (x.k === 'mart') || x.dist - y.dist; }).filter(function (x) { return !x.far; }).map(frRow).join('') + '<h3>🚕 比較遠的連鎖超市</h3><div class="note">公里是離飯店的直線距離。超過 1 公里，提東西回來建議搭計程車。</div>' + a.stops.filter(function (x) { return x.far; }).map(frRow).join('') + '<h3>🎁 超市裡值得帶回台灣送人的</h3><div class="note">價格是首爾超市均價或網路價（2026/10 到 12 月查），以現場標價為準。點一下看介紹，裡面可以複製韓文給店員看。</div><div class="fr-say">' + FRP.filter(function (x) { return x.mart; }).map(function (x) { return '<button type="button" data-prd="' + FRP.indexOf(x) + '">' + esc(x.zh) + '　<b>' + esc(x.ko) + '</b><small>' + (x.price ? '<b style="color:var(--bad)">' + esc(x.price) + '</b>｜' : '') + esc(x.note) + '</small></button>'; }).join('') + '</div><h3>⚠️ 先知道</h3>' + a.un.map(function (x) { return '<div class="note">・' + esc(x) + '</div>'; }).join('') + '<button class="btn ghost" type="button" id="frAtm">🏧 看飯店周邊的提款機</button>'; } return; }
   $('frTop').innerHTML = '<h2>🔥 ' + esc(a.ko) + '（' + esc(a.zh) + '）最多人推薦</h2>' + a.top.map(function (t, i) {
-    return '<div class="fr-top' + (t[2] ? ' hot' : '') + '"><div class="r">' + (i + 1) + '</div><div><b>' + esc(t[0]) + '</b><div class="fr-ev">' + esc(t[1]) + '</div></div></div>';
+    var s = frK(t[3]);
+    return '<button type="button" class="fr-top' + (t[2] ? ' hot' : '') + '" data-it="' + s.id + '"><div class="r">' + (i + 1) + '</div><div><b>' + esc(t[0]) + '</b><div class="fr-ev">' + esc(t[1]) + '</div></div><span class="go">介紹和位置 ›</span></button>';
   }).join('') + '<div class="fr-lk"><a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(a.ko + ' 맛집 소품샵') + '">▶ YouTube 搜尋</a><a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/' + encodeURIComponent(a.tag) + '/">IG #' + esc(a.tag) + '</a></div>' +
     '<div class="note">YouTube 支數＝看過的影片中有出現的數量；IG 讚數是 2026/12/23 看到的。</div>';
   $('frMeet').innerHTML = a.meets.map(function (x, i) { return '<option value="' + i + '"' + (String(sel || 0) === String(i) ? ' selected' : '') + '>' + esc(x.zh) + '</option>'; }).join('') + (sel && sel.lat ? '<option value="gps" selected>📍 我設定的位置</option>' : '');
@@ -2285,7 +2484,7 @@ function renderFree() {
   $('frStops').innerHTML = c.list.map(function (s, i) {
     var leg = frLeg(prev, s), bk = frBack(s); prev = s;
     return (a.noplan ? (i ? '<div style="height:10px"></div>' : '') : '<div class="fr-leg">🚶 ' + (i ? '' : '從集合點') + '走約 ' + leg + ' 分</div>') +
-      '<div class="fr-stop"><div class="hd"><div class="no" style="background:' + FRK[s.k][2] + '">' + (i + 1) + '</div><div><h3>' + esc(s.ko) + '</h3><div class="muted">' + FRK[s.k][0] + ' ' + esc(s.zh) + '</div></div></div>' +
+      '<div class="fr-stop"><div class="hd" data-it="' + s.id + '" role="button" tabindex="0"><div class="no" style="background:' + FRK[s.k][2] + '">' + (i + 1) + '</div><div><h3>' + esc(s.ko) + '</h3><div class="muted">' + FRK[s.k][0] + ' ' + esc(s.zh) + '</div></div><span class="go">看 ›</span></div>' +
       '<p>' + esc(s.buy) + '</p>' +
       '<div class="fr-kv"><span>現在</span><span>' + frSt(s) + (frOffDay(s) ? '<br><b style="color:var(--bad)">⚠️ ' + frOffDay(s) + '</b>' : '') + '</span><span>營業</span><span>' + (s.hours ? esc(s.hours) : un) + '</span><span>價格</span><span>' + (s.price ? esc(s.price) : un) + '</span>' + (s.pay ? '<span>付款</span><span>' + esc(s.pay) + '</span>' : '') + '<span>推薦</span><span>' + esc(s.ev) + '</span><span>停留</span><span>約 ' + s.stay + ' 分</span></div>' +
       (s.note ? '<div class="note">' + esc(s.note) + '</div>' : '') +
@@ -2293,7 +2492,7 @@ function renderFree() {
       '<div class="fr-lk"><button type="button" data-it="' + s.id + '">🗺️ 介紹和導航</button>' + (s.yt ? '<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=' + encodeURIComponent(s.yt) + '">▶ 影片</a>' : '') + '</div></div>';
   }).join('') + (a.noplan ? '' : '<div class="fr-leg">🏁 走約 ' + frBack(c.list[c.list.length - 1]) + ' 分回到集合點</div>') + '<div style="height:12px"></div>';
   var ex = a.stops.filter(function (x) { return x.lv > 3; });
-  $('frMore').innerHTML = (ex.length ? '<h2>➕ 沒排進路線的備選</h2>' + ex.map(function (x) { return frRow(x); }).join('') : '') +
+  $('frMore').innerHTML = (ex.length ? '<h2>' + (a.id === 'eworld' ? '🍜 園內其他點心、餐廳、紀念品' : '➕ 沒排進路線的備選') + '</h2>' + ex.map(function (x) { return frRow(x); }).join('') : '') +
     '<h3>⚠️ 還沒確認的</h3>' + a.un.map(function (x) { return '<div class="note">・' + esc(x) + '</div>'; }).join('') +
     '<div class="note">店家位置取自 OpenStreetMap 街道與門牌推算，導航請按 NAVER 或 Kakao。</div>';
 }
@@ -2374,7 +2573,7 @@ function renderDayCard(stops) {
       var rt = routeOf(d), fail = routeBusy[d.id] === 'fail';
       return stops.map(function (s, i) {
         var leg = i ? (rt ? '<span class="leg">🚌 ' + legTxt(rt.legs[i - 1]) + '</span>' : '<span class="leg">🚌 ' + (fail ? '車程待確認' : '車程查詢中…') + '</span>') : '';
-        return (i ? '<span class="arr">→</span>' + leg + '<span class="arr">→</span>' : '') + '<span class="rt" style="--c:' + d.color + '"><i>' + s.n + '</i>' + esc(s.pl.zh) + '</span>';
+        return (i ? '<span class="arr">→</span>' + leg + '<span class="arr">→</span>' : '') + '<button type="button" class="rt" data-pl="' + s.pl.id + '" style="--c:' + d.color + '"><i>' + s.n + '</i>' + esc(s.pl.zh) + ' ›</button>';
       }).join('');
     })();
   var rts = d.id !== 'all' && routeOf(d), sum = '';
@@ -2448,7 +2647,7 @@ function renderMap() {
       '<div class="right"><b>' + fmt(p.d) + ' m</b><div class="muted">步行約 ' + walk + ' 分</div></div></div>' +
       '<div style="margin-top:4px"><span class="tag ' + p.t + '">' + TYPE_LABEL[p.t] + '</span>' + ((p.t === 'bank' || p.t === 'atm') ? '<span class="tag">' + esc(b.zh) + '</span>' : '') + (ui ? '<span class="tag">' + ui + '</span>' : '') + warn + '</div>' +
       (p.note ? '<div style="font-size:13px;margin-top:4px">' + esc(p.note) + '</div>' : '') +
-      '<div class="muted" style="font-size:13px;margin-top:2px">📍 近「' + esc(p.stop.pl.zh) + '」｜手續費 ' + feeTxt + (p.t !== 'fx' ? '（參考值，以 ATM 畫面為準）' : '') + '</div>' +
+      '<div class="muted" style="font-size:13px;margin-top:2px">📍 近「' + esc(p.stop.pl.zh) + '」｜手續費 ' + feeTxt + (p.t !== 'fx' ? '（參考值，以 ATM 畫面為準）' : '') + '</div><div class="tap">看介紹和位置 ›</div>' +
       '<div class="pbtns"><button type="button" data-copy="' + esc(ko || title) + '">複製韓文貼 NAVER</button>' +
       '<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lon + '">Google 地圖</a>' +
       '<a target="_blank" rel="noopener" href="https://map.kakao.com/link/map/' + encodeURIComponent(ko || title) + ',' + p.lat + ',' + p.lon + '">Kakao</a></div></div>';
@@ -2481,31 +2680,25 @@ function renderMap() {
     if (s.dup) return;
     L.circle([s.pl.lat, s.pl.lon], { radius: 800, color: s.color, weight: 1, fillOpacity: 0.05, interactive: false }).addTo(layer);
     var ic = L.divIcon({ className: '', html: '<div class="mk stop" style="background:' + s.color + '">' + (d.id === 'all' ? '•' : s.n) + '</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
-    L.marker([s.pl.lat, s.pl.lon], { icon: ic, zIndexOffset: 1000 }).bindPopup('<b>' + (d.id === 'all' ? esc(s.day.label) + '｜' : s.n + '. ') + esc(s.pl.zh) + '</b><br>' + esc(s.pl.ko)).addTo(layer);
+    L.marker([s.pl.lat, s.pl.lon], { icon: ic, zIndexOffset: 1000 }).on('click', function () { plOpen(s.pl.id); }).addTo(layer);
     pts.push([s.pl.lat, s.pl.lon]);
   });
   eatData.marks.forEach(function (m) {
     if (!isFinite(m.lat)) return;
     var ic = L.divIcon({ className: '', html: '<div class="mk" style="background:' + (m.buy ? '#c62f2f' : '#5c3d99') + ';font-size:14px">' + EAT_ICON[m.kind] + '</div>', iconSize: [26, 26], iconAnchor: [13, 13] });
-    L.marker([m.lat, m.lon], { icon: ic, zIndexOffset: 900 }).bindPopup('<b>' + (m.buy ? '⭐建議購買 ' : '') + esc(m.zh) + '</b><br>₩' + esc(m.price || '待確認') + (m.approx ? '<br><span style="color:#888">位置約略</span>' : '')).addTo(layer);
+    L.marker([m.lat, m.lon], { icon: ic, zIndexOffset: 900 }).on('click', function () { frOpen(m.s); }).addTo(layer);
   });
   list.forEach(function (p) {
     var fee = feeOf(p);
     var ic = L.divIcon({ className: '', html: '<div class="mk" style="background:' + TYPE_COLOR[p.t] + '">' + TYPE_ICON[p.t] + '</div>', iconSize: [24, 24], iconAnchor: [12, 12] });
     var m = L.marker([p.lat, p.lon], { icon: ic })
       .bindTooltip(esc(poiFull(p)), { direction: 'top', offset: [0, -10] })
-      .bindPopup('<b>' + esc(poiTitle(p)) + '</b>' + (poiKo(p) && poiFull(p) !== poiTitle(p) ? '<br>（' + esc(poiKo(p)) + '）' : '') + '<br>' + TYPE_LABEL[p.t] + '｜' + fmt(p.d) + ' m' + (fee != null ? '<br>手續費約 ' + won(fee) : ''))
       .addTo(layer);
-    m.on('click', function () { focusCard(p.key); });
+    m.on('click', function () { poiOpen(p.key); });
     markers[p.key] = m;
   });
   if (pts.length === 1) map.setView(pts[0], 15);
   else if (pts.length) map.fitBounds(L.latLngBounds(pts).pad(0.25));
-}
-function focusCard(k) {
-  Array.prototype.forEach.call(document.querySelectorAll('.pcard.hl'), function (e) { e.classList.remove('hl'); });
-  var el = document.getElementById('pc-' + k);
-  if (el) { el.classList.add('hl'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 }
 function renderFeeTable() {
   var keys = BANK_ORDER.filter(function (k) { return k !== 'OTHER'; });
@@ -2518,7 +2711,7 @@ function renderFeeTable() {
   var h = '<tr><th>銀行</th><th style="text-align:right">機台手續費</th><th>外國卡</th></tr>';
   keys.forEach(function (k) {
     var b = BANKS[k];
-    h += '<tr><td><b>' + esc(b.zh) + '</b><div class="muted" style="font-size:11px">' + esc(b.ko) + '</div></td><td class="num">' + (b.fee != null ? '約 ' + won(b.fee) : '未知') + '</td><td>' + (b.global ? '通常可' : '多半不可') + (b.ui ? '｜' + b.ui : '') + '</td></tr>';
+    h += '<tr data-bk="' + k + '" role="button" tabindex="0"><td><b>' + esc(b.zh) + ' <span class="go">›</span></b><div class="muted" style="font-size:11px">' + esc(b.ko) + '</div></td><td class="num">' + (b.fee != null ? '約 ' + won(b.fee) : '未知') + '</td><td>' + (b.global ? '通常可' : '多半不可') + (b.ui ? '｜' + b.ui : '') + '</td></tr>';
   });
   $('feeTable').innerHTML = h;
 }
@@ -2595,13 +2788,14 @@ function renderAll() {
 
 /* ---------- tabs ---------- */
 function setTab(t) {
+  if (SH && SH.length) shEnd();
   P.tab = t;
   Array.prototype.forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === t); });
   Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function (s) { s.classList.toggle('on', s.id === 'tab-' + t); });
   saveP();
   if (t === 'map') setTimeout(renderMap, 30);
   if (t === 'meet') setTimeout(renderMeet, 30);
-  if (t === 'free') setTimeout(renderFree, 30); else if (typeof frClose === 'function') frClose();
+  if (t === 'free') setTimeout(renderFree, 30);
 }
 $('tabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTab(b.getAttribute('data-tab')); });
 
@@ -2635,14 +2829,7 @@ $('poiList').addEventListener('click', function (e) {
   if (cp) { copyText(cp.getAttribute('data-copy')); return; }
   if (e.target.closest('a')) return;
   var card = e.target.closest('.pcard');
-  if (!card || !map) return;
-  var m = markers[card.getAttribute('data-k')];
-  if (!m) return;
-  Array.prototype.forEach.call(document.querySelectorAll('.pcard.hl'), function (x) { x.classList.remove('hl'); });
-  card.classList.add('hl');
-  $('map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  map.setView(m.getLatLng(), 17);
-  m.openPopup();
+  if (card) poiOpen(card.getAttribute('data-k'));
 });
 $('typeChips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { var t = b.getAttribute('data-t'); P.types[t] = !P.types[t]; saveP(); renderMap(); } });
 $('sortSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { P.sort = b.getAttribute('data-s'); saveP(); renderMap(); } });
@@ -2928,12 +3115,12 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   var PHB = 'https://file.eworld.kr/board/';
   // 方位：官方導覽圖沒有指北標示。比對 Google 地圖上各設施位置後，導覽圖的上方約是東方（方位角約 95°）。g＝在導覽圖上的方向，r＝用 Google 地圖座標算出的實際方位，顯示時取八方位。
   var LEGS = {
-    '1': { no: '1', to: '어드벤처월드（冒險世界）', from: '정문（正門）', dist: '直線約 670 m', time: '10～15 分', g: 45, r: 140 },
-    '2': { no: '2', to: '다이나믹월드（動感世界）', from: '어드벤처월드（冒險世界）', dist: '直線約 150 m', time: '2～4 分', g: 315, r: 4 },
-    '3': { no: '3', to: '83타워（83 塔）', from: '다이나믹월드（動感世界）', dist: '直線約 230 m', time: '4～6 分，有上坡', g: 270, r: 11 },
-    '4': { no: '4', to: '스카이웨이 下車處（정문 正門旁）', from: '83타워（83 塔）4F 纜車站', dist: '纜車約 500 m', time: '搭乘時間官網查不到', g: 180, r: 286, cable: 1 },
-    '5': { no: '5', to: '매직월드（魔法世界）', from: '스카이웨이 下車處（正門旁）', dist: '直線約 320 m', time: '5～8 分', g: 45, r: 131 },
-    '6': { no: '6', to: '판타지월드（幻想世界）', from: '매직월드（魔法世界）', dist: '直線約 80 m', time: '1～3 分', g: 270, r: 16 },
+    '1': { no: '1', to: '매직월드（魔法世界）', from: '정문（正門）', dist: '直線約 320 m', time: '5～8 分', g: 45, r: 131 },
+    '2': { no: '2', to: '83타워（83 塔）', from: '매직월드（魔法世界）', dist: '直線約 260 m', time: '6～9 分，上坡和樓梯', g: 315, r: 74 },
+    '3': { no: '3', to: '다이나믹월드（動感世界）', from: '83타워（83 塔）', dist: '直線約 230 m', time: '4～6 分，下坡', g: 90, r: 191 },
+    '4': { no: '4', to: '어드벤처월드（冒險世界）', from: '다이나믹월드（動感世界）', dist: '直線約 150 m', time: '2～4 分', g: 135, r: 184 },
+    '5': { no: '5', to: '판타지월드（幻想世界）', from: '어드벤처월드（冒險世界）', dist: '直線約 420 m', time: '8～11 分', g: 225, r: 336 },
+    'C': { no: '', to: '스카이웨이（空中纜車）', from: '83타워（83 塔）4F 纜車站', dist: '往正門，約 500 m', time: '搭乘時間官網查不到', g: 180, r: 286, cable: 1 },
     'B': { no: 'S', to: '정문（正門）', from: '판타지월드（幻想世界）', dist: '直線約 290 m', time: '5～7 分', g: 180, r: 297 }
   };
   Object.keys(LEGS).forEach(function (k) { LEGS[k].k = k; });
@@ -2965,7 +3152,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       '<div class="ew-dirtxt"><b>' + (L.cable ? '🚡 ' : '🚶 ') + esc(L.dist) + '・' + esc(L.time) + '</b><span>從 ' + esc(L.from) + ' 出發</span><small>距離時間為估算</small></div>' + gpsLive(L) + '</div>';
   }
   function photoHtml(mk) {
-    if (!mk.ph) return '<div class="ew-ph none">官網無照片</div>';
+    if (!mk.ph) return '';
     var u = PHB + mk.ph;
     return '<figure class="ew-ph"><a href="' + u + '" target="_blank" rel="noopener noreferrer"><img src="' + u + '" alt="' + esc(mk.ko) + ' 官網實景照片" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="600" height="400"></a>' +
       '<div class="ew-ph-fail">照片沒載入（可能沒網路）。有網路時<a href="' + u + '" target="_blank" rel="noopener noreferrer">輕觸這裡開官網照片</a>。</div>' +
@@ -2978,23 +3165,24 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     fan: { ko: '판타지월드', en: 'FANTASY WORLD', zh: '幻想世界', chk: '판타지월드（幻想世界）的顏色是我從圖上標記判讀的，現場請以導覽圖為準。' },
     none: { ko: '導覽圖未列', en: '', zh: '83타워（83 塔）↔ 정문（正門）' }
   };
+  // 身高、時間、停駛：官網設施頁（src＝頁碼），2026/12/23 逐項看過。身高都是「이상」（含那個數字）
   var RIDES = [
-    { id: 'r1', leg: '1', top: 1, m: [{ z: 'adv', n: 17, ph: '20260311/1773238449_293_%EC%B9%B4%EB%A9%9C%EB%B0%B1.jpg', ko: '카멜백', en: 'Camelback Coaster' }], zh: '駱駝背雲霄飛車', h: '110 cm 以上', why: '110 cm 以上可單獨坐；全長 1,010 公尺，夠刺激但不嚇人', tags: [['warn', '11:00 才開']], open: '11:00' },
-    { id: 'r2', leg: '1', top: 1, m: [{ z: 'adv', n: 2, ph: '20260311/1773238509_627_%EB%B2%94%ED%8D%BC%EC%B9%B4.jpg', ko: '범퍼카', en: 'Bumper Car' }], zh: '碰碰車', h: '120 cm 以上', why: '120 cm 以上可以自己開，最容易玩得開心' },
-    { id: 'r3', leg: '2', top: 1, m: [{ z: 'dyn', n: 10, ph: '20260311/1773237283_334_%ED%97%88%EB%A6%AC%EC%BC%80%EC%9D%B8.jpg', ko: '허리케인', en: 'Hurricane Coaster' }], zh: '颶風雲霄飛車', h: '120 cm 以上', why: '120 cm 以上', tags: [['warn', '10:30～18:20']], open: '10:30', close: '18:20' },
-    { id: 'r4', leg: '2', m: [{ z: 'dyn', n: 2, ph: '20260311/1773237208_262_%EB%B0%94%EC%9D%B4%ED%82%B9.jpg', ko: '바이킹', en: 'Viking' }], zh: '大海盜船', h: '120 cm 以上', why: '120 cm 以上，經典必玩' },
-    { id: 'r5', leg: '2', m: [{ z: 'dyn', n: 12, ph: '20260311/1773236621_190_%EB%A9%94%EA%B0%80%EC%8A%A4%EC%9C%99360.jpg', ko: '메가스윙', en: 'Mega Swing', chk: '編號 12 是我從導覽圖判讀的（圖上設施畫面寫 메가스윙360），現場請再核對。' }], zh: '360 度大擺錘', h: '135 cm 以上', why: '官網限 135 cm 以上，剛好在門檻，現場量身可能不過；園內最刺激，怕的話跳過', tags: [['red', '先量身高']] },
-    { id: 'r6', leg: '2', m: [{ z: 'dyn', n: 11, ph: '20260311/1773236657_193_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%8B%B8%EC%9D%B4%ED%81%B4.jpg', ko: '스카이사이클', en: 'Sky Cycle', chk: '編號 11 是我從導覽圖判讀的；官網設施頁拼成 스카이싸이클，是同一項。' }], zh: '天空腳踏車', h: '130 cm 以上（120～130 cm 要大人陪）', why: '130 cm 以上，一車 2 人，可以和大人一起踩', tags: [['warn', '11:30～18:20']], open: '11:30', close: '18:20' },
-    { id: 'r7', leg: '1', m: [{ z: 'adv', n: 4, ph: '20260311/1773236840_489_%EC%A0%9C%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%8A%A4.jpg', ko: '제트레이스', en: 'Jet Race' }], zh: '噴射飛機', h: '110 cm 以上（90～110 cm 要大人陪）', why: '110 cm 以上，可自己控制升降', tags: [['warn', '到 18:20']], close: '18:20' },
-    { id: 'r8', leg: '5', m: [{ z: 'mag', n: 14, ph: '20260311/1773237371_967_%EB%8B%8C%EC%9E%90%EA%B1%B0%EB%B6%81%EC%9D%B4.jpg', ko: '닌자거북이', en: 'Ninza Turtle' }], zh: '忍者龜', h: '110 cm 以上（90～110 cm 要大人陪）', why: '可單獨玩', tags: [['warn', '13:30～18:20']], open: '13:30', close: '18:20' },
-    { id: 'r9', leg: '5', m: [{ z: 'mag', n: 6, ph: '20260311/1773237053_190_%EB%A7%A4%EC%A7%81%EC%97%B4%EC%B0%A8.jpg', ko: '매직열차', en: 'Magic Train' }], zh: '魔法列車', h: '110 cm 以上（90～110 cm 要大人陪）', why: '可單獨玩，家庭版小雲霄飛車' },
-    { id: 'r10', leg: '2', m: [{ z: 'dyn', n: 6, ph: '20260311/1773236711_677_%EB%B2%8C%EB%A3%AC%EB%A0%88%EC%9D%B4%EC%8A%A4.jpg', ko: '벌룬레이스', en: 'Balloon Race' }], zh: '熱氣球', h: '120 cm 以上（100～120 cm 要大人陪）', why: '可單獨玩，溫和' },
-    { id: 'r11', leg: '5', m: [{ z: 'mag', n: 11, ph: '20260311/1773236931_788_%EC%8A%A4%EC%9C%84%ED%8B%B0%EC%BB%B5.jpg', ko: '스위티 컵', en: 'Sweety Cup' }], zh: '咖啡杯', h: '100 cm 以上（90～100 cm 要大人陪）', why: '可單獨玩' },
-    { id: 'r12', leg: '6', m: [{ z: 'fan', n: 22, ph: '20260311/1773237119_174_%EC%95%8C%EB%A6%AC%EB%94%98.jpg', ko: '알라딘', en: 'Aladdin' }], zh: '阿拉丁城堡迷宮', h: '120 cm 以上', why: '120 cm 以上，步行式城堡迷宮' },
-    { id: 'r13', leg: '6', m: [{ z: 'fan', n: 15, ph: '20260311/1773238543_528_%EA%B3%A0%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg', ko: '고스트 하우스', en: 'Ghost House' }], zh: '鬼屋', h: '兒童要和監護人同行', why: '官網規定兒童要和監護人同行；怕鬼就跳過', tags: [['red', '要大人陪']] },
-    { id: 'r14', leg: '6', m: [{ z: 'fan', n: 21, ph: '20260311/1773237155_69_%ED%9B%84%EB%A3%B8%EB%9D%BC%EC%9D%B4%EB%93%9C.jpg', ko: '후룸라이드', en: 'Flume Ride' }], zh: '激流泛舟', h: '100 cm 以上', why: '可單獨玩，但會濕，12 月天冷' },
-    { id: 'r15', leg: '5', m: [{ z: 'mag', n: 21, ph: '20260311/1773236900_799_%ED%9A%8C%EC%A0%84%EB%AA%A9%EB%A7%88.jpg', ko: '회전목마', en: 'Merry Go Round', zh: '旋轉木馬', h: '135 cm 可單獨坐' }, { z: 'adv', n: 21, ph: '20260310/1773165644_1_%EC%A3%BC%EC%A3%BC%ED%8C%9C.jpg', ko: '주주팜 회전목마', en: "Ether's Stellar Carousel", zh: '動物農場旋轉木馬', h: '105 cm 以上' }], zh: '旋轉木馬（兩座）', h: '', why: '對大一點的孩子偏幼稚；動物農場那座 18:20 收' },
-    { id: 'r16', leg: '4', m: [{ z: 'none', n: 0, ph: '20260311/1773237234_503_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%A8%EC%9D%B4.jpg', ko: '스카이웨이', en: 'Skyway' }], zh: '空中纜車', h: '全年齡可搭', why: '全年齡可搭；路線裡當成從 83 塔回正門的交通', tags: [['', '10:00～21:50']] }
+    { id: 'r1', leg: '4', top: 1, src: 39, m: [{ z: 'adv', n: 17, ph: '20260311/1773238449_293_%EC%B9%B4%EB%A9%9C%EB%B0%B1.jpg', ko: '카멜백', en: "Camelback Coaster" }], zh: '駱駝背雲霄飛車', h: '110 cm 以上', why: '全長 1,010 公尺，夠刺激但不嚇人，官網人氣前幾名', tags: [['warn', '13:00 才開']], open: '13:00' },
+    { id: 'r2', leg: '4', top: 1, src: 34, m: [{ z: 'adv', n: 2, ph: '20260311/1773238509_627_%EB%B2%94%ED%8D%BC%EC%B9%B4.jpg', ko: '범퍼카', en: "Bumper Car" }], zh: '碰碰車', h: '120 cm 以上', why: '可以自己開，最容易玩得開心', tags: [] },
+    { id: 'r3', leg: '3', top: 1, src: 43, m: [{ z: 'dyn', n: 10, ph: '20260311/1773237283_334_%ED%97%88%EB%A6%AC%EC%BC%80%EC%9D%B8.jpg', ko: '허리케인', en: "Hurricane Coaster" }], zh: '颶風雲霄飛車', h: '120 cm 以上', why: '速度快的雲霄飛車，早收，先玩', tags: [['warn', '11:00～18:20']], open: '11:00', close: '18:20' },
+    { id: 'r4', leg: '3', top: 1, src: 15, m: [{ z: 'dyn', n: 2, ph: '20260311/1773237208_262_%EB%B0%94%EC%9D%B4%ED%82%B9.jpg', ko: '바이킹', en: "Viking" }], zh: '大海盜船', h: '120 cm 以上', why: '經典必玩，怕的話坐中間', tags: [] },
+    { id: 'r7', leg: '4', top: 1, src: 35, m: [{ z: 'adv', n: 4, ph: '20260311/1773236840_489_%EC%A0%9C%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%8A%A4.jpg', ko: '제트레이스', en: "Jet Race" }], zh: '噴射飛機', h: '110 cm 以上', why: '可以自己控制升降', tags: [['warn', '到 18:20']], close: '18:20' },
+    { id: 'r9', leg: '1', top: 1, src: 25, m: [{ z: 'mag', n: 6, ph: '20260311/1773237053_190_%EB%A7%A4%EC%A7%81%EC%97%B4%EC%B0%A8.jpg', ko: '매직열차', en: "Magic Train" }], zh: '魔法列車', h: '110 cm 以上', why: '家庭版小雲霄飛車，適合第一個玩', tags: [] },
+    { id: 'r12', leg: '5', top: 1, src: 23, m: [{ z: 'fan', n: 22, ph: '20260311/1773237119_174_%EC%95%8C%EB%A6%AC%EB%94%98.jpg', ko: '알라딘', en: "Aladdin" }], zh: '阿拉丁城堡迷宮', h: '120 cm 以上', why: '用走的城堡迷宮，不能穿拖鞋、涼鞋、洞洞鞋', tags: [['warn', '12:30～19:50']], open: '12:30', close: '19:50' },
+    { id: 'r17', leg: '4', src: 37, m: [{ z: 'adv', n: 14, ko: '뮤직익스프레스', en: "Music Express" }], zh: '音樂快車', h: '100 cm 以上', why: '轉圈加速的音樂列車，官網人氣前幾名', tags: [] },
+    { id: 'r10', leg: '3', src: 41, m: [{ z: 'dyn', n: 6, ph: '20260311/1773236711_677_%EB%B2%8C%EB%A3%AC%EB%A0%88%EC%9D%B4%EC%8A%A4.jpg', ko: '벌룬레이스', en: "Balloon Race" }], zh: '熱氣球', h: '120 cm 以上', why: '溫和，可以看風景', tags: [['warn', '到 19:50']], close: '19:50' },
+    { id: 'r11', leg: '1', src: 29, m: [{ z: 'mag', n: 11, ph: '20260311/1773236931_788_%EC%8A%A4%EC%9C%84%ED%8B%B0%EC%BB%B5.jpg', ko: '스위티컵', en: "Sweety Cup" }], zh: '咖啡杯', h: '100 cm 以上', why: '溫和，剛進園暖身', tags: [] },
+    { id: 'r15', leg: '1', src: 33, m: [{ z: 'mag', n: 21, ph: '20260311/1773236900_799_%ED%9A%8C%EC%A0%84%EB%AA%A9%EB%A7%88.jpg', ko: '회전목마', en: "Merry Go Round" }], zh: '旋轉木馬', h: '沒有身高限制', why: '拍照好看，幾乎不用等的話再坐', tags: [] },
+    { id: 'r5', leg: '3', opt: 1, src: 45, m: [{ z: 'dyn', n: 12, ph: '20260311/1773236621_190_%EB%A9%94%EA%B0%80%EC%8A%A4%EC%9C%99360.jpg', ko: '메가스윙360', en: "Mega Swing", chk: '編號 12 是我從導覽圖判讀的，現場請再核對。' }], zh: '360 度大擺錘', h: '135 cm 以上（含 135）', why: '園內最刺激。官網寫未滿 135 cm 不能坐，現場會量身，由工作人員決定', tags: [['red', '現場確認']] },
+    { id: 'r18', leg: '3', opt: 1, src: 46, m: [{ z: 'dyn', n: 14, ko: '에어레이스', en: "Air Race" }], zh: '空中飛行賽', h: '120 cm 以上', why: '飛機會 360 度翻轉，很刺激。這個月停過，有沒有開現場確認', tags: [['warn', '13:30～18:20'], ['red', '現場確認']], open: '13:30', close: '18:20' },
+    { id: 'r13', leg: '5', opt: 1, src: 16, m: [{ z: 'fan', n: 15, ph: '20260311/1773238543_528_%EA%B3%A0%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg', ko: '고스트하우스', en: "Ghost House" }], zh: '鬼屋', h: '100 cm 以上，兒童要和 18 歲以上監護人一起進去', why: '怕鬼就跳過', tags: [['red', '要大人陪']] },
+    { id: 'r14', leg: '5', opt: 1, src: 22, m: [{ z: 'fan', n: 21, ph: '20260311/1773237155_69_%ED%9B%84%EB%A3%B8%EB%9D%BC%EC%9D%B4%EB%93%9C.jpg', ko: '후룸라이드', en: "Flume Ride" }], zh: '激流泛舟', h: '100 cm 以上', why: '會濕，12 月很冷，想玩就排最後', tags: [['warn', '會濕']] },
+    { id: 'r16', leg: 'C', opt: 1, src: 49, m: [{ z: 'none', n: 0, ph: '20260311/1773237234_503_%EC%8A%A4%EC%B9%B4%EC%9D%B4%EC%9B%A8%EC%9D%B4.jpg', ko: '스카이웨이', en: "Skyway" }], zh: '空中纜車', h: '沒有身高限制', why: '83 塔 4 樓和正門之間，腳痠時可以搭。時開時停，有開再搭', tags: [['red', '現場確認']] }
   ];
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -3006,24 +3194,26 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   function zoneTxt(r) { return r.m.map(function (mk) { var z = ZONES[mk.z]; return mk.z === 'none' ? '導覽圖未列' : z.ko + '（' + z.zh + '）'; }).join('／'); }
   function buildRides() {
     var box = document.getElementById('ewRides'); if (!box) return;
-    box.innerHTML = RIDES.map(function (r) {
+    function card(r) {
       var two = r.m.length > 1;
       var tags = (r.tags || []).map(function (t) { return '<span class="ew-tag ' + t[0] + '">' + esc(t[1]) + '</span>'; }).join('');
       return '<div class="ew-ride z-' + r.m[0].z + (r.top ? ' top' : '') + '" data-id="' + r.id + '"' + (r.open ? ' data-open="' + r.open + '"' : '') + (r.close ? ' data-close="' + r.close + '"' : '') + '>' +
         '<div class="ew-badges">' + r.m.map(function (mk) { return badge(mk, two ? 'sm' : ''); }).join('') + '</div>' +
-        '<div><div class="ew-meta"><b>' + r.rank + '</b>' + esc(zoneTxt(r)) + '</div>' +
+        '<div><div class="ew-meta"><b>' + (r.opt ? '➕' : r.rank) + '</b>' + esc(zoneTxt(r)) + '</div>' +
         '<div class="ko">' + esc(r.m.map(function (mk) { return mk.ko; }).join('／')) + '</div>' +
         '<div class="en">' + esc(r.m.map(function (mk) { return mk.en; }).join(' / ')) + '</div>' +
-        '<div class="zh">' + esc(r.zh) + '</div><div class="why">' + esc(r.why) + '</div>' + tags + '<span class="ew-st"></span>' +
-        '<div class="tap">輕觸放大對照 ›</div></div>' +
+        '<div class="zh">' + esc(r.zh) + '</div><div style="font-size:14px;font-weight:700">📏 ' + esc(r.h) + '</div><div class="why">' + esc(r.why) + '</div>' + tags + '<span class="ew-st"></span>' +
+        '<div class="tap">看介紹和位置 ›</div></div>' +
         '<button class="ew-done" type="button" aria-label="玩過">✓</button></div>';
-    }).join('');
+    }
+    box.innerHTML = RIDES.filter(function (r) { return !r.opt; }).map(card).join('');
+    var b2 = document.getElementById('ewRides2'); if (b2) b2.innerHTML = RIDES.filter(function (r) { return r.opt; }).map(card).join('');
     Array.prototype.forEach.call(sec.querySelectorAll('.ew-pl li[data-r]'), function (li) {
       var r = BY[li.getAttribute('data-r')]; if (!r) return;
-      li.innerHTML = r.m.map(function (mk) { return badge(mk); }).join('') + '<span><span class="k">' + esc(r.m.map(function (mk) { return mk.ko; }).join('／')) + '</span> <span class="c">' + esc(r.zh) + '</span></span>';
+      li.innerHTML = r.m.map(function (mk) { return badge(mk); }).join('') + '<span><span class="k">' + esc(r.m.map(function (mk) { return mk.ko; }).join('／')) + '</span> <span class="c">' + esc(r.zh) + '｜' + esc(r.h) + (r.open ? '｜' + r.open + ' 開' : '') + '</span></span>';
     });
   }
-  var sheet = null, sheetIn = null, lastFocus = null;
+  var sheet = null, sheetIn = null, lastFocus = null, zMap = null;
   function openSheet(id) {
     var r = BY[id]; if (!r) return;
     sheet = sheet || document.getElementById('ewSheet'); sheetIn = sheetIn || document.getElementById('ewSheetIn'); if (!sheet) return;
@@ -3036,11 +3226,16 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         ((mk.h || r.h) ? '<div class="ew-sh-rows">📏 ' + esc(mk.h || r.h) + '</div>' : '');
     }).join('');
     var times = (r.tags || []).map(function (t) { return esc(t[1]); }).join('・');
-    var L = LEGS[r.leg]; if (L) h += '<div class="ew-sh-leg"><div class="ew-sh-legh">📍 第 ' + L.no + ' 站 ' + esc(L.to) + '</div>' + dirSvg(L) + '</div>';
-    h += '<div class="ew-sh-rows">🏆 推薦第 ' + r.rank + ' 名' + (times ? '<br>🕒 ' + times : '') + '<br>' + esc(r.why) + '</div>';
-    h += '<button type="button" class="ew-sh-close" data-close="1">關閉</button>';
+    h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號') + '。</div>';
+    var L = LEGS[r.leg]; if (L) h += '<div class="ew-sh-leg"><div class="ew-sh-legh">📍 ' + (L.no ? '第 ' + L.no + ' 站 ' : '') + esc(L.to) + '</div>' + dirSvg(L) + '</div>';
+    h += '<div class="ew-sh-rows">' + (r.opt ? '➕ 順路，有空再加' : '🏆 推薦第 ' + r.rank + ' 名') + (times ? '<br>🕒 ' + times : '') + '<br>' + esc(r.why) + '</div>';
+    h += '<p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction/' + r.src + '" target="_blank" rel="noopener">官網這一項的頁面</a>，2026/12/23 看的</p>';
+    h = '<div class="ew-sh-top"><b>' + esc(r.m[0].ko) + '（' + esc(r.zh) + '）</b><button type="button" class="ew-sh-close ew-sh-x" aria-label="關閉，回到清單">✕</button></div>' + h;
+    h += '<button type="button" class="ew-sh-close" data-close="1">✕ 關閉，回到清單</button>';
     sheetIn.innerHTML = h.replace(/ loading="lazy"/g, ''); lastFocus = document.activeElement;
     lockBg(); sheet.classList.remove('hidden'); sheetIn.scrollTop = 0;
+    if (zMap) { zMap.remove(); zMap = null; }
+    var zb = sheetIn.querySelector('[data-zmap]'); if (zb && window.krwZoneMap) zMap = window.krwZoneMap(zb, zb.getAttribute('data-zmap'));
     var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus({ preventScroll: true });
   }
   // iPhone Safari 只設 overflow:hidden 鎖不住背景，改成把 body 固定在原位，關閉時捲回原處
@@ -3102,7 +3297,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     mag: { lat: 35.85269, lon: 128.56381, name: '매직월드（魔法世界）一帶', src: 'Google 地圖上 매직열차（魔法列車）的位置' },
     fan: { lat: 35.85340, lon: 128.56406, name: '판타지월드（幻想世界）一帶', src: '取 Google 地圖上 후룸라이드（激流泛舟）和 할리스커피（Hollys 咖啡）兩點的中間，座標為估計', est: 1 }
   };
-  var LEGT = { '1': 'adv', '2': 'dyn', '3': 'tower', '5': 'mag', '6': 'fan', 'B': 'gate' };
+  var LEGT = { '1': 'mag', '2': 'tower', '3': 'dyn', '4': 'adv', '5': 'fan', 'B': 'gate' };
   function liveDial() {
     var t = ''; for (var i = 0; i < 360; i += 45) t += '<line x1="48" y1="12" x2="48" y2="' + (i % 90 ? 16 : 19) + '" stroke="#94a3b8" stroke-width="2" transform="rotate(' + i + ' 48 50)"/>';
     return '<svg viewBox="0 0 96 96" class="ew-cmp ew-lcmp" aria-hidden="true">' +
