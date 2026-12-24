@@ -207,8 +207,8 @@ a.lnk:first-of-type{border-top:0}
 .ew-big{display:block;text-align:center;text-decoration:none;background:var(--navy);color:#fff;border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:10px}
 .ew-off{font-size:13px;color:var(--sub);text-align:center;margin:4px 0 12px}
 /* 官方導覽圖編號色塊 */
-.ew-sec,.z-dyn,.z-mag,.z-adv,.z-fan,.z-none{--zc:#6b7280}
-.z-dyn{--zc:#2b6cb0}.z-mag{--zc:#d97b0f}.z-adv{--zc:#8e4a8a}.z-fan{--zc:#c23b3b}.z-none{--zc:#8a93a3}
+.ew-sec,.z-dyn,.z-mag,.z-adv,.z-fan,.z-none,.z-tower{--zc:#6b7280}
+.z-dyn{--zc:#2b6cb0}.z-mag{--zc:#d97b0f}.z-adv{--zc:#8e4a8a}.z-fan{--zc:#c23b3b}.z-none{--zc:#8a93a3}.z-tower{--zc:#1f4f8f}
 .ew-zones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
 .ew-zone{border-left:8px solid var(--zc);background:#f6f7fa;border-radius:10px;padding:8px 10px;font-weight:800;font-size:15px;color:var(--zc);line-height:1.25}
 .ew-zone small{display:block;font-weight:600;font-size:13px;color:var(--ink)}
@@ -250,6 +250,7 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ew-pl.ew-opt{opacity:.85}
 .ew-sh-close{display:block;width:100%;height:54px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-size:18px;font-weight:800;margin-top:12px}
 .ew-sh-close.ew-sh-x{flex:0 0 auto;width:44px;height:44px;margin:0;border-radius:50%;background:#eef1f6;color:var(--ink);font-size:17px}
+@media (max-width:360px){.ew-sh-mark{grid-template-columns:84px 1fr;gap:10px}.ew-sh-num{width:84px;height:84px;font-size:46px}.ew-sh-ko{font-size:26px}.ew-sh-zh{font-size:19px}}
 /* 官網照片、方位指向圖 */
 .ew-ph{margin:0 0 12px;border-radius:14px;overflow:hidden;background:#eef1f6}
 .ew-ph a{display:block}
@@ -293,33 +294,64 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ew-gpsnote ul{margin:4px 0 0;padding-left:18px}
 .ew-gpsnote li{margin:2px 0}
 @media (max-width:360px){.ew-live{grid-template-columns:76px minmax(0,1fr)}}
-/* E-World 自動排路線 */
-.ep-g{font-weight:800;font-size:14px;margin:12px 0 4px}
-.ep-c{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:7px}
-.ep-c button{position:relative;text-align:left;border:1.5px solid var(--line);border-left:7px solid var(--zc);background:#fff;border-radius:12px;padding:7px 34px 7px 9px;min-height:56px;font-size:15px;font-weight:700;line-height:1.3;color:var(--ink)}
-.ep-c button small{display:block;font-size:12px;font-weight:500;color:var(--sub)}
-.ep-c button.on{border-color:var(--navy);border-left-color:var(--zc);background:#eef3ff}
-.ep-c button i{position:absolute;right:7px;top:7px;min-width:24px;height:24px;border-radius:12px;background:var(--navy);color:#fff;font-style:normal;font-size:14px;line-height:24px;text-align:center}
-.ep-c button.no{opacity:.6}
+/* E-World 三步排路線 */
+.ep-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}
+.ep-tabs button{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:56px;padding:6px 2px;font-size:15px;font-weight:800;color:var(--sub);line-height:1.25}
+.ep-tabs button b{display:block;font-size:18px}
+.ep-tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.ep-h{font-size:20px;font-weight:900;margin:2px 0 2px}
+.ep-g{font-weight:800;font-size:15px;margin:14px 0 4px;color:var(--zc)}
+.ep-it{display:grid;grid-template-columns:42px minmax(0,1fr) 58px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.ep-it .ck{width:38px;height:38px;border-radius:10px;border:2.5px solid #b9c0cf;background:#fff;color:#fff;font-size:22px;font-weight:900;line-height:32px;text-align:center;padding:0}
+.ep-it.on .ck{background:#c62f2f;border-color:#c62f2f}
+.ep-it.on{background:#fff5f3;border-radius:12px}
+.ep-it .m{border:0;background:none;text-align:left;padding:0;min-width:0;color:var(--ink);font-size:14px;line-height:1.4}
+.ep-it .m b{display:block;font-size:17px;line-height:1.3}
+.ep-it .m .f{display:block;font-weight:700}
+.ep-it .m .f i{font-style:normal;white-space:nowrap;margin-right:8px}
+.ep-it .inf{border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:48px;font-size:14px;font-weight:700;color:var(--blue);padding:0}
+.ep-it.no{opacity:.62}
+.ep-next{position:sticky;bottom:0;z-index:300;background:linear-gradient(rgba(255,255,255,0),#fff 22%);padding:16px 0 10px;margin-top:6px}
+.ep-next .btn{width:100%;margin:0;background:#c62f2f;border-color:#c62f2f;color:#fff;font-size:18px;min-height:56px}
+.ep-wx{display:grid;gap:8px;margin:10px 0}
+.ep-wx button{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:64px;padding:8px 14px;font-size:18px;font-weight:800;color:var(--ink);text-align:left;line-height:1.3}
+.ep-wx button small{display:block;font-size:14px;font-weight:500;color:var(--sub)}
+.ep-wx button.on{border-color:#c62f2f;background:#fff5f3}
 .ep-set{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .ep-set label.f{margin-top:6px}
 .ep-seg{display:flex;gap:6px;margin:6px 0}
 .ep-seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;min-height:48px;padding:6px 4px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
 .ep-seg button.on{background:var(--navy);border-color:var(--navy);color:#fff}
-.ep-sum{background:#eef3ff;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;margin:10px 0 4px}
-.ep-sum small{display:block;font-weight:500;font-size:13px;color:var(--sub);margin-top:2px}
-.ep-row{display:grid;grid-template-columns:46px minmax(0,1fr) 44px 44px;gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--line);background:#fff}
+.ep-sum{background:#eef3ff;border-radius:12px;padding:10px 12px;font-size:16px;font-weight:800;margin:10px 0 4px}
+.ep-sum small{display:block;font-weight:500;font-size:14px;color:var(--sub);margin-top:2px}
+.ep-off{font-size:14px;line-height:1.5;background:#fff5f3;border:1px solid #f1c4bb;border-radius:12px;padding:8px 12px;margin:8px 0}
+.ep-row{position:relative;padding:12px 0 12px 50px;border-top:1px solid var(--line);background:#fff}
+.ep-row .no{position:absolute;left:0;top:12px;width:40px;height:40px;border-radius:12px;background:var(--zc);color:#fff;font-size:19px;font-weight:900;line-height:40px;text-align:center}
+.ep-row .tm{font-size:15px;font-weight:800;color:var(--zc)}
+.ep-row .nm{border:0;background:none;padding:0;text-align:left;font-size:18px;font-weight:800;line-height:1.3;color:var(--ink);display:block;width:100%}
+.ep-row small{display:block;font-size:14px;color:var(--sub)}
+.ep-row .bt{display:flex;gap:6px;margin-top:6px}
+.ep-row .bt button{flex:1;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);padding:4px 2px}
+.ep-row .bt button.go{border-color:var(--blue);color:var(--blue)}
+.ep-row .bt button.y{border-color:#f1c4bb;color:#c62f2f}
+.ep-row .al{font-size:14px;margin-top:6px;line-height:1.9}
+.ep-row .al button{border:1px solid var(--line);background:#f6f7fa;border-radius:999px;padding:5px 10px;font-size:14px;color:var(--ink);margin:0 4px 0 0}
 .ep-row.drag{position:relative;z-index:5;box-shadow:0 6px 18px rgba(15,27,51,.25);border-radius:12px;border-top-color:transparent}
-.ep-row .h{width:46px;height:56px;border:0;border-radius:10px;background:#f1f3f8;color:var(--sub);font-size:22px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.ep-row .m{cursor:pointer;min-width:0}
-.ep-row .m b{font-size:16px;line-height:1.3;display:block}
-.ep-row .m span.tm{font-size:14px;font-weight:800;color:var(--zc)}
-.ep-row .m small{display:block;font-size:13px;color:var(--sub)}
-.ep-row .x{width:44px;height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:13px;font-weight:700;color:var(--sub);padding:0;line-height:1.2}
-.ep-row .x.y{color:#c62f2f;border-color:#f1c4bb}
+.ep-row .h{position:absolute;right:0;top:10px;width:48px;height:48px;border:0;border-radius:10px;background:#f1f3f8;color:var(--sub);font-size:22px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ep-guide{margin-top:8px}
 .ep-out{border-top:1px solid var(--line);padding:9px 0;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .ep-out small{display:block;color:var(--sub);font-size:13px}
 .ep-out button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--blue)}
+.ep-more{margin:10px 0;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.ep-more>summary,.ew-fold>summary{cursor:pointer;font-weight:800;font-size:16px;min-height:48px;display:flex;align-items:center;list-style:none}
+.ep-more>summary::after,.ew-fold>summary::after{content:"▾";margin-left:auto;color:var(--sub)}
+.ep-more[open]>summary::after,.ew-fold[open]>summary::after{content:"▴"}
+.ep-more>summary::-webkit-details-marker,.ew-fold>summary::-webkit-details-marker{display:none}
+.ew-fold{padding-top:4px;padding-bottom:4px}
+.ew-fold[open]{padding-bottom:16px}
+.ep-sb{display:flex;gap:8px;margin-top:10px}
+.ep-sb button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;min-height:50px;font-size:16px;font-weight:800;color:var(--ink)}
+.ep-sb button.on{border-color:#c62f2f;background:#fff5f3;color:#c62f2f}
 /* ===== 自由活動路線 ===== */
 #tabs{grid-template-columns:repeat(4,1fr)}
 #tabs button{font-size:12.5px;white-space:nowrap}
@@ -740,55 +772,66 @@ table.rank tr[data-bk] .go{color:var(--blue)}
   <section class="tab" id="tab-ew">
     <div class="card ew-hero">
       <h2>🎢 이월드（E-World 樂園）攻略</h2>
-      <div class="muted">대구（大邱）｜兒童 3～4 小時玩法｜資料來自 E-World 官網，2026/12/23 查詢</div>
+      <div class="muted">勾想玩的 → 選天氣 → 看路線</div>
       <div class="ew-now"><span>韓國現在時間</span><b id="ewClock">--:--</b></div>
-      <div class="ew-offst" id="ewOff">離線照片：檢查中…</div>
-      <div class="muted" style="margin-top:6px" id="ewClockNote">設施卡片會依韓國時間標出「還沒開／已收」</div>
+      
     </div>
 
     <nav class="ew-jump" id="ewJump">
-      <a href="#ew-plan">🧭 自動排</a>
-      <a href="#ew-rank">🏆 名次</a>
-      <a href="#ew-route">🚶 路線</a>
+      <a href="#ew-plan">🧭 排路線</a>
       <a href="#ew-food">🍜 吃飯</a>
+      <a href="#ew-tips">⚠️ 注意</a>
       <a href="#ew-fee">💰 費用</a>
       <a href="#ew-tower">🗼 83塔</a>
-      <a href="#ew-tips">⚠️ 注意</a>
+      <a href="#ew-rank">📋 對照表</a>
+      <a href="#ew-route">🗺️ 地圖</a>
     </nav>
 
-    <!-- 自動排路線 -->
+    <!-- 三步排路線 -->
     <div class="card ew-sec" id="ew-plan">
-      <h2>🧭 自動排路線</h2>
-      <h3>1. 時間和天氣</h3>
-      <div class="ep-set">
-        <div><label class="f" for="epIn">幾點開始玩</label><input class="inp" type="time" id="epIn"></div>
-        <div><label class="f" for="epOut">幾點要集合離開</label><input class="inp" type="time" id="epOut"></div>
-        <div><label class="f" for="epFrom">從哪裡開始</label><select class="inp" id="epFrom"></select></div>
-        <div><label class="f" for="epTo">在哪裡集合</label><select class="inp" id="epTo"></select></div>
-        <div><label class="f" for="epQ">每項含排隊抓幾分</label><select class="inp" id="epQ"><option value="10">10 分（人少）</option><option value="15">15 分</option><option value="20">20 分</option><option value="30">30 分（人多）</option><option value="45">45 分（很多人）</option></select></div>
-        <div><label class="f" for="epH">女兒身高 cm（可不填）</label><input class="inp" type="number" inputmode="numeric" id="epH" placeholder="例如 135"></div>
+      <div class="ep-tabs" id="epTabs"><button type="button" data-v="1"><b>①</b>勾想玩的</button><button type="button" data-v="2"><b>②</b>選天氣</button><button type="button" data-v="3"><b>③</b>看路線</button></div>
+      <div id="epP1">
+        <div class="ep-h">想玩哪些？點一下就勾</div>
+        <div class="muted">先勾的先排。不勾也可以，直接看推薦路線。</div>
+        <div class="lb-r" id="epSort"></div>
+        <div id="epPick"></div>
+        <div class="fr-lk"><button type="button" id="epClr">全部不勾，重來</button></div>
+        <div class="ep-next"><button class="btn" type="button" id="epN1"></button></div>
       </div>
-      <div class="ep-seg" id="epRain"><button type="button" data-v="no">☀️ 沒下雨</button><button type="button" data-v="til">🌦 中途會停</button><button type="button" data-v="all">🌧 一直下</button></div>
-      <div id="epTilBox"><label class="f" for="epTil">預估幾點雨停，之後才排戶外</label><input class="inp" type="time" id="epTil"></div>
-      <div class="fr-lk" id="epInBox"><button type="button" id="epAddIn">➕ 加入 83 塔裡面的溜冰場、螢光動物園、展望台</button></div>
-      <h3>2. 照想玩的順序點</h3>
-      <div class="muted">先點的就是第 1 想玩，再點一次取消。時間不夠時，先留順序在前面的。</div>
-      <div class="fr-lk"><button type="button" id="epClr">全部清空，讓女兒重點一次</button><button type="button" id="epDef">換回網站推薦的 11 項</button></div>
-      <div id="epPick"></div>
-      <h3>3. 排好的路線</h3>
-      <div class="ep-seg" id="epMode"><button type="button" data-v="auto">🧭 自動排順路</button><button type="button" data-v="wish">⭐ 照想玩順序</button><button type="button" data-v="man">✋ 我自己拉</button></div>
-      <button class="btn ghost" type="button" id="epNow">📍 從現在這個時間重新排</button>
-      <div class="ep-sum" id="epSum" aria-live="polite"></div>
-      <div id="epList"></div>
-      <div id="epLeft"></div>
-      <p class="ew-note">按住左邊 ☰ 上下拉就能換順序。「✓」是玩過了，會從現在的時間和這一區接著排；「停駛」是現場沒開，按了會自動重排剩下的。走路時間用直線距離估，停留時間是估的，都不是官方數字。</p>
-      <p class="ew-note"><b>哪些確定是室內：</b>只有 83 塔裡面的項目。알라딘（阿拉丁迷宮）、고스트하우스（鬼屋）、범퍼카（碰碰車）下雨有沒有開，官網沒有寫，選下雨時照排但會標「先問現場」。其他遊樂設施下雨時一律先不排。</p>
-      <p class="ew-src">溜冰場時間：<a href="https://www.waug.com/ko/activities/107462" target="_blank" rel="noopener">售票網站</a>。設施時間是官網 2026/12/23 平日的，聖誕節可能不同。</p>
+      <div id="epP2" class="hidden">
+        <div class="ep-h">今天天氣？</div>
+        <div id="epWx"></div>
+        <div class="ep-wx" id="epRain"><button type="button" data-v="til">🌦 上午下雨，之後放晴<small id="epTilTx"></small></button><button type="button" data-v="all">🌧 一直下雨<small>只排 83 塔室內，和可能照開的項目</small></button><button type="button" data-v="no">☀️ 沒下雨<small>全部都能排，照順路走</small></button></div>
+        <p class="ew-note"><b>官網寫的：</b>天氣變差時，設施可能不預告就停；檢查過可能再開。官網沒有寫哪幾項下雨會停，所以「下雨先不排戶外」是推斷。風大時，高的設施也可能臨時停，這也是推斷。</p>
+        <details class="ep-more"><summary>⚙️ 改時間、排隊、身高</summary>
+          <div class="ep-set">
+            <div><label class="f" for="epIn">幾點開始玩</label><input class="inp" type="time" id="epIn"></div>
+            <div><label class="f" for="epOut">幾點離開</label><input class="inp" type="time" id="epOut"></div>
+            <div><label class="f" for="epTil">幾點雨停</label><input class="inp" type="time" id="epTil"></div>
+            <div><label class="f" for="epQ">每項含排隊</label><select class="inp" id="epQ"><option value="10">10 分（人少）</option><option value="15">15 分</option><option value="20">20 分</option><option value="30">30 分（人多）</option><option value="45">45 分（很多人）</option></select></div>
+            <div><label class="f" for="epFrom">從哪裡開始</label><select class="inp" id="epFrom"></select></div>
+            <div><label class="f" for="epTo">最後回到</label><select class="inp" id="epTo"></select></div>
+            <div><label class="f" for="epH">兒童身高 cm</label><input class="inp" type="number" inputmode="numeric" id="epH" placeholder="不填就不限"></div>
+          </div></details>
+        <div class="ep-next"><button class="btn" type="button" id="epN2">看路線 ›</button></div>
+      </div>
+      <div id="epP3" class="hidden">
+        <div class="ep-h" id="epT3"></div>
+        <div class="ep-seg" id="epMode"></div>
+        <div class="ep-sum" id="epSum" aria-live="polite"></div>
+        <div class="ep-off" id="epOffNote"></div>
+        <div id="epList"></div>
+        <div id="epAdd"></div>
+        <button class="btn ghost" type="button" id="epNow">⏱ 從現在的時間重新排</button>
+        <div id="epLeft"></div>
+        <p class="ew-note">午餐固定在 83타워（83 塔）。走路時間用直線距離估，停留時間也是估的。現場沒開就按「停駛」，會換上附近的替代。</p>
+      </div>
     </div>
 
+    <div class="ew-offst" id="ewOff" style="margin:0 0 12px">離線照片：檢查中…</div>
+
     <!-- 名次 -->
-    <div class="card ew-sec" id="ew-rank">
-      <h2>🏆 路線裡的 11 項（依推薦名次）</h2>
+    <details class="card ew-sec ew-fold" id="ew-rank"><summary>📋 官方編號對照、沒排進來的</summary>
       <div class="muted">左邊色塊＝官方導覽圖（가이드맵）上的區域顏色和編號，和紙本或官網導覽圖一一對應。輕觸任一項會放大顯示，方便在現場對照招牌。玩過按右邊 ✓，只存在這支手機。</div>
       <div class="ew-zones">
         <span class="ew-zone z-dyn">다이나믹월드<small>動感世界</small></span>
@@ -810,11 +853,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
       </ul>
       <p class="ew-note">停駛名單每天不一樣，當天進園前再看一次官網的 운휴정보（停駛資訊）。導覽圖上還有 <span class="ew-no z-dyn">15</span>스카이드롭（自由落體）和 <span class="ew-no z-fan">25</span>워킹데드 라이드（陰屍路），官網設施列表目前沒有，有沒有開查不到。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction" target="_blank" rel="noopener">官網設施列表</a>、<a href="https://eworld.kr/tower/joy/entertainment" target="_blank" rel="noopener">83 塔設施列表</a></p>
-    </div>
+    </details>
 
     <!-- 路線 -->
-    <div class="card ew-sec" id="ew-route">
-      <h2>🚶 從正門出發的路線</h2>
+    <details class="card ew-sec ew-fold" id="ew-route"><summary>🗺️ 園區地圖、方位、原本的固定路線</summary>
       <div class="muted">照園區地形繞一圈，每一區只去一次，不走回頭路。較晚開的 카멜백（駱駝背雲霄飛車）和 알라딘（阿拉丁迷宮）排在午餐後，走到時應該都開了。</div>
       <svg class="ew-map" viewBox="0 0 340 400" role="img" aria-label="路線示意圖（自繪，非官網地圖）" style="margin-top:10px">
         <defs><marker id="ewArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker></defs>
@@ -862,11 +904,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
       <div class="ew-step"><div class="n z-fan">5</div><h3>판타지월드（幻想世界）</h3><div class="ew-dir" data-leg="5"></div><p>往正門方向走回來。這一區也有紀念品店，離開前順便逛。</p><ol class="ew-play ew-pl"><li data-r="r12"></li></ol><p class="ew-note">➕ 有空再加：</p><ol class="ew-play ew-pl ew-opt"><li data-r="r13"></li><li data-r="r14"></li></ol><p class="ew-note">알라딘（阿拉丁迷宮）不能穿拖鞋、涼鞋、洞洞鞋進去，大包包也不行。</p><div class="fr-lk"><button type="button" data-itk="비비프렌즈스토어">🎁 小熊周邊店</button></div></div>
       <div class="ew-step"><div class="n s">S</div><h3>回 정문（正門）</h3><div class="ew-dir" data-leg="B"></div><p>直走回城堡大門。</p></div>
       <p class="ew-note"><b>時間怎麼抓：</b>走路 40 分、午餐 50 分、11 項每項 10～15 分（含排隊），大約 3 小時半到 4 小時，是估算。站與站之間直線合計約 1.7 公里，實際走步道約 2 公里、30～45 分鐘（不含各區內走動和排隊）。官網沒有寫任何距離或步行時間；這些數字是用 Google 地圖上各設施位置量的直線距離，帶小孩每分鐘 50～70 公尺換算，實際走步道會再多一些。官網沒有園內步行導航，現場請看園內指標。</p>
-    </div>
+    </details>
 
     <!-- 吃飯 -->
-    <div class="card ew-sec" id="ew-food">
-      <h2>🍜 吃飯在哪</h2>
+    <details class="card ew-sec ew-fold" id="ew-food"><summary>🍜 吃飯在哪</summary>
       <h3>83타워（83 塔）裡</h3>
       <div class="muted">點一下看介紹、時間和位置。</div>
       <div id="ewEatT"></div>
@@ -875,11 +916,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
       <div id="ewEatZ"></div>
       <p class="ew-note">官網只寫在哪一區，沒有寫詳細位置，到了看招牌。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/facilities/cafeteria" target="_blank" rel="noopener">官網餐飲頁</a></p>
-    </div>
+    </details>
 
     <!-- 費用 -->
-    <div class="card ew-sec" id="ew-fee">
-      <h2>💰 費用（官網，韓元）</h2>
+    <details class="card ew-sec ew-fold" id="ew-fee"><summary>💰 費用（官網，韓元）</summary>
       <div class="muted">已買套票或團體票的人，以實際票種為準，不確定含哪些項目請問售票方。</div>
       <div class="ew-fee"><div class="t">주간자유이용권（日間自由券：入園＋遊樂設施）</div><div class="p"><span>成人 <b>₩49,000</b></span><span>兒童 <b>₩39,000</b></span></div><div class="ew-note">上面的設施（含 스카이웨이 纜車）都在自由券內，不用另付。官網沒逐項寫「含在自由券」，是依「自由券＝入園＋遊樂設施」推定。</div></div>
       <div class="ew-fee"><div class="t">83타워 전망대（83 塔展望台，77F）</div><div class="p"><span>成人 <b>₩18,000</b></span><span>兒童 <b>₩14,000</b></span></div><div class="ew-note">不在自由券內；持自由券本人 5 折（以成人價計約 ₩9,000）。官網票價表標題被圖片蓋住，依頁面位置與備註判斷是展望台。</div></div>
@@ -889,11 +929,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
       <div class="ew-fee"><div class="t">要另外付、官網查不到金額的</div><ul class="ew-list"><li>午餐、零食</li><li>동물농장 주주팜（ZooZoo Farm 動物農場）餵食：官網有「먹이 판매（飼料販售）」</li><li>投幣設施、季節活動設施（例如 스노우월드 雪橇場）：官網寫另外收費</li></ul></div>
       <p class="ew-note">兒童價：官網寫適用 36 個月～13 歲，依證件上的年紀算，要帶能證明年紀的證件（出國就帶護照）。</p>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/price/ticket/ticket" target="_blank" rel="noopener">官網票價</a>、<a href="https://eworld.kr/tower/service/price" target="_blank" rel="noopener">83 塔票價</a>、<a href="https://eworld.kr/home/joy/animal" target="_blank" rel="noopener">주주팜（動物農場）</a></p>
-    </div>
+    </details>
 
     <!-- 83 塔 -->
-    <div class="card ew-sec" id="ew-tower">
-      <h2>🗼 83타워（83 塔）在哪</h2>
+    <details class="card ew-sec ew-fold" id="ew-tower"><summary>🗼 83타워（83 塔）在哪</summary>
       <ul class="ew-list">
         <li><b>位置</b>：官網地圖上在園區左上角，和 정문（正門）在對角線兩端。</li>
         <li><b>距離</b>：官網查不到；路線裡的公尺數是估算。</li>
@@ -901,11 +940,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <li><b>樓層</b>：77F 展望台；售票處 4F，平日 11:00～21:00、週末 11:00～22:00，關門前 30 分鐘停止入場。83F 스카이라운지（空中酒廊）官網標「準備開幕」。</li>
       </ul>
       <p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction/49" target="_blank" rel="noopener">空中纜車</a>、<a href="https://eworld.kr/tower/joy/entertainment/12" target="_blank" rel="noopener">展望台</a></p>
-    </div>
+    </details>
 
     <!-- 注意 -->
-    <div class="card ew-sec" id="ew-tips">
-      <h2>⚠️ 注意事項</h2>
+    <details class="card ew-sec ew-fold" id="ew-tips"><summary>⚠️ 注意事項、營業時間</summary>
       <h3>12 月營業時間（官網）</h3>
       <table class="ew-tbl">
         <tr><td>週一～週四</td><td class="r">10:00～21:00</td></tr>
@@ -938,7 +976,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <li>스카이드롭（自由落體）、워킹데드라이드（陰屍路遊樂設施）是否營運</li>
       </ul>
       <a class="ew-big" href="https://eworld.kr/" target="_blank" rel="noopener">🌐 開 E-World 官網看當天停駛資訊</a>
-    </div>
+    </details>
     <div class="ew-sheet hidden" id="ewSheet" role="dialog" aria-modal="true" aria-label="導覽圖對照">
       <div class="ew-sheet-in" id="ewSheetIn"></div>
     </div>
@@ -3476,6 +3514,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     adv: { ko: '어드벤처월드', en: 'ADVENTURE WORLD', zh: '冒險世界' },
     mag: { ko: '매직월드', en: 'MAGIC WORLD', zh: '魔法世界' },
     fan: { ko: '판타지월드', en: 'FANTASY WORLD', zh: '幻想世界', chk: '판타지월드（幻想世界）的顏色是我從圖上標記判讀的，現場請以導覽圖為準。' },
+    tower: { ko: '83타워', en: '83 TOWER', zh: '83 塔裡面' },
     none: { ko: '導覽圖未列', en: '', zh: '83타워（83 塔）↔ 정문（正門）' }
   };
   // 身高、時間、停駛：官網設施頁（src＝頁碼），2026/12/23 逐項看過。身高都是「이상」（含那個數字）
@@ -3550,10 +3589,11 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }).join('');
     var times = (r.tags || []).map(function (t) { return esc(t[1]); }).join('・');
     h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號') + '。</div>';
-    var L = LEGS[r.leg]; if (L) h += '<div class="ew-sh-leg"><div class="ew-sh-legh">📍 ' + (L.no ? '第 ' + L.no + ' 站 ' : '') + esc(L.to) + '</div>' + dirSvg(L) + '</div>';
-    h += '<div class="ew-sh-rows">' + (r.opt ? '➕ 順路，有空再加' : '🏆 推薦第 ' + r.rank + ' 名') + (times ? '<br>🕒 ' + times : '') + '<br>' + esc(r.why) + '</div>';
+    h += '<div class="ew-sh-leg"><div class="ew-sh-legh">🧭 從你現在的位置走過去</div>' + gpsRow(id) + '</div>';
+    h += '<div class="ew-sh-rows">' + (r.rank ? (r.opt ? '➕ 有空再加' : '🏆 推薦第 ' + r.rank + ' 名') + '<br>' : '') + (times ? '🕒 ' + times + '<br>' : '') + esc(r.why || '') + '</div>';
+    if (window.krwEpBtns) h += window.krwEpBtns(id);
     if (rec(r)) h += '<div class="ew-sh-rows" style="font-weight:400">' + rec(r).rec + '</div>';
-    h += '<p class="ew-src">來源：<a href="https://eworld.kr/home/joy/attraction/' + r.src + '" target="_blank" rel="noopener">官網這一項的頁面</a>，2026/12/23 看的</p>';
+    h += '<p class="ew-src">來源：<a href="' + (r.src ? 'https://eworld.kr/home/joy/attraction/' + r.src : r.url || 'https://eworld.kr/home/joy/attraction') + '" target="_blank" rel="noopener">' + (r.src ? '官網這一項的頁面' : '官網') + '</a></p>';
     h = '<div class="ew-sh-top"><b>' + esc(r.m[0].ko) + '（' + esc(r.zh) + '）</b><button type="button" class="ew-sh-close ew-sh-x" aria-label="關閉，回到清單">✕</button></div>' + h;
     h += '<button type="button" class="ew-sh-close" data-close="1">✕ 關閉，回到清單</button>';
     sheetIn.innerHTML = h.replace(/ loading="lazy"/g, ''); lastFocus = document.activeElement;
@@ -3608,7 +3648,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var row = e.target.closest('.ew-ride[data-id], .ew-pl li[data-r]');
     if (row) { openSheet(row.getAttribute('data-id') || row.getAttribute('data-r')); return; }
     var a = e.target.closest('.ew-jump a');
-    if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (a) { e.preventDefault(); var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { if (t.tagName === 'DETAILS') t.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
   });
   /* ---------- 即時方向（GPS＋手機方向感測），直接顯示在每站方位圖旁 ----------
      位置只在這支手機上計算，不上傳、不存檔；離開 E-World 分頁、切到別的 App 或鎖螢幕就停止定位。
@@ -3636,6 +3676,20 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     return '<div class="ew-live off" data-gleg="' + L.k + '"><figure>' + liveDial() + '<figcaption>即時方向</figcaption></figure>' +
       '<div class="ew-live-t"><b class="ew-live-h">輕觸一次啟用即時方向</b><span class="ew-live-d">用 GPS 指向' + esc(p.name) + '</span>' +
       '<small>' + (p.est ? '座標為估計' : '座標：Google 地圖') + '</small></div></div>';
+  }
+  // 有 Google 標記的項目指到那一點，其他指到那一區的中心
+  var GPX = { r1: [35.84992, 128.56596], r3: [35.85129, 128.56608], r5: [35.85044, 128.56646], r18: [35.84998, 128.56743], r14: [35.85275, 128.56466], r9: [35.85269, 128.56381], zoo: [35.84938, 128.56653] };
+  var RZ = { '1': 'mag', '2': 'tower', '3': 'dyn', '4': 'adv', '5': 'fan', 'C': 'tower' };
+  function ptOf(k) {
+    if (LEGT[k]) return GPT[LEGT[k]]; if (GPT[k]) return GPT[k];
+    var r = BY[k]; if (!r) return null; var g = GPX[k], z = GPT[RZ[r.leg]];
+    return g ? { lat: g[0], lon: g[1], name: r.m[0].ko + '（' + r.zh + '）', hit: 1 } : { lat: z.lat, lon: z.lon, name: z.name, est: 1 };
+  }
+  function gpsRow(k) {
+    var p = ptOf(k); if (!p) return '';
+    return '<div class="ew-live off" data-gleg="' + k + '"><figure>' + liveDial() + '<figcaption>即時方向</figcaption></figure>' +
+      '<div class="ew-live-t"><b class="ew-live-h">點這裡，箭頭就會帶路</b><span class="ew-live-d">指向' + esc(p.name) + '</span>' +
+      '<small>' + (p.hit ? '位置：Google 地圖' : '位置是這一區的中心，到了看招牌') + '。要允許「位置」和「動作與方向」。</small></div></div>';
   }
   var G = { asked: false, run: false, wid: null, pos: null, acc: null, hs: null, oriOk: null, err: '', cal: false, raf: 0, demoT: null, t0: 0 };
   function rad(d) { return d * Math.PI / 180; }
@@ -3671,7 +3725,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var rows = document.querySelectorAll('.ew-live[data-gleg]'); if (!rows.length) return;
     var haveH = G.hs != null;
     Array.prototype.forEach.call(rows, function (row) {
-      var pt = GPT[LEGT[row.getAttribute('data-gleg')]]; if (!pt) return;
+      var pt = ptOf(row.getAttribute('data-gleg')); if (!pt) return;
       var h = row.querySelector('.ew-live-h'), d = row.querySelector('.ew-live-d'), arr = row.querySelector('.ew-larr');
       row.querySelector('.ew-lrose').setAttribute('transform', 'rotate(' + (haveH ? -G.hs : 0).toFixed(1) + ' 48 50)');
       row.querySelector('.ew-lfwd').style.display = haveH ? '' : 'none';
@@ -3743,8 +3797,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   if (GPS_ON) {
     document.addEventListener('click', function (e) {
       if (G.asked || !sec.classList.contains('on')) return;
-      var sh = document.getElementById('ewSheet');
-      if (sec.contains(e.target) || (sh && sh.contains(e.target))) gActivate();
+      if (e.target.closest('.ew-live,[data-gps]')) gActivate();
     }, true);
     document.addEventListener('visibilitychange', gSync);
     window.addEventListener('pagehide', gStopSensors);
@@ -3753,7 +3806,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var north = sec.querySelector('.ew-north');
     if (north) {
       var nt = document.createElement('div'); nt.className = 'ew-gpsnote';
-      nt.innerHTML = '<b>📍 即時方向</b>每站左邊多了一個「即時方向」圓盤：在這個專區輕觸一次就啟用，之後一路自動跟著你轉。' +
+      nt.innerHTML = '<b>📍 即時方向</b>點一次「即時方向」圓盤就啟用，之後一路跟著你轉。' +
         '<ul><li>iPhone 會問兩次權限：「位置」和「動作與方向」，都選「允許」。</li>' +
         '<li>園區裡 GPS 常差 10～50 m，箭頭是直線方向；實際請走步道、看現場標誌。</li>' +
         '<li>在台灣或離園區 5 km 以上時，每個箭頭都會指向大邱的 이월드（E-World），到了園區才會分別指向各站。</li>' +
@@ -3806,53 +3859,69 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   if (pre) pre.addEventListener('click', function () { offSync(true); });
   window.addEventListener('online', function () { offSync(false); });
   setTimeout(function () { offSync(false); }, 2500);
-  /* ---------- 自動排路線 ----------
+  /* ---------- 三步排路線 ----------
      走路分鐘＝兩區座標的直線距離 ×1.3 ÷ 每分鐘 60 公尺；進出 83 塔有坡和樓梯，多加 3 分。全部是估算。 */
   (function () {
     var box = document.getElementById('epList'); if (!box) return;
     var $ = function (id) { return document.getElementById(id); };
-    var EK = 'krwtool.ew.plan.v1', LEGZ = { '1': 'mag', '3': 'dyn', '4': 'adv', '5': 'fan', 'C': 'tower' };
+    var EK = 'krwtool.ew.plan.v2', LEGZ = { '1': 'mag', '3': 'dyn', '4': 'adv', '5': 'fan', 'C': 'tower' };
     var ZN = { gate: '정문（正門）', mag: '매직월드（魔法世界）', fan: '판타지월드（幻想世界）', dyn: '다이나믹월드（動感世界）', adv: '어드벤처월드（冒險世界）', tower: '83타워（83 塔）' };
-    // w：in＝在 83 塔裡面，ask＝下雨有沒有開官網沒寫，out＝下雨先不排
+    var LUNCH = '애슐리퀸즈 대구이월드점（83타워 1F）';
+    // w：in＝在 83 塔裡面，ask＝下雨有沒有開官網沒寫、推斷可能照開，out＝下雨先不排（推斷）
     var ITEMS = [], IT = {};
     function add(o) { ITEMS.push(o); IT[o.id] = o; }
     RIDES.forEach(function (r) {
       var mm = /(\d+) cm/.exec(r.h);
-      add({ id: r.id, z: LEGZ[r.leg], ko: r.m[0].ko, zh: r.zh, min: mm ? +mm[1] : 0, open: r.open, close: r.close, w: { r2: 1, r12: 1, r13: 1 }[r.id] ? 'ask' : 'out', ride: 1, to: r.leg === 'C' ? 'gate' : '', tag: { r5: '會量身高', r18: '12 月停過', r13: '大人要陪', r14: '會濕', r16: '時開時停' }[r.id] || '' });
+      add({ id: r.id, z: LEGZ[r.leg], ko: r.m[0].ko, zh: r.zh, min: mm ? +mm[1] : 0, open: r.open, close: r.close, w: { r2: 1, r12: 1, r13: 1 }[r.id] ? 'ask' : 'out', ride: 1, to: r.leg === 'C' ? 'gate' : '', tag: { r5: '現場量身高', r18: '本月停過', r13: '大人要陪', r14: '會濕', r16: '時開時停' }[r.id] || '' });
     });
-    add({ id: 'lunch', z: 'tower', ko: '애슐리퀸즈', zh: '午餐，1F 自助吧', stay: 60, open: '11:00', w: 'in', tag: '另付費' });
-    add({ id: 'rink', z: 'tower', ko: '아이스링크', zh: '溜冰場，2F', stay: 60, open: '11:00', close: '19:00', w: 'in', tag: '另付費，7 歲以上' });
-    add({ id: 'glow', z: 'tower', ko: '글로우사파리', zh: '螢光動物園，2F', stay: 45, w: 'in', tag: '另付費，時間沒查到' });
-    add({ id: 'deck', z: 'tower', ko: '전망대', zh: '展望台，77F', stay: 30, open: '11:00', close: '21:30', w: 'in', tag: '另付費' });
-    var OFF23 = '12/23 停駛';
-    add({ id: 'x1', z: 'dyn', ko: '스카이싸이클', zh: '天空腳踏車', min: 130, w: 'out', ride: 1, tag: OFF23 });
-    add({ id: 'x2', z: 'mag', ko: '닌자거북이', zh: '忍者龜', min: 110, w: 'out', ride: 1, tag: OFF23 });
-    add({ id: 'x3', z: 'mag', ko: '코코몽 비행선', zh: '可可夢飛船', min: 110, w: 'out', ride: 1, tag: OFF23 });
-    add({ id: 'x4', z: 'mag', ko: '코코몽 관람차', zh: '可可夢摩天輪', min: 0, w: 'out', ride: 1, tag: OFF23 + '，身高問現場' });
-    add({ id: 'x5', z: 'adv', ko: '주주팜 회전목마', zh: '動物農場旋轉木馬', min: 105, w: 'out', ride: 1, tag: OFF23 });
-    add({ id: 'x6', z: 'adv', ko: '부메랑', zh: '迴力鏢雲霄飛車', min: 140, w: 'out', ride: 1, tag: OFF23 });
-    add({ id: 'x7', z: 'dyn', ko: '탬버린', zh: '鈴鼓轉盤', min: 140, w: 'out', ride: 1, tag: '' });
-    add({ id: 'x8', z: 'fan', ko: '스노우월드', zh: '雪橇場', min: 0, w: 'out', ride: 1, tag: '另付費，時間和身高沒查到' });
-    var BASE = ['lunch'].concat(RIDES.filter(function (r) { return !r.opt; }).map(function (r) { return r.id; }));
-    var S = { tin: '10:30', tout: '15:30', from: 'gate', to: 'gate', q: 20, h: '', rain: 'til', til: '12:00', sel: BASE.slice(), man: [], mode: 'auto', off: {}, mine: 0 };
-    try { var o = JSON.parse(localStorage.getItem(EK)); if (o) Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; }); } catch (e) {}
-    S.sel = S.sel.filter(function (i) { return IT[i]; });
+    // 沒有寫進推薦路線的：補一份簡短介紹，一樣能點開看位置和方向
+    function more(o, n, en, why, tags, url) {
+      add(o); var leg = { mag: '1', tower: '2', dyn: '3', adv: '4', fan: '5' }[o.z];
+      BY[o.id] = { id: o.id, leg: leg, m: [{ z: o.z, n: n, ko: o.ko, en: en }], zh: o.zh, h: o.max ? '限 90～130 cm' : o.min ? o.min + ' cm 以上' : o.nh || '', why: why, tags: tags || [], url: url };
+    }
+    var TW = 'https://eworld.kr/tower/joy/entertainment', S23 = '12/23 停駛過';
+    more({ id: 'deck', z: 'tower', ko: '83타워 전망대', zh: '展望台，77F', stay: 30, open: '11:00', close: '21:30', w: 'in', tag: '套票沒含就另付', nh: '沒有身高限制' }, '塔', 'Observatory', '在 83 塔 77 樓看大邱，室內。售票處在 4 樓。', [['warn', '11:00 起']], TW);
+    more({ id: 'glow', z: 'tower', ko: '글로우사파리', zh: '螢光動物園，2F', stay: 40, w: 'in', tag: '另付費，時間沒查到', nh: '身高規定沒有查到' }, '塔', 'Glow Safari', '83 塔 2 樓，室內。票價看下面「費用」。', [['red', '開放時間沒有查到']], TW);
+    more({ id: 'rink', z: 'tower', ko: '아이스링크', zh: '溜冰場，2F', stay: 60, open: '11:00', close: '19:00', w: 'in', tag: '另付費，7 歲以上', nh: '沒寫身高，7 歲以上' }, '塔', 'Ice Rink', '83 塔 2 樓，室內。手套另收費。時間是售票網站寫的。', [['warn', '11:00～19:00']], TW);
+    more({ id: 'zoo', z: 'adv', ko: '동물농장 주주팜', zh: '動物農場', stay: 20, w: 'out', ride: 1, tag: '餵食另付費', nh: '身高規定沒有查到' }, '農', 'ZooZoo Farm', '看羊駝、兔子、鳥，可以買飼料餵。開放時間沒有查到。', [], 'https://eworld.kr/home/joy/animal');
+    more({ id: 'x8', z: 'fan', ko: '스노우월드', zh: '雪橇場', w: 'out', ride: 1, tag: '另付費，時間沒查到', nh: '身高規定沒有查到' }, '雪', 'Snow World', '季節活動，另外收費。時間、身高、位置都沒有查到，問現場。', []);
+    more({ id: 'x1', z: 'dyn', ko: '스카이싸이클', zh: '天空腳踏車', min: 130, w: 'out', ride: 1, tag: S23 }, 11, 'Sky Cycle', '在高架軌道上踩腳踏車。', [['red', S23 + '，先問現場']]);
+    more({ id: 'x2', z: 'mag', ko: '닌자거북이', zh: '忍者龜', min: 110, w: 'out', ride: 1, tag: S23 }, 14, '', '', [['red', S23 + '，先問現場']]);
+    more({ id: 'x3', z: 'mag', ko: '코코몽 비행선', zh: '可可夢飛船', min: 110, w: 'out', ride: 1, tag: S23 }, 12, '', '', [['red', S23 + '，先問現場']]);
+    more({ id: 'x4', z: 'mag', ko: '코코몽 관람차', zh: '可可夢摩天輪', w: 'out', ride: 1, tag: S23, nh: '身高規定問現場' }, 5, '', '', [['red', S23 + '，先問現場']]);
+    more({ id: 'x5', z: 'adv', ko: '주주팜 회전목마', zh: '動物農場旋轉木馬', min: 105, w: 'out', ride: 1, tag: S23 }, 21, '', '', [['red', S23 + '，先問現場']]);
+    more({ id: 'x6', z: 'adv', ko: '부메랑', zh: '迴力鏢雲霄飛車', min: 140, w: 'out', ride: 1 }, 9, 'Boomerang', '身高要 140 cm 以上。', []);
+    more({ id: 'x7', z: 'dyn', ko: '탬버린', zh: '鈴鼓轉盤', min: 140, w: 'out', ride: 1 }, 3, '', '身高要 140 cm 以上。', []);
+    [['k1', '미니카 레이싱', '迷你賽車', 10], ['k2', '미니 바이킹', '迷你海盜船', 9], ['k3', '날으는 코끼리', '飛天小象', 8], ['k4', '개구리점프', '青蛙跳', 3]].forEach(function (k) { more({ id: k[0], z: 'mag', ko: k[1], zh: k[2], min: 90, max: 130, w: 'out', ride: 1 }, k[3], '', '小小孩專用，超過 130 cm 不能坐。', []); });
+    IT.lunch = { id: 'lunch', z: 'tower', ko: '애슐리퀸즈', zh: '午餐，1F 自助吧', stay: 60, open: '11:00', w: 'in', tag: '另付費' };
+    var BASE = RIDES.filter(function (r) { return !r.opt; }).map(function (r) { return r.id; });
+    var S = { tin: '10:00', tout: '16:30', from: 'gate', to: 'gate', q: 20, h: 135, rain: 'til', til: '12:00', sel: [], man: [], mode: 'auto', rmode: 'auto', off: {}, open: {}, step: 1, so: 'z' };
+    try {
+      var o = JSON.parse(localStorage.getItem(EK)), o1 = o ? null : JSON.parse(localStorage.getItem('krwtool.ew.plan.v1'));
+      if (o) Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; });
+      else if (o1 && o1.mine) { S.sel = o1.sel || []; S.off = o1.off || {}; }
+    } catch (e) {}
+    S.sel = S.sel.filter(function (i) { return IT[i] && i !== 'lunch'; });
+    // 官網停駛名單：查好寫在 data/ew-off.json，這裡是連不上時的底
+    var OFFI = { at: '12/25 07:02', day: '12-25', ids: ['x6'] };
+    function today() { var d = new Date(Date.now() + 9 * 3600e3); return ('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2); }
+    function offi(id) { return OFFI.day === today() && OFFI.ids.indexOf(id) >= 0 && !S.open[id]; }
     function save() { try { localStorage.setItem(EK, JSON.stringify(S)); } catch (e) {} }
     function hm(m) { m = Math.round(m); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
+    function gd(a, b) { var p = GPT[a], q = GPT[b]; return geo(p.lat, p.lon, q.lat, q.lon); }
     function walk(a, b) {
       if (a === b) return a === 'gate' ? 0 : 2;
-      var p = GPT[a], q = GPT[b];
-      return Math.ceil(geo(p.lat, p.lon, q.lat, q.lon).d * 1.3 / 60) + (a === 'tower' || b === 'tower' ? 3 : 0);
+      return Math.ceil(gd(a, b).d * 1.3 / 60) + (a === 'tower' || b === 'tower' ? 3 : 0);
     }
     var WK = {}; Object.keys(ZN).forEach(function (a) { WK[a] = {}; Object.keys(ZN).forEach(function (b) { WK[a][b] = walk(a, b); }); });
-    function stay(i) { return i.ride ? +S.q : i.stay; }
+    function stay(i) { return i.stay || +S.q; }
     function earliest(i) { var o = i.open ? mins(i.open) : 600; return S.rain === 'til' && i.w === 'out' ? Math.max(o, mins(S.til)) : o; }
+    function cant(i) { return S.h && i.min && +S.h < i.min ? '身高要 ' + i.min + ' cm 以上' : S.h && i.max && +S.h > i.max ? '超過 ' + i.max + ' cm 不能坐' : ''; }
     // 一定排不進去的原因；空字串＝可以排
     function blocked(i) {
       if (S.off[i.id]) return '你標了停駛';
-      if (S.h && i.min && +S.h < i.min) return '身高要 ' + i.min + ' cm 以上';
-      if (S.rain === 'all' && i.w === 'out') return '一直下雨，先不排';
-      return '';
+      if (offi(i.id)) return '官網名單停駛（' + OFFI.at + ' 查）';
+      return cant(i) || (S.rain === 'all' && i.w === 'out' ? '一直下雨，戶外先不排' : '');
     }
     // 照順序走一遍；放不下的跳過並記原因
     function sim(ids) {
@@ -3860,14 +3929,15 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       ids.forEach(function (id) {
         var i = IT[id], w = WK[pos][i.z], a = t + w, s = Math.max(a, earliest(i)), f = s + stay(i), nx = i.to || i.z;
         if (i.close && s > mins(i.close)) { miss[id] = i.close + ' 就收，來不及'; return; }
-        if (f + WK[nx][S.to] > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，集合前排不下' : '集合前時間不夠'; return; }
-        rows.push({ i: i, w: w, a: a, s: s, f: f }); wait += s - a; wk += w; t = f; pos = nx;
+        if (f + WK[nx][S.to] > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，離開前排不下' : '離開前時間不夠'; return; }
+        rows.push({ i: i, p: pos, w: w, a: a, s: s, f: f }); wait += s - a; wk += w; t = f; pos = nx;
       });
       return { rows: rows, miss: miss, wait: wait, walk: wk + (rows.length ? WK[pos][S.to] : 0), end: rows.length ? t + WK[pos][S.to] : t, ok: !Object.keys(miss).length };
     }
+    var ORD = [];
     function cost(r) {
       var c = r.end + r.walk * 0.5;
-      r.rows.forEach(function (x) { if (x.i.id === 'lunch') c += Math.max(0, x.s - 750) + Math.max(0, 675 - x.s) * 0.3; else c += (x.s - 600) * 0.004 * Math.max(0, 12 - S.sel.indexOf(x.i.id)) / 12; });
+      r.rows.forEach(function (x) { var k = ORD.indexOf(x.i.id); if (x.i.id === 'lunch') c += Math.max(0, x.s - 750) * 3 + Math.max(0, 675 - x.s) * 0.3; else if (k >= 0) c += (x.s - 600) * 0.004 * Math.max(0, 12 - k) / 12; });
       return c;
     }
     function bestInsert(cur, id) {
@@ -3877,108 +3947,162 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     function improve(cur) {
       var c0 = cost(sim(cur)), go = true, guard = 0;
-      while (go && guard++ < 8) {
+      while (go && guard++ < 6) {
         go = false;
         for (var k = 0; k < cur.length; k++) { var n = bestInsert(cur.filter(function (x, j) { return j !== k; }), cur[k]); if (!n) continue; var c = cost(sim(n)); if (c < c0 - 0.001) { c0 = c; cur = n; go = true; } }
       }
       return cur;
     }
-    // 想玩順序在前面的先卡位，再把每一項挪到最省時間的位置
+    // 先勾的先卡位，再把每一項挪到最省時間的位置
     function auto(ids) {
-      var q = ids.slice(), cur = [];
-      if (q.indexOf('lunch') > 0) { q.splice(q.indexOf('lunch'), 1); q.unshift('lunch'); }
-      q.forEach(function (id) { cur = bestInsert(cur, id) || improveTry(cur, id) || cur; });
+      var cur = [];
+      ids.forEach(function (id) { cur = bestInsert(cur, id) || (cur.length ? bestInsert(improve(cur), id) : null) || cur; });
       return improve(cur);
     }
-    function improveTry(cur, id) { return cur.length ? bestInsert(improve(cur), id) : null; }
+    function recOf(i) { return window.krwRec && window.krwRec(i.ko); }
+    function met(i, k) { var r = recOf(i); return r && r[k] || 0; }
+    // 替代：先看你勾過的，再看近不近，最後看影片觀看數
+    function cands(i, used, at) {
+      return ITEMS.filter(function (c) { return c.id !== i.id && used.indexOf(c.id) < 0 && !done[c.id] && !blocked(c) && c.id !== 'x8' && !/停駛過/.test(c.tag || '') && c.id.charAt(0) !== 'k' && (at == null || (earliest(c) <= at + 15 && (!c.close || at < mins(c.close)))); })
+        .map(function (c) { return [S.sel.indexOf(c.id) >= 0 ? 0 : 1, WK[i.z][c.z], -met(c, 'v'), c]; })
+        .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[3]; });
+    }
     function calc() {
-      var why = {}, ids = S.sel.filter(function (id) { if (done[id]) return false; var b = blocked(IT[id]); if (b) why[id] = b; return !b; }), ord;
-      if (S.mode === 'auto') ord = auto(ids);
-      else if (S.mode === 'wish') {
-        ord = ids.filter(function (x) { return x !== 'lunch'; });
-        // 午餐不照點的順序，放在最接近 11:45 的空檔
-        if (ids.indexOf('lunch') >= 0) {
-          var b = null, bd = 1e9;
-          for (var p = 0; p <= ord.length; p++) { var n = ord.slice(0, p).concat('lunch', ord.slice(p)), x = sim(n).rows.filter(function (r) { return r.i.id === 'lunch'; })[0]; if (x && Math.abs(x.s - 705) < bd) { bd = Math.abs(x.s - 705); b = n; } }
-          ord = b || ord.concat('lunch');
-        }
-      } else {
-        ord = S.man.filter(function (x) { return ids.indexOf(x) >= 0; });
-        ids.forEach(function (x) { if (ord.indexOf(x) < 0) ord.push(x); });
-      }
-      var r = sim(ord);
-      ids.forEach(function (id) { if (ord.indexOf(id) < 0) why[id] = sim([id]).miss[id] || '集合前時間不夠'; });
-      Object.keys(r.miss).forEach(function (k) { why[k] = r.miss[k]; });
-      r.why = why; r.ord = ord; return r;
+      var pick = S.sel.length > 0, mode = pick ? S.mode : S.rmode, want = pick ? S.sel : BASE.slice(), why = {}, sub = {}, ids = [];
+      if (!pick && (mode === 'l' || mode === 'v')) want = RIDES.map(function (r) { return r.id; }).filter(function (id) { return met(IT[id], mode); }).sort(function (a, b) { return met(IT[b], mode) - met(IT[a], mode); });
+      want.forEach(function (id) { if (done[id]) return; var b = blocked(IT[id]); if (b) why[id] = b; else ids.push(id); });
+      // 停駛、下雨、身高不能玩的：各換一個附近的
+      Object.keys(why).forEach(function (id) { var c = cands(IT[id], ids.concat(want))[0]; if (c) { ids.push(c.id); sub[c.id] = IT[id].ko + '（' + IT[id].zh + '）'; } });
+      ORD = ids.slice();
+      var all = done.lunch ? ids : ['lunch'].concat(ids), ord, fill = {};
+      if (mode === 'wish') {
+        ord = ids.slice();
+        if (!done.lunch) { var b = null, bd = 1e9; for (var p = 0; p <= ord.length; p++) { var n = ord.slice(0, p).concat('lunch', ord.slice(p)), x = sim(n).rows.filter(function (r) { return r.i.id === 'lunch'; })[0]; if (x && Math.abs(x.s - 705) < bd) { bd = Math.abs(x.s - 705); b = n; } } ord = b || ord.concat('lunch'); }
+      } else if (mode === 'man') {
+        ord = S.man.filter(function (x) { return all.indexOf(x) >= 0; }); all.forEach(function (x) { if (ord.indexOf(x) < 0) ord.push(x); });
+      } else ord = auto(all);
+      var r = sim(ord), kept = r.rows.map(function (x) { return x.i.id; });
+      all.forEach(function (id) { if (kept.indexOf(id) < 0) why[id] = r.miss[id] || sim([id]).miss[id] || '離開前時間不夠'; });
+      // 下雨的空檔：補 83 塔室內或可能照開的，不拖到原本的項目
+      if (S.rain !== 'no' && mode !== 'man') ['r2', 'deck', 'r13', 'glow', 'rink'].forEach(function (id) {
+        if (kept.indexOf(id) >= 0 || want.indexOf(id) >= 0 || done[id] || blocked(IT[id]) || r.wait < 25) return;
+        var b = null, bw = r.wait - 15;
+        for (var p = 0; p <= kept.length; p++) { var n = kept.slice(0, p).concat(id, kept.slice(p)), q = sim(n); if (q.ok && q.end <= r.end + 10 && q.wait < bw) { bw = q.wait; b = q; } }
+        if (b) { r = b; kept = r.rows.map(function (x) { return x.i.id; }); fill[id] = 1; }
+      });
+      r.why = why; r.sub = sub; r.fill = fill; r.ord = kept; r.pick = pick; r.mode = mode; return r;
     }
-    function wTag(i) {
-      var rain = S.rain !== 'no';
-      return (i.w === 'in' ? '<span class="ew-tag ok">室內</span>' : i.w === 'ask' && rain ? '<span class="ew-tag warn">雨天先問現場</span>' : '') + (i.tag ? '<span class="ew-tag' + (/停|量/.test(i.tag) ? ' red' : '') + '">' + esc(i.tag) + '</span>' : '');
+    function inTx(i) { return i.w === 'in' ? '🏠 室內' : i.w === 'ask' ? '☔ 雨天問現場' : '🌤 室外'; }
+    function hTx(i) { return i.max ? '限 90～130 cm' : i.min ? i.min + ' cm 以上' : i.nh || '身高不限'; }
+    function tTx(i) { return (i.open || '10:00') + (i.close && i.close < '21' ? '～' + i.close : ' 起'); }
+    function noTime(i) { return /時間沒查到/.test(i.tag || '') || i.id === 'zoo'; }
+    var SO = { z: ['照區域'], l: ['❤️ IG 讚', 1], n: ['▶ 影片數', 1], v: ['👁 觀看次數', 1], h: ['身高低'], w: ['室內先'] };
+    function row(i) {
+      var on = S.sel.indexOf(i.id) >= 0, b = S.off[i.id] ? '你標了停駛' : offi(i.id) ? '官網名單停駛' : cant(i), r = recOf(i);
+      return '<div class="ep-it z-' + i.z + (on ? ' on' : '') + (b ? ' no' : '') + '" data-id="' + i.id + '"><button type="button" class="ck" data-p="' + i.id + '" aria-pressed="' + on + '" aria-label="想玩 ' + esc(i.zh) + '">✓</button>' +
+        '<button type="button" class="m" data-p="' + i.id + '" tabindex="-1"><b>' + esc(i.ko) + '</b>' + esc(i.zh) + '<span class="f"><i>📏 ' + hTx(i) + '</i><i>' + inTx(i) + '</i><i>🕒 ' + (noTime(i) ? '沒查到' : tTx(i)) + '</i></span>' + (r ? r.met : '') +
+        (b ? '<span class="ew-tag red">' + esc(b) + '</span>' : i.tag ? '<span class="ew-tag' + (/停/.test(i.tag) ? ' red' : '') + '">' + esc(i.tag) + '</span>' : '') + '</button>' +
+        '<button type="button" class="inf" data-inf="' + i.id + '" aria-label="' + esc(i.zh) + ' 介紹、IG 和影片">介紹 ›</button></div>';
     }
-    var last = null, INS = ['rink', 'glow', 'deck'];
-    function draw() {
-      $('epTilBox').classList.toggle('hidden', S.rain !== 'til');
-      [['epRain', S.rain], ['epMode', S.mode]].forEach(function (x) { Array.prototype.forEach.call($(x[0]).children, function (b) { var on = b.getAttribute('data-v') === x[1]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); });
-      $('epInBox').classList.toggle('hidden', S.rain === 'no' || INS.every(function (x) { return S.sel.indexOf(x) >= 0; }));
-      var wish = S.sel.filter(function (x) { return x !== 'lunch'; });
-      $('epPick').innerHTML = ['tower', 'mag', 'fan', 'dyn', 'adv'].map(function (z) {
-        return '<div class="ep-g">' + ZN[z] + '</div><div class="ep-c">' + ITEMS.filter(function (i) { return i.z === z; }).map(function (i) {
-          var on = S.sel.indexOf(i.id) >= 0, bad = blocked(i);
-          return '<button type="button" class="z-' + (z === 'tower' ? 'none' : z) + (on ? ' on' : '') + (bad ? ' no' : '') + '" data-p="' + i.id + '" aria-pressed="' + on + '">' + esc(i.ko) + '<small>' + (i.w === 'in' ? '室內・' : '') + esc(i.zh) + (i.min ? '・' + i.min + ' cm 以上' : '') + (i.tag ? '・' + esc(i.tag) : '') + '</small>' + (on ? '<i>' + (i.id === 'lunch' ? '餐' : wish.indexOf(i.id) + 1) + '</i>' : '') + '</button>';
-        }).join('') + '</div>';
-      }).join('');
+    var last = null, guide = '';
+    function drawPick() {
+      $('epSort').innerHTML = '<span>排序</span>' + Object.keys(SO).filter(function (k) { return !SO[k][1] || ITEMS.some(function (i) { return met(i, k); }); }).map(function (k) { return '<button type="button" data-v="' + k + '"' + (k === S.so ? ' class="on"' : '') + '>' + SO[k][0] + '</button>'; }).join('');
+      var ok = ITEMS.filter(function (i) { return !cant(i); }), no = ITEMS.filter(function (i) { return cant(i); }), k = S.so, h;
+      if (k === 'z') h = ['tower', 'mag', 'dyn', 'adv', 'fan'].map(function (z) { return '<div class="ep-g z-' + z + '">' + ZN[z] + '</div>' + ok.filter(function (i) { return i.z === z; }).map(row).join(''); }).join('');
+      else h = ok.map(function (i, n) { return [k === 'h' ? i.min || 0 : k === 'w' ? { 'in': 0, ask: 1, out: 2 }[i.w] : -met(i, k), n, i]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return row(x[2]); }).join('');
+      $('epPick').innerHTML = h + (no.length ? '<details class="ep-more"' + ($('epNoH') && $('epNoH').open ? ' open' : '') + ' id="epNoH"><summary>身高不合，不能玩的 ' + no.length + ' 項</summary>' + no.map(row).join('') + '</details>' : '');
+      $('epN1').textContent = S.sel.length ? '勾好了 ' + S.sel.length + ' 項，下一步 ›' : '不勾，直接看推薦路線 ›';
+    }
+    function drawWx() {
+      Array.prototype.forEach.call($('epRain').children, function (b) { var on = b.getAttribute('data-v') === S.rain; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      $('epTilTx').textContent = '先排 83 塔室內和午餐，' + S.til + ' 後才排戶外';
+    }
+    function dirTx(a, b) { if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
+    var WT = { til: '🌦 上午下雨，' , all: '🌧 一直下雨', no: '☀️ 沒下雨' };
+    function drawRoute() {
       var r = last = calc(), n = r.rows.length, bad = mins(S.tout) <= mins(S.tin);
-      $('epSum').innerHTML = bad ? '集合時間要晚於開始時間，請改上面的時間。' : !S.sel.length ? '還沒選。請在上面點想玩的設施。' : !n ? '目前沒有排得進去的項目。' :
-        '排進 ' + n + ' 項，大約 ' + hm(r.end) + ' 回到' + esc(ZN[S.to]) + '<small>走路約 ' + r.walk + ' 分' + (r.wait > 0 ? '，等開放或等雨停約 ' + r.wait + ' 分' + (S.mode !== 'auto' ? '（改按「自動排順路」可以少等）' : '') : '') + '。' + (S.mine ? '' : '目前先用網站推薦的 11 項，請女兒重點一次。') + '</small>';
+      $('epT3').textContent = (r.pick ? '你勾的 ' + S.sel.length + ' 項' : '推薦路線') + '・' + (S.rain === 'til' ? WT.til + S.til + ' 後放晴' : WT[S.rain]);
+      var ms = r.pick ? [['auto', '🧭 順路排'], ['wish', '⭐ 照勾的順序'], ['man', '✋ 自己拉']] : [['auto', '🧭 順路']].concat(ITEMS.some(function (i) { return met(i, 'l'); }) ? [['l', '❤️ IG 讚最多']] : [], [['v', '👁 影片最多人看']]);
+      $('epMode').innerHTML = ms.map(function (m) { return '<button type="button" data-v="' + m[0] + '"' + (m[0] === r.mode ? ' class="on"' : '') + '>' + m[1] + '</button>'; }).join('');
+      $('epSum').innerHTML = bad ? '離開時間要晚於開始時間，請回②改。' : !n ? '目前沒有排得進去的項目。' :
+        hm(r.rows[0].s) + ' 開始，約 ' + hm(r.end) + ' 回到' + esc(ZN[S.to]) + '<small>共 ' + n + ' 站，走路約 ' + r.walk + ' 分' + (r.wait > 0 ? '，等開放或等雨停約 ' + r.wait + ' 分' : '') + '</small>';
+      var tdy = OFFI.day === today(), on = OFFI.ids.map(function (x) { return IT[x] ? IT[x].ko + '（' + IT[x].zh + '）' : x; }).join('、');
+      $('epOffNote').innerHTML = (tdy ? '<b>官網停駛名單（' + esc(OFFI.at) + ' 查）：</b>' + (on ? esc(on) : '還沒公布') + '。名單會變，以現場為準。' : '<b>今天的停駛名單還沒查。</b>') + ' <a href="https://eworld.kr/home/service/operation" target="_blank" rel="noopener">看官網名單</a>';
       box.innerHTML = bad ? '' : r.rows.map(function (x, k) {
-        var i = x.i, nw = x.s - x.a;
-        return '<div class="ep-row z-' + (i.z === 'tower' ? 'none' : i.z) + '" data-id="' + i.id + '"><button type="button" class="h" aria-label="' + esc(i.zh) + '，按住上下拉換順序">☰</button>' +
-          '<div class="m"><span class="tm">' + (k + 1) + '. ' + hm(x.s) + '–' + hm(x.f) + '</span><b>' + esc(i.ko) + '（' + esc(i.zh) + '）</b><small>🚶 約 ' + x.w + ' 分到 ' + esc(ZN[i.z]) + (nw > 0 ? '，等約 ' + nw + ' 分' : '') + '</small>' + wTag(i) + '</div>' +
-          '<button type="button" class="x y" data-ok="1" aria-label="' + esc(i.zh) + ' 玩過了">✓</button><button type="button" class="x" data-off="1" aria-label="' + esc(i.zh) + ' 停駛">停駛</button></div>';
-      }).join('');
-      var ks = Object.keys(r.why), dn = S.sel.filter(function (x) { return done[x]; });
-      $('epLeft').innerHTML = (ks.length ? '<h3>沒排進去的</h3>' + ks.map(function (k) { return '<div class="ep-out"><div>' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）<small>' + esc(r.why[k]) + '</small></div>' + (S.off[k] ? '<button type="button" data-back="' + k + '">有開了</button>' : '') + '</div>'; }).join('') : '') +
+        var i = x.i, nw = x.s - x.a, L = i.id === 'lunch', al = L ? [] : cands(i, r.ord.concat(Object.keys(r.sub)), x.s).slice(0, 2);
+        return '<div class="ep-row z-' + i.z + '" data-id="' + i.id + '"><span class="no">' + (L ? '餐' : k + 1) + '</span>' + (r.mode === 'man' ? '<button type="button" class="h" aria-label="' + esc(i.zh) + '，按住上下拉換順序">☰</button>' : '') +
+          '<span class="tm">' + hm(x.s) + '～' + hm(x.f) + '</span><button type="button" class="nm" ' + (L ? 'data-itk="' + LUNCH + '"' : 'data-inf="' + i.id + '"') + '>' + esc(i.ko) + '（' + esc(i.zh) + '） ›</button>' +
+          '<small>🚶 ' + esc(ZN[i.z]) + '：' + dirTx(x.p, i.z) + (nw > 0 ? '。會等約 ' + nw + ' 分' : '') + '</small>' + (L ? '' : '<small>📏 ' + hTx(i) + '　' + inTx(i) + '</small>') +
+          (r.sub[i.id] ? '<span class="ew-tag red">代替 ' + esc(r.sub[i.id]) + '</span>' : '') + (r.fill[i.id] ? '<span class="ew-tag red">雨天空檔建議</span>' : '') + (i.tag ? '<span class="ew-tag">' + esc(i.tag) + '</span>' : '') +
+          '<div class="bt"><button type="button" class="go" data-go="1" data-gps="1">🧭 帶路</button><button type="button" class="y" data-ok="1">✓ ' + (L ? '吃過' : '玩過') + '</button>' + (L ? '' : '<button type="button" data-off="1">✕ 停駛</button>') + '</div>' +
+          (guide === i.id ? '<div class="ep-guide">' + gpsRow(L ? 'tower' : i.id) + '</div>' : '') +
+          (al.length ? '<div class="al">沒開就換：' + al.map(function (c) { return '<button type="button" data-inf="' + c.id + '">' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）' + WK[i.z][c.z] + ' 分</button>'; }).join('') + '</div>' : '') +
+          (L ? '<div class="al">也可以：<button type="button" data-itk="스타셰프 키친（83타워 3F）">스타셰프 키친 3F</button><button type="button" data-itk="리미니가든">리미니가든 4F</button></div>' : '') + '</div>';
+      }).join('') + (n && !bad ? '<div class="ep-row"><span class="no" style="background:var(--navy)">終</span><span class="tm">' + hm(r.end) + '</span><div class="nm">回到 ' + esc(ZN[S.to]) + '</div><small>🚶 ' + dirTx(r.rows[n - 1].i.to || r.rows[n - 1].i.z, S.to) + '</small><div class="bt"><button type="button" class="go" data-go="gate" data-gps="1">🧭 帶路</button></div>' + (guide === 'gate' ? '<div class="ep-guide">' + gpsRow(S.to) + '</div>' : '') + '</div>' : '');
+      // 提早結束：列出還來得及的，點了就加進去
+      var sp = mins(S.tout) - r.end, ad = bad || !n || sp < 25 ? [] : cands(r.rows[n - 1].i, r.ord, null).filter(function (c) { return bestInsert(r.ord, c.id); }).slice(0, 4);
+      $('epAdd').innerHTML = ad.length ? '<div class="ep-off"><b>還有約 ' + Math.round(sp / 5) * 5 + ' 分，可以再加：</b><div class="fr-lk">' + ad.map(function (c) { return '<button type="button" data-add="' + c.id + '">＋ ' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）</button>'; }).join('') + '</div></div>' : '';
+      var ks = Object.keys(r.why), dn = Object.keys(done).filter(function (x) { return IT[x]; }), more2 = Object.keys(S.off).filter(function (k) { return IT[k] && ks.indexOf(k) < 0; });
+      $('epLeft').innerHTML = (ks.length || more2.length ? '<h3>沒排進去的</h3>' + ks.concat(more2).map(function (k) { return '<div class="ep-out"><div>' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）<small>' + esc(r.why[k] || '你標了停駛') + '</small></div>' + (S.off[k] || offi(k) ? '<button type="button" data-back="' + k + '">現場有開</button>' : '') + '</div>'; }).join('') : '') +
         (dn.length ? '<h3>玩過的</h3>' + dn.map(function (k) { return '<div class="ep-out"><div>✓ ' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）</div><button type="button" data-undo="' + k + '">還沒玩</button></div>'; }).join('') : '');
+      gTick();
+    }
+    function draw() {
+      Array.prototype.forEach.call($('epTabs').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === +S.step); });
+      [1, 2, 3].forEach(function (k) { $('epP' + k).classList.toggle('hidden', k !== +S.step); });
+      if (+S.step === 1) drawPick(); else if (+S.step === 2) drawWx(); else drawRoute();
     }
     window.krwEpDraw = draw;
     function up() { save(); draw(); }
+    function go(k) { S.step = k; guide = ''; up(); $('ew-plan').scrollIntoView({ block: 'start' }); }
     function saveDone() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} render(); }
     ['epFrom', 'epTo'].forEach(function (id) { $(id).innerHTML = Object.keys(ZN).filter(function (z) { return id === 'epFrom' || z === 'gate' || z === 'tower'; }).map(function (z) { return '<option value="' + z + '">' + ZN[z] + '</option>'; }).join(''); });
     var F = { epIn: 'tin', epOut: 'tout', epFrom: 'from', epTo: 'to', epQ: 'q', epH: 'h', epTil: 'til' };
-    function fill() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); }
-    fill();
-    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fill(); return; } S[F[k]] = this.value; up(); }); });
+    function fillF() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); }
+    fillF();
+    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; up(); }); });
+    $('epTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-v')); });
+    $('epN1').addEventListener('click', function () { go(2); });
+    $('epN2').addEventListener('click', function () { go(3); });
+    $('epSort').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.so = b.getAttribute('data-v'); up(); } });
     $('epRain').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { S.rain = b.getAttribute('data-v'); up(); } });
-    $('epMode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var v = b.getAttribute('data-v'); if (v === 'man' && S.mode !== 'man') S.man = last.ord.slice(); S.mode = v; up(); });
+    $('epMode').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var v = b.getAttribute('data-v'); if (S.sel.length) { if (v === 'man' && S.mode !== 'man') S.man = last.ord.slice(); S.mode = v; } else S.rmode = v; up(); });
+    function tog(id) { var k = S.sel.indexOf(id); if (k >= 0) S.sel.splice(k, 1); else S.sel.push(id); }
     $('epPick').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-p]'); if (!b) return; var id = b.getAttribute('data-p'), k = S.sel.indexOf(id);
-      if (k >= 0) S.sel.splice(k, 1); else { S.sel.push(id); delete S.off[id]; }
-      if (id !== 'lunch') S.mine = 1; up();
+      var b = e.target.closest('[data-p]'), f = e.target.closest('[data-inf]');
+      if (f) { openSheet(f.getAttribute('data-inf')); return; }
+      if (b) { tog(b.getAttribute('data-p')); up(); }
     });
-    $('epAddIn').addEventListener('click', function () { INS.forEach(function (x) { if (S.sel.indexOf(x) < 0) S.sel.push(x); }); up(); });
-    $('epClr').addEventListener('click', function () { S.sel = S.sel.filter(function (x) { return x === 'lunch'; }); S.man = []; S.mine = 1; if (S.mode === 'man') S.mode = 'auto'; up(); });
-    $('epDef').addEventListener('click', function () { S.sel = BASE.slice(); S.man = []; S.mine = 0; S.mode = 'auto'; up(); });
+    $('epClr').addEventListener('click', function () { S.sel = []; S.man = []; S.mode = 'auto'; up(); });
     $('epNow').addEventListener('click', function () {
-      var n = seoulNow(); if (mins(n) >= mins(S.tout)) { $('epSum').textContent = '現在韓國時間 ' + n + '，已經過了集合時間。請先改「幾點要集合離開」。'; return; }
-      S.tin = n; fill(); up();
+      var n = seoulNow(); if (mins(n) >= mins(S.tout)) { $('epSum').textContent = '韓國現在 ' + n + '，已經過了離開時間。請到②改「幾點離開」。'; return; }
+      S.tin = mins(n) < 600 ? '10:00' : n; fillF(); up();
     });
     box.addEventListener('click', function (e) {
-      var row = e.target.closest('.ep-row'); if (!row) return; var id = row.getAttribute('data-id');
-      if (e.target.closest('[data-ok]')) { var nw = seoulNow(); done[id] = 1; S.from = IT[id].to || IT[id].z; if (mins(nw) > mins(S.tin) && mins(nw) < mins(S.tout)) S.tin = nw; fill(); saveDone(); up(); }
-      else if (e.target.closest('[data-off]')) { S.off[id] = 1; up(); }
-      else if (e.target.closest('.m') && BY[id]) openSheet(id);
+      var rw = e.target.closest('.ep-row'); if (!rw) return; var id = rw.getAttribute('data-id'), f = e.target.closest('[data-inf]'), g = e.target.closest('[data-go]');
+      if (f) openSheet(f.getAttribute('data-inf'));
+      else if (g) { var k = g.getAttribute('data-go') === 'gate' ? 'gate' : id; guide = guide === k ? '' : k; drawRoute(); }
+      else if (e.target.closest('[data-ok]')) { var nw = seoulNow(); done[id] = 1; S.from = IT[id].to || IT[id].z; if (mins(nw) > mins(S.tin) && mins(nw) < mins(S.tout)) S.tin = nw; guide = ''; fillF(); saveDone(); up(); }
+      else if (e.target.closest('[data-off]')) { S.off[id] = 1; delete S.open[id]; up(); }
+    });
+    $('epAdd').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-add]'); if (!b) return;
+      if (!S.sel.length) { S.sel = BASE.slice(); S.mode = 'auto'; }
+      tog(b.getAttribute('data-add')); up();
     });
     $('epLeft').addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return; var k = b.getAttribute('data-back'), u = b.getAttribute('data-undo');
-      if (k) delete S.off[k]; if (u) { delete done[u]; saveDone(); } up();
+      if (k) { delete S.off[k]; S.open[k] = 1; } if (u) { delete done[u]; saveDone(); } up();
     });
-    // 換順序：在「照想玩順序」拉的是想玩順序，其他模式拉了就變成「我自己拉」
-    function reorder(ids) {
-      if (S.mode === 'wish') { var rest = S.sel.filter(function (x) { return ids.indexOf(x) < 0; }); S.sel = ids.concat(rest); S.mine = 1; }
-      else { S.man = ids.concat(last.ord.filter(function (x) { return ids.indexOf(x) < 0; })); S.mode = 'man'; }
-      up();
-    }
-    function idsNow() { return Array.prototype.map.call(box.querySelectorAll('.ep-row'), function (r) { return r.getAttribute('data-id'); }); }
+    // 介紹視窗裡也能勾、標停駛
+    window.krwEpBtns = function (id) { var on = S.sel.indexOf(id) >= 0, f = !!S.off[id]; return '<div class="ep-sb"><button type="button" data-ep="p" data-id="' + id + '"' + (on ? ' class="on"' : '') + '>' + (on ? '✓ 已勾想玩' : '＋ 想玩') + '</button><button type="button" data-ep="o" data-id="' + id + '"' + (f ? ' class="on"' : '') + '>' + (f ? '✕ 已標停駛' : '標停駛') + '</button></div>'; };
+    if (sheet) sheet.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ep]'); if (!b) return; var id = b.getAttribute('data-id');
+      if (b.getAttribute('data-ep') === 'p') tog(id); else if (S.off[id]) delete S.off[id]; else { S.off[id] = 1; delete S.open[id]; }
+      var t = document.createElement('div'); t.innerHTML = window.krwEpBtns(id); b.parentNode.parentNode.replaceChild(t.firstChild, b.parentNode); up();
+    });
+    function reorder(ids) { S.man = ids; up(); }
+    function idsNow() { return Array.prototype.map.call(box.querySelectorAll('.ep-row[data-id]'), function (r) { return r.getAttribute('data-id'); }); }
     var D = null;
     box.addEventListener('pointerdown', function (e) {
       var h = e.target.closest('.h'); if (!h || D) return; e.preventDefault();
@@ -3989,10 +4113,9 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function place() {
       var r = D.row, py = D.cy + window.pageYOffset, nb;
       while ((nb = r.previousElementSibling) && py - D.y < -nb.offsetHeight / 2) { D.y -= nb.offsetHeight; box.insertBefore(nb, r.nextSibling); D.moved = true; }
-      while ((nb = r.nextElementSibling) && py - D.y > nb.offsetHeight / 2) { D.y += nb.offsetHeight; box.insertBefore(nb, r); D.moved = true; }
+      while ((nb = r.nextElementSibling) && nb.hasAttribute('data-id') && py - D.y > nb.offsetHeight / 2) { D.y += nb.offsetHeight; box.insertBefore(nb, r); D.moved = true; }
       r.style.transform = 'translateY(' + (py - D.y) + 'px)';
     }
-    // 拉到畫面上下邊緣時自動捲動
     function edge() { if (!D) return; var v = D.cy < 170 ? -7 : D.cy > window.innerHeight - 70 ? 7 : 0; if (v) { window.scrollBy(0, v); place(); } D.raf = requestAnimationFrame(edge); }
     box.addEventListener('pointermove', function (e) { if (!D || e.pointerId !== D.id) return; D.cy = e.clientY; place(); });
     function drop(e) {
@@ -4006,7 +4129,16 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       ids.splice(k, 1); ids.splice(j, 0, id); reorder(ids);
       var f = box.querySelector('[data-id="' + id + '"] .h'); if (f) f.focus();
     });
-    draw();
+    // 停駛名單：有網路就抓網站上最新查好的那一份
+    var offT = 0;
+    function getOff() {
+      if (!window.fetch || Date.now() - offT < 60000) return; offT = Date.now();
+      fetch('data/ew-off.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.day && j.ids) { OFFI = j; try { localStorage.setItem(EK + '.off', JSON.stringify(j)); } catch (e) {} draw(); } }).catch(function () {});
+    }
+    try { var oj = JSON.parse(localStorage.getItem(EK + '.off')); if (oj && oj.ids && oj.day >= OFFI.day) OFFI = oj; } catch (e) {}
+    draw(); setTimeout(getOff, 1200);
+    document.querySelector('#tabs [data-tab=ew]').addEventListener('click', function () { setTimeout(function () { sec.scrollIntoView({ block: 'start' }); getOff(); }, 60); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) getOff(); });
   })();
   render(); setInterval(function () { if (sec.classList.contains('on') && !document.hidden) render(); }, 30000);
 })();
