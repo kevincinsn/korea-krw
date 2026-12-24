@@ -339,6 +339,10 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ep-row.drag{position:relative;z-index:5;box-shadow:0 6px 18px rgba(15,27,51,.25);border-radius:12px;border-top-color:transparent}
 .ep-row .h{position:absolute;right:0;top:10px;width:48px;height:48px;border:0;border-radius:10px;background:#f1f3f8;color:var(--sub);font-size:22px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ep-guide{margin-top:8px}
+.ep-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}
+.ep-lg button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 6px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
+.ep-lg b{width:28px;height:28px;border-radius:50%;background:var(--zc);color:#fff;font-size:14px;line-height:28px;text-align:center}
+.ep-lg small{display:block;font-size:12.5px;font-weight:500;color:var(--sub)}
 .ep-out{border-top:1px solid var(--line);padding:9px 0;font-size:15px;display:flex;gap:8px;align-items:center;justify-content:space-between}
 .ep-out small{display:block;color:var(--sub);font-size:13px}
 .ep-out button{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;min-height:44px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--blue)}
@@ -785,25 +789,26 @@ table.rank tr[data-bk] .go{color:var(--blue)}
   <section class="tab" id="tab-ew">
     <div class="card ew-hero">
       <h2>🎢 이월드（E-World 樂園）攻略</h2>
-      <div class="muted">勾想玩的 → 選天氣 → 看路線</div>
+      <div class="muted">勾想玩的 → 選天氣 → 看路線圖</div>
       <div class="ew-now"><span>韓國現在時間</span><b id="ewClock">--:--</b></div>
       
     </div>
 
     <nav class="ew-jump" id="ewJump">
-      <a href="#ew-plan">🧭 排路線</a>
+      <a href="#ew-plan" data-step="1">🧭 排路線</a>
+      <a href="#ew-plan" data-step="3">🗺️ 我的路線圖</a>
       <a href="#ew-near">📍 我附近</a>
       <a href="#ew-food">🍜 吃飯</a>
       <a href="#ew-tips">⚠️ 注意</a>
       <a href="#ew-fee">💰 費用</a>
       <a href="#ew-tower">🗼 83塔</a>
       <a href="#ew-rank">📋 對照表</a>
-      <a href="#ew-route">🗺️ 地圖</a>
+      <a href="#ew-route">📄 舊路線</a>
     </nav>
 
     <!-- 三步排路線 -->
     <div class="card ew-sec" id="ew-plan">
-      <div class="ep-tabs" id="epTabs"><button type="button" data-v="1"><b>①</b>勾想玩的</button><button type="button" data-v="2"><b>②</b>選天氣</button><button type="button" data-v="3"><b>③</b>看路線</button></div>
+      <div class="ep-tabs" id="epTabs"><button type="button" data-v="1"><b>①</b>勾想玩的</button><button type="button" data-v="2"><b>②</b>選天氣</button><button type="button" data-v="3"><b>③</b>看路線圖</button></div>
       <div id="epP1">
         <div class="ep-h">想玩哪些？點一下就勾</div>
         <div class="muted">先勾的先排。不勾也可以，直接看推薦路線。</div>
@@ -830,12 +835,13 @@ table.rank tr[data-bk] .go{color:var(--blue)}
             <div><label class="f" for="epTo">最後回到</label><select class="inp" id="epTo"></select></div>
             <div><label class="f" for="epH">兒童身高 cm</label><input class="inp" type="number" inputmode="numeric" id="epH" placeholder="不填就不限"></div>
           </div></details>
-        <div class="ep-next"><button class="btn" type="button" id="epN2">看路線 ›</button></div>
+        <div class="ep-next"><button class="btn" type="button" id="epN2">看路線圖 ›</button></div>
       </div>
       <div id="epP3" class="hidden">
         <div class="ep-h" id="epT3"></div>
         <div class="ep-seg" id="epMode"></div>
         <div class="ep-sum" id="epSum" aria-live="polite"></div>
+        <div id="epMap"></div>
         <div class="ep-off" id="epOffNote"></div>
         <div id="epList"></div>
         <div id="epAdd"></div>
@@ -880,8 +886,10 @@ table.rank tr[data-bk] .go{color:var(--blue)}
     </details>
 
     <!-- 路線 -->
-    <details class="card ew-sec ew-fold" id="ew-route"><summary>🗺️ 園區地圖、方位、原本的固定路線</summary>
+    <details class="card ew-sec ew-fold" id="ew-route"><summary>📄 舊的固定路線、方位說明（不會跟著你勾的變）</summary>
       <div class="muted">照園區地形繞一圈，每一區只去一次，不走回頭路。較晚開的 카멜백（駱駝背雲霄飛車）和 알라딘（阿拉丁迷宮）排在午餐後，走到時應該都開了。</div>
+      <button type="button" class="ew-big ew-pre" data-step="3">🗺️ 看照我勾選畫的路線圖</button>
+      <div class="ew-off" style="margin-top:14px">下面是舊的固定路線，只供參考。</div>
       <svg class="ew-map" viewBox="0 0 340 400" role="img" aria-label="路線示意圖（自繪，非官網地圖）" style="margin-top:10px">
         <defs><marker id="ewArr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker></defs>
         <ellipse cx="62" cy="70" rx="52" ry="44" fill="#dfe6f3"/>
@@ -4044,6 +4052,59 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     function dirTx(a, b) { if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
     var WT = { til: '🌦 上午下雨，' , all: '🌧 一直下雨', no: '☀️ 沒下雨' };
+    /* ---------- 照勾選畫的路線圖：分區位置照原本的示意圖，放大一點好放編號 ---------- */
+    var MZ = { tower: [68, 88, 62, 62, '#dfe6f3', '83타워', '83 塔'], dyn: [202, 104, 64, 60, '#d6e4f5', '다이나믹월드', '動感世界'], adv: [313, 176, 61, 66, '#ead8ea', '어드벤처월드', '冒險世界'], mag: [226, 270, 64, 62, '#fbe3c2', '매직월드', '魔法世界'], fan: [80, 276, 66, 62, '#f6d6d6', '판타지월드', '幻想世界'] };
+    var MC = { tower: '#1f4f8f', dyn: '#2b6cb0', mag: '#d97b0f', adv: '#8e4a8a', fan: '#c23b3b' };
+    function mapSvg(r) {
+      var by = {}, pts = [], GS = [160, 418], GE = [214, 418], fromG = S.from === 'gate', toG = S.to === 'gate';
+      function put(z, o) { (by[z] = by[z] || []).push(o); return o; }
+      var st = fromG ? { x: GS[0], y: GS[1] } : put(S.from, { t: '起', c: '#0f1b33' });
+      r.rows.forEach(function (x, k) { pts.push(put(x.i.z, { t: x.i.id === 'lunch' ? '餐' : String(k + 1), c: MC[x.i.z], id: x.i.id, i: x.i })); });
+      var en = toG ? { x: GE[0], y: GE[1] } : put(S.to, { t: '終', c: '#0f1b33' });
+      // 同一區排成一到兩列，第二列反向，順著走
+      Object.keys(by).forEach(function (z) {
+        var l = by[z], m = MZ[z], n = l.length, col = n <= 3 ? n : n <= 4 ? 2 : n <= 6 ? 3 : 4, rowN = Math.ceil(n / col), w = col > 3 ? 28 : 36, h = 33;
+        l.forEach(function (o, k) { var rw = Math.floor(k / col), c = k % col, inR = rw === rowN - 1 && n % col ? n % col : col, cx = rw % 2 ? inR - 1 - c : c; if (rw % 2 && inR < col) cx += col - inR; o.x = m[0] + (cx - (col - 1) / 2) * w; o.y = m[1] + 14 + (rw - (rowN - 1) / 2) * h + (n === 3 ? (c === 1 ? 13 : -9) : 0); });
+      });
+      // 箭頭會穿過別的編號時，同一區的編號互換位置避開
+      var legs = [], q = st;
+      pts.forEach(function (p) { legs.push([q, p]); q = p; if (p.i.to === 'gate') { q = p === pts[pts.length - 1] && toG ? en : { x: GS[0], y: GS[1] }; legs.push([p, q]); } });
+      if (q !== en) legs.push([q, en]);
+      var alls = pts.concat(fromG ? [] : [st], toG ? [] : [en]);
+      function ctl(a, b) { var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, k = d > 60 ? Math.min(26, d * 0.13) : 0; return [(a.x + b.x) / 2 + dy / d * k, (a.y + b.y) / 2 - dx / d * k, d]; }
+      function tidy() {
+        var t = 0; legs.forEach(function (g) {
+          var a = g[0], b = g[1], c = ctl(a, b); t += c[2] * (c[2] < 60 ? 0.6 : 0.25) + (a.i && b.i && a.i.z === b.i.z && c[2] > 40 ? 14 : 0);
+          for (var k = 1; k < 10; k++) { var u = k / 10, v = 1 - u, x = v * v * a.x + 2 * u * v * c[0] + u * u * b.x, y = v * v * a.y + 2 * u * v * c[1] + u * u * b.y; alls.forEach(function (o) { if (o !== a && o !== b) { var X = o.x - x, Y = o.y - y; if (X * X + Y * Y < 340) t += 45; } }); }
+        }); return t;
+      }
+      for (var ps = 0, best = tidy(), moved = true; moved && ps < 6; ps++) {
+        moved = false;
+        Object.keys(by).forEach(function (z) { var l = by[z]; for (var a = 0; a < l.length; a++) for (var b = a + 1; b < l.length; b++) { var x = l[a].x, y = l[a].y; l[a].x = l[b].x; l[a].y = l[b].y; l[b].x = x; l[b].y = y; var t = tidy(); if (t < best - 0.5) { best = t; moved = true; } else { l[b].x = l[a].x; l[b].y = l[a].y; l[a].x = x; l[a].y = y; } } });
+      }
+      function arr(a, b, blue) {
+        var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / d, uy = dy / d, bend = d > 60 ? Math.min(26, d * 0.13) : 0, s = 14, e = d > 60 ? 18 : 16;
+        var mx = (a.x + b.x) / 2 + uy * bend, my = (a.y + b.y) / 2 - ux * bend, a1 = Math.atan2(my - a.y, mx - a.x), a2 = Math.atan2(my - b.y, mx - b.x);
+        function f(v) { return v.toFixed(1); }
+        return '<path d="M' + f(a.x + Math.cos(a1) * s) + ',' + f(a.y + Math.sin(a1) * s) + ' Q' + f(mx) + ',' + f(my) + ' ' + f(b.x + Math.cos(a2) * e) + ',' + f(b.y + Math.sin(a2) * e) + '" fill="none" stroke="' + (blue ? '#2459d6' : '#c62f2f') + '" stroke-width="' + (d > 60 ? 3.5 : 2.5) + '"' + (blue ? ' stroke-dasharray="6 5"' : '') + ' marker-end="url(#' + (blue ? 'epArrB' : 'epArrR') + ')"/>';
+      }
+      var cab = pts.some(function (p) { return p.i.to === 'gate'; }), h = legs.map(function (g) { return arr(g[0], g[1], g[0].i && g[0].i.to === 'gate'); }).join('');
+      function pin(o) {
+        var L = o.id === 'lunch', at = !o.id ? '' : L ? ' data-itk="' + LUNCH + '"' : ' data-inf="' + o.id + '"';
+        return '<g' + at + (o.id ? ' role="button" tabindex="0" style="cursor:pointer" aria-label="' + esc(o.t + ' ' + o.i.zh) + '"' : '') + '>' + (o.id ? '<circle cx="' + o.x + '" cy="' + o.y + '" r="17" fill="#fff" fill-opacity="0"/>' : '') + '<circle cx="' + o.x + '" cy="' + o.y + '" r="13" fill="' + o.c + '" stroke="#fff" stroke-width="2"/><text x="' + o.x + '" y="' + (o.y + 5) + '" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">' + o.t + '</text></g>';
+      }
+      var used = {}; pts.forEach(function (p) { used[p.i.z] = 1; });
+      return '<svg class="ew-map" id="epMapS" viewBox="0 0 380 452" role="img" aria-label="照你的選擇畫的路線示意圖">' +
+        '<defs><marker id="epArrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker><marker id="epArrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2459d6"/></marker></defs>' +
+        Object.keys(MZ).map(function (z) { var m = MZ[z]; return '<ellipse cx="' + m[0] + '" cy="' + m[1] + '" rx="' + m[2] + '" ry="' + m[3] + '" fill="' + m[4] + '"' + (used[z] ? '' : ' opacity=".55"') + '/>'; }).join('') + h +
+        Object.keys(MZ).map(function (z) { var m = MZ[z], y = m[1] - m[3]; return '<g text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="paint-order:stroke"><text x="' + m[0] + '" y="' + (y + 15) + '" font-size="12.5" font-weight="800" fill="#14213d">' + m[5] + '</text><text x="' + m[0] + '" y="' + (y + 29) + '" font-size="12" font-weight="600" fill="#3f4a63">' + m[6] + '</text></g>'; }).join('') +
+        '<g font-weight="800" font-size="14" text-anchor="middle" fill="#fff">' + (fromG ? '<circle cx="' + GS[0] + '" cy="' + GS[1] + '" r="14" fill="#0f1b33"/><text x="' + GS[0] + '" y="' + (GS[1] + 5) + '">S</text>' : '') + (toG ? '<circle cx="' + GE[0] + '" cy="' + GE[1] + '" r="14" fill="#0f1b33"/><text x="' + GE[0] + '" y="' + (GE[1] + 5) + '">終</text>' : '') + '</g>' +
+        '<text x="187" y="447" font-size="12" font-weight="700" text-anchor="middle" fill="#14213d">정문（正門）</text>' +
+        Object.keys(by).map(function (z) { return by[z].map(pin).join(''); }).join('') +
+        '<g transform="translate(346 398)"><circle r="20" fill="#fff" stroke="#14213d" stroke-width="1.5"/><g transform="rotate(265)"><path d="M-6,4L0,-15L6,4z" fill="#c62f2f"/></g><text x="-6" y="15" font-size="11" font-weight="800" fill="#c62f2f">北</text></g></svg>' +
+        '<div class="ep-lg">' + pts.map(function (p) { return '<button type="button" class="z-' + p.i.z + '" ' + (p.id === 'lunch' ? 'data-itk="' + LUNCH + '"' : 'data-inf="' + p.id + '"') + '><b>' + p.t + '</b><span>' + esc(p.i.ko) + '<small>' + esc(p.id === 'lunch' ? '午餐' : p.i.zh.split('，')[0]) + '</small></span></button>'; }).join('') + '</div>' +
+        '<div class="ew-src">紅箭頭是走路順序，點編號看介紹和指南針。' + (cab ? '藍虛線是空中纜車，有開才搭。' : '') + '這是示意圖，比例不準。</div>';
+    }
     function drawRoute() {
       var r = last = calc(), n = r.rows.length, bad = mins(S.tout) <= mins(S.tin);
       $('epT3').textContent = (r.pick ? '你勾的 ' + S.sel.length + ' 項' : '推薦路線') + '・' + (S.rain === 'til' ? WT.til + S.til + ' 後放晴' : WT[S.rain]);
@@ -4053,6 +4114,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         hm(r.rows[0].s) + ' 開始，約 ' + hm(r.end) + ' 回到' + esc(ZN[S.to]) + '<small>共 ' + n + ' 站，走路約 ' + r.walk + ' 分' + (r.wait > 0 ? '，等開放或等雨停約 ' + r.wait + ' 分' : '') + '</small>';
       var tdy = OFFI.day === today(), on = OFFI.ids.map(function (x) { return IT[x] ? IT[x].ko + '（' + IT[x].zh + '）' : x; }).join('、');
       $('epOffNote').innerHTML = (tdy ? '<b>官網停駛名單（' + esc(OFFI.at) + ' 查）：</b>' + (on ? esc(on) : '還沒公布') + '。名單會變，以現場為準。' : '<b>今天的停駛名單還沒查。</b>') + ' <a href="https://eworld.kr/home/service/operation" target="_blank" rel="noopener">看官網名單</a>';
+      $('epMap').innerHTML = bad || !n ? '' : mapSvg(r);
       box.innerHTML = bad ? '' : r.rows.map(function (x, k) {
         var i = x.i, nw = x.s - x.a, L = i.id === 'lunch', al = L ? [] : cands(i, r.ord.concat(Object.keys(r.sub)), x.s).slice(0, 2);
         return '<div class="ep-row z-' + i.z + '" data-id="' + i.id + '"><span class="no">' + (L ? '餐' : k + 1) + '</span>' + (r.mode === 'man' ? '<button type="button" class="h" aria-label="' + esc(i.zh) + '，按住上下拉換順序">☰</button>' : '') +
@@ -4086,6 +4148,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function fillF() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); }
     fillF();
     Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; up(); }); });
+    sec.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) { e.preventDefault(); e.stopPropagation(); go(+b.getAttribute('data-step')); } }, true);
     $('epTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-v')); });
     $('epN1').addEventListener('click', function () { go(2); });
     $('epN2').addEventListener('click', function () { go(3); });
@@ -4110,6 +4173,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       else if (e.target.closest('[data-ok]')) { var nw = seoulNow(); done[id] = 1; S.from = IT[id].to || IT[id].z; if (mins(nw) > mins(S.tin) && mins(nw) < mins(S.tout)) S.tin = nw; guide = ''; fillF(); saveDone(); up(); }
       else if (e.target.closest('[data-off]')) { S.off[id] = 1; delete S.open[id]; up(); }
     });
+    $('epMap').addEventListener('click', function (e) { var f = e.target.closest('[data-inf]'); if (f) openSheet(f.getAttribute('data-inf')); });
     $('epAdd').addEventListener('click', function (e) {
       var b = e.target.closest('[data-add]'); if (!b) return;
       if (!S.sel.length) { S.sel = BASE.slice(); S.mode = 'auto'; }
