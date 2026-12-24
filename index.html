@@ -349,6 +349,19 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ep-more>summary::-webkit-details-marker,.ew-fold>summary::-webkit-details-marker{display:none}
 .ew-fold{padding-top:4px;padding-bottom:4px}
 .ew-fold[open]{padding-bottom:16px}
+.ep-kma{font-size:15px;line-height:1.5;margin:6px 0}
+.ep-kma b{display:block;font-size:14px;color:var(--sub)}
+.ep-hr{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.ep-hr table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+.ep-hr th{font-size:12px;color:var(--sub);text-align:left;white-space:nowrap;padding:4px 4px 4px 0}
+.ep-hr td{padding:4px 1px;vertical-align:bottom;border-top:1px solid var(--line)}
+.ep-hr td b{font-size:15px}
+.ep-hr td i{display:block;width:14px;margin:0 auto 2px;background:#9db7e8;border-radius:4px 4px 0 0;min-height:2px}
+.ep-hr td.wet{color:#c62f2f;font-weight:800}
+.ep-hr td.wet i{background:#c62f2f}
+.ep-use{display:block;width:100%;margin-top:8px;min-height:46px;border:2px solid #c62f2f;background:#fff;color:#c62f2f;border-radius:12px;font-size:16px;font-weight:800}
+.ep-rad{height:320px;border-radius:14px;overflow:hidden;margin:8px 0;z-index:0;position:relative}
+.ep-sat{display:block;width:100%;height:auto;border-radius:14px;background:#222;min-height:120px;margin:6px 0}
 .ep-sb{display:flex;gap:8px;margin-top:10px}
 .ep-sb button{flex:1;border:2px solid var(--line);background:#fff;border-radius:14px;min-height:50px;font-size:16px;font-weight:800;color:var(--ink)}
 .ep-sb button.on{border-color:#c62f2f;background:#fff5f3;color:#c62f2f}
@@ -779,6 +792,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
 
     <nav class="ew-jump" id="ewJump">
       <a href="#ew-plan">🧭 排路線</a>
+      <a href="#ew-near">📍 我附近</a>
       <a href="#ew-food">🍜 吃飯</a>
       <a href="#ew-tips">⚠️ 注意</a>
       <a href="#ew-fee">💰 費用</a>
@@ -795,13 +809,16 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <div class="muted">先勾的先排。不勾也可以，直接看推薦路線。</div>
         <div class="lb-r" id="epSort"></div>
         <div id="epPick"></div>
+        <details class="ep-more"><summary>❤️ IG 熱門貼文（整個園區）</summary><div id="epIg" class="frs"></div></details>
         <div class="fr-lk"><button type="button" id="epClr">全部不勾，重來</button></div>
         <div class="ep-next"><button class="btn" type="button" id="epN1"></button></div>
       </div>
       <div id="epP2" class="hidden">
         <div class="ep-h">今天天氣？</div>
         <div id="epWx"></div>
-        <div class="ep-wx" id="epRain"><button type="button" data-v="til">🌦 上午下雨，之後放晴<small id="epTilTx"></small></button><button type="button" data-v="all">🌧 一直下雨<small>只排 83 塔室內，和可能照開的項目</small></button><button type="button" data-v="no">☀️ 沒下雨<small>全部都能排，照順路走</small></button></div>
+        <div id="epImg"></div>
+        <div class="ep-g" style="color:var(--ink)">選一個，路線會跟著改</div>
+                <div class="ep-wx" id="epRain"><button type="button" data-v="til">🌦 上午下雨，之後放晴<small id="epTilTx"></small></button><button type="button" data-v="all">🌧 一直下雨<small>只排 83 塔室內，和可能照開的項目</small></button><button type="button" data-v="no">☀️ 沒下雨<small>全部都能排，照順路走</small></button></div>
         <p class="ew-note"><b>官網寫的：</b>天氣變差時，設施可能不預告就停；檢查過可能再開。官網沒有寫哪幾項下雨會停，所以「下雨先不排戶外」是推斷。風大時，高的設施也可能臨時停，這也是推斷。</p>
         <details class="ep-more"><summary>⚙️ 改時間、排隊、身高</summary>
           <div class="ep-set">
@@ -826,6 +843,13 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <div id="epLeft"></div>
         <p class="ew-note">午餐固定在 83타워（83 塔）。走路時間用直線距離估，停留時間也是估的。現場沒開就按「停駛」，會換上附近的替代。</p>
       </div>
+    </div>
+
+    <div class="card ew-sec" id="ew-near">
+      <div class="ep-h">📍 我附近有什麼好玩的</div>
+      <div class="muted">位置只在這支手機上算，不會傳出去，也不會存。</div>
+      <button class="btn" type="button" id="epNearB" data-gps="1">找我附近的設施</button>
+      <div id="epNear"></div>
     </div>
 
     <div class="ew-offst" id="ewOff" style="margin:0 0 12px">離線照片：檢查中…</div>
@@ -3713,12 +3737,12 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     G.hs = G.hs == null ? h : (G.hs + n180(h - G.hs) * 0.25 + 360) % 360;
     gTick();
   }
-  function onPos(p) { G.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; G.acc = p.coords.accuracy; G.err = ''; gTick(); }
+  function onPos(p) { G.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; G.acc = p.coords.accuracy; G.err = ''; gTick(); if (window.krwNear) window.krwNear(); }
   function onPosErr(er) {
     if (er && er.code === 1) G.err = '沒有位置權限：到 iPhone「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」，再重新整理這頁';
     else if (er && er.code === 3) G.err = '定位逾時，到空曠一點的地方再試';
     else G.err = '暫時抓不到位置，請稍等或到空曠處';
-    gTick();
+    gTick(); if (window.krwNear) window.krwNear();
   }
   function gTick() { if (G.raf) return; G.raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 50); })(function () { G.raf = 0; gDraw(); }); }
   function gDraw() {
@@ -3995,7 +4019,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function inTx(i) { return i.w === 'in' ? '🏠 室內' : i.w === 'ask' ? '☔ 雨天問現場' : '🌤 室外'; }
     function hTx(i) { return i.max ? '限 90～130 cm' : i.min ? i.min + ' cm 以上' : i.nh || '身高不限'; }
     function tTx(i) { return (i.open || '10:00') + (i.close && i.close < '21' ? '～' + i.close : ' 起'); }
-    function noTime(i) { return /時間沒查到/.test(i.tag || '') || i.id === 'zoo'; }
+    function noTime(i) { return /時間沒查到|停駛過/.test(i.tag || '') || i.id === 'zoo'; }
     var SO = { z: ['照區域'], l: ['❤️ IG 讚', 1], n: ['▶ 影片數', 1], v: ['👁 觀看次數', 1], h: ['身高低'], w: ['室內先'] };
     function row(i) {
       var on = S.sel.indexOf(i.id) >= 0, b = S.off[i.id] ? '你標了停駛' : offi(i.id) ? '官網名單停駛' : cant(i), r = recOf(i);
@@ -4016,6 +4040,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function drawWx() {
       Array.prototype.forEach.call($('epRain').children, function (b) { var on = b.getAttribute('data-v') === S.rain; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
       $('epTilTx').textContent = '先排 83 塔室內和午餐，' + S.til + ' 後才排戶外';
+      $('epWx').innerHTML = wxHtml(); getWx();
     }
     function dirTx(a, b) { if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
     var WT = { til: '🌦 上午下雨，' , all: '🌧 一直下雨', no: '☀️ 沒下雨' };
@@ -4095,11 +4120,115 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (k) { delete S.off[k]; S.open[k] = 1; } if (u) { delete done[u]; saveDone(); } up();
     });
     // 介紹視窗裡也能勾、標停駛
-    window.krwEpBtns = function (id) { var on = S.sel.indexOf(id) >= 0, f = !!S.off[id]; return '<div class="ep-sb"><button type="button" data-ep="p" data-id="' + id + '"' + (on ? ' class="on"' : '') + '>' + (on ? '✓ 已勾想玩' : '＋ 想玩') + '</button><button type="button" data-ep="o" data-id="' + id + '"' + (f ? ' class="on"' : '') + '>' + (f ? '✕ 已標停駛' : '標停駛') + '</button></div>'; };
+    function igUrl(k) { return 'https://www.instagram.com/explore/tags/' + encodeURIComponent('이월드' + k.replace(/\s|360/g, '')) + '/'; }
+    window.krwEpBtns = function (id) { var on = S.sel.indexOf(id) >= 0, f = !!S.off[id]; return '<div class="fr-lk"><a href="' + igUrl(IT[id].ko.replace(/^83타워 /, '')) + '" target="_blank" rel="noopener">📸 到 IG 找這一項</a></div><div class="ep-sb"><button type="button" data-ep="p" data-id="' + id + '"' + (on ? ' class="on"' : '') + '>' + (on ? '✓ 已勾想玩' : '＋ 想玩') + '</button><button type="button" data-ep="o" data-id="' + id + '"' + (f ? ' class="on"' : '') + '>' + (f ? '✕ 已標停駛' : '標停駛') + '</button></div>'; };
+    var IGP = [[2507, 'DhQLforvSM2', 'u_ni_kon', '2026-12-22', 1], [1959, 'Dgm-4_5ydsj', 'u_ni_kon', '2026-12-06'], [1889, 'DS8qXWRk9ey', 'leesutravel', '2025-12-31'], [910, 'DhPfl4bPmhi', 'eworld.official', '2026-12-21', 1]];
+    $('epIg').innerHTML = '<div class="note">單項設施的 IG 讚數沒有查到，下面是介紹整個園區、讚數最高的 4 篇。要看某一項，按「介紹」裡的「到 IG 找這一項」。</div><div class="rc">' + IGP.map(function (x) { return '<a target="_blank" rel="noopener" href="https://www.instagram.com/p/' + x[1] + '/"><b>❤️ ' + x[0].toLocaleString() + '</b><span>@' + esc(x[2]) + '<small>' + x[3] + (x[4] ? '　<span class="ad">可能是合作文</span>' : '') + '</small></span><i>看貼文 ›</i></a>'; }).join('') + '</div><div class="note">數字是 2026/12/23 看到的，之後會變。</div>';
     if (sheet) sheet.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ep]'); if (!b) return; var id = b.getAttribute('data-id');
       if (b.getAttribute('data-ep') === 'p') tog(id); else if (S.off[id]) delete S.off[id]; else { S.off[id] = 1; delete S.open[id]; }
-      var t = document.createElement('div'); t.innerHTML = window.krwEpBtns(id); b.parentNode.parentNode.replaceChild(t.firstChild, b.parentNode); up();
+      var t = document.createElement('div'); t.innerHTML = window.krwEpBtns(id); b.parentNode.parentNode.replaceChild(t.querySelector('.ep-sb'), b.parentNode); up();
+    });
+    /* ---------- 天氣：逐時預報、雷達、雲圖。全部是免費公開來源，手機直接讀，讀不到就照實說 ---------- */
+    var WX = { om: null, mt: null, t: 0, tr: 0, busy: 0, err: 0 }, KMA = { at: '12/25 05:00', tx: '大邱上午 9～12 時前有雨，5 毫米以下；下午起漸漸放晴，之後要注意強風。' };
+    try { var w0 = JSON.parse(localStorage.getItem(EK + '.wx')); if (w0 && w0.day === today()) { WX.om = w0.om; WX.mt = w0.mt; WX.t = w0.t; } } catch (e) {}
+    function jget(u) { return new Promise(function (ok, no) { var t = setTimeout(function () { no(new Error('timeout')); }, 12000); fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { clearTimeout(t); ok(j); }, function (e) { clearTimeout(t); no(e); }); }); }
+    function kst(ms) { var d = new Date(ms + 9 * 3600e3); return hm(d.getUTCHours() * 60 + d.getUTCMinutes()); }
+    function getWx(force) {
+      if (!window.fetch || !window.Promise || WX.busy || (!force && (Date.now() - WX.tr < 60e3 || (Date.now() - WX.t < 15 * 60e3 && WX.om)))) return; WX.tr = Date.now();
+      WX.busy = 2; WX.err = 0; var got = 0;
+      function fin(k) { return function () { WX.busy--; if (!WX.busy) { if (got) { WX.t = Date.now(); try { localStorage.setItem(EK + '.wx', JSON.stringify({ day: today(), om: WX.om, mt: WX.mt, t: WX.t })); } catch (e) {} } else WX.err = 1; } if (+S.step === 2) drawWx(); }; }
+      jget('https://api.open-meteo.com/v1/forecast?latitude=35.853&longitude=128.564&hourly=precipitation_probability,precipitation,temperature_2m,wind_gusts_10m&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=1').then(function (j) {
+        var o = {}, H = j.hourly; H.time.forEach(function (t, n) { o[+t.slice(11, 13)] = { p: H.precipitation_probability ? H.precipitation_probability[n] : null, mm: H.precipitation[n], c: H.temperature_2m[n], g: H.wind_gusts_10m[n] }; }); WX.om = o; got++;
+      }).then(fin(), fin());
+      jget('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=35.853&lon=128.564').then(function (j) {
+        var o = {}; j.properties.timeseries.slice(0, 30).forEach(function (x) { var d = new Date(Date.parse(x.time) + 9 * 3600e3); if (('0' + (d.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + d.getUTCDate()).slice(-2) !== today()) return; var n1 = x.data.next_1_hours; o[d.getUTCHours()] = { mm: n1 ? n1.details.precipitation_amount : null, c: x.data.instant.details.air_temperature, w: x.data.instant.details.wind_speed }; }); WX.mt = o; got++;
+      }).then(fin(), fin());
+    }
+    function hrs() { var a = Math.max(Math.floor(mins(S.tin) / 60), Math.min(+seoulNow().slice(0, 2), Math.ceil(mins(S.tout) / 60) - 1)), r = []; for (var h = a; h <= Math.min(23, Math.ceil(mins(S.tout) / 60)); h++) r.push(h); return r; }
+    function wet(x) { return !!x && ((x.p != null && x.p >= 50) || x.mm >= 0.2); }
+    // 建議選哪個：看玩的那幾個小時，雨停在 14 時以前算「之後放晴」
+    function advise(d) {
+      var h = hrs().filter(function (k) { return d[k]; }), w = h.filter(function (k) { return wet(d[k]); }); if (!h.length) return null;
+      if (!w.length) return { v: 'no', tx: h[0] + '～' + h[h.length - 1] + ' 時大多沒雨' };
+      var last2 = w[w.length - 1]; return last2 < 14 ? { v: 'til', til: hm((last2 + 1) * 60), tx: '約 ' + (last2 + 1) + ' 時後雨停' } : { v: 'all', tx: '到 ' + (last2 + 1) + ' 時都可能下雨' };
+    }
+    var OPT = { til: '上午下雨，之後放晴', all: '一直下雨', no: '沒下雨' };
+    function wxHtml() {
+      var om = WX.om, mt = WX.mt, d = om || mt, H = hrs(), h = '<div class="ep-kma"><b>韓國氣象廳（' + esc(KMA.at) + ' 發布）</b>' + esc(KMA.tx) + '</div>';
+      if (d) {
+        h += '<div class="ep-hr"><table><tr><th>時</th>' + H.map(function (k) { return '<td><b>' + k + '</b></td>'; }).join('') + '</tr>';
+        if (om) h += '<tr><th>降雨機率</th>' + H.map(function (k) { var p = om[k] && om[k].p; return '<td class="' + (p >= 50 ? 'wet' : '') + '"><i style="height:' + Math.round((p || 0) * 0.34) + 'px"></i>' + (p == null ? '－' : p + '%') + '</td>'; }).join('') + '</tr>';
+        h += '<tr><th>雨量 mm</th>' + H.map(function (k) { return '<td>' + (d[k] && d[k].mm != null ? d[k].mm : '－') + '</td>'; }).join('') + '</tr><tr><th>氣溫 °C</th>' + H.map(function (k) { return '<td>' + (d[k] ? Math.round(d[k].c) : '－') + '</td>'; }).join('') + '</tr>' +
+          '<tr><th>' + (om ? '陣風' : '風速') + ' m/s</th>' + H.map(function (k) { return '<td>' + (d[k] ? Math.round(om ? d[k].g : d[k].w) : '－') + '</td>'; }).join('') + '</tr></table></div>';
+        var a = advise(d), b = om && mt ? advise(mt) : null, gs = Math.max.apply(null, H.map(function (k) { return d[k] ? (om ? d[k].g : d[k].w * 1.5) : 0; }));
+        if (a) h += '<div class="ep-off">照逐時預報：' + a.tx + '。' + (b && b.v !== a.v ? '另一份預報說' + b.tx + '，兩份不一樣，出門前看雷達。' : '') + (gs >= 10 ? '風偏大，高的設施可能臨時停（推斷）。' : '') + (a.v !== S.rain || (a.til && a.til !== S.til) ? '<button type="button" class="ep-use" data-use="' + a.v + '" data-til="' + (a.til || '') + '">改選「' + OPT[a.v] + '」</button>' : '') + '</div>';
+        h += '<div class="ew-src">' + kst(WX.t) + ' 更新（韓國時間）。來源：' + (om ? '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>' : '') + (om && mt ? '、' : '') + (mt ? '<a href="https://www.yr.no/en" target="_blank" rel="noopener">挪威氣象局 MET Norway</a>' : '') + '。是推估，和氣象廳說法不同時，先信氣象廳。</div>';
+      }
+      if (WX.busy) h += '<div class="muted">逐時預報讀取中…</div>';
+      else if (!d || WX.err) h += '<div class="ep-off">逐時預報沒抓到' + (d ? '，上面是 ' + kst(WX.t) + ' 的' : '') + '。<button type="button" class="ep-use" data-re="1">再抓一次</button></div>';
+      h += '<div class="fr-lk"><button type="button" data-rad="1">🌧 雨量雷達</button><button type="button" data-sat="0">☁️ 衛星雲圖</button><a href="https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=143" target="_blank" rel="noopener">韓國氣象廳大邱預報</a></div>';
+      return h;
+    }
+    var rMap = null, rLay = null, rF = [], rN = 0, rT = null, rHost = '';
+    function rShow(n) {
+      if (!rMap || !rF.length) return; rN = (n + rF.length) % rF.length; var f = rF[rN], nl = L.tileLayer(rHost + f.path + '/256/{z}/{x}/{y}/2/1_1.png', { opacity: 0.75, maxNativeZoom: 7, zIndex: 5 }), old = rLay;
+      nl.addTo(rMap); rLay = nl; if (old) setTimeout(function () { if (rMap) rMap.removeLayer(old); }, 350);
+      var t = $('epRadT'); if (t) t.textContent = kst(f.time * 1000) + '（韓國時間）' + (rN === rF.length - 1 ? '，最新' : '');
+    }
+    function radar(b) {
+      if (rT) { clearInterval(rT); rT = null; } if (rMap) { rMap.remove(); rMap = null; rLay = null; }
+      if (typeof L === 'undefined') { b.innerHTML = '<div class="ep-off">雷達要有網路才看得到。</div>'; return; }
+      b.innerHTML = '<div id="epRadM" class="ep-rad"></div><div class="ep-seg"><button type="button" data-rf="-1">◀ 前 10 分</button><button type="button" data-rf="p">▶ 播放</button><button type="button" data-rf="1">後 10 分 ▶</button></div><div class="muted" id="epRadT">讀取中…</div><div class="ew-src">米色是毛毛雨，藍色是下雨，黃色、紅色是大雨。來源：<a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>。只有過去兩小時，要自己看雨往哪邊移動。</div>';
+      rMap = L.map('epRadM', { zoomControl: true, attributionControl: true, minZoom: 5, maxZoom: 9 }).setView([35.85, 128.56], 7);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(rMap);
+      L.circleMarker([35.853, 128.564], { radius: 7, color: '#c62f2f', weight: 3, fillColor: '#fff', fillOpacity: 1 }).addTo(rMap).bindTooltip('E-World', { permanent: true, direction: 'top', offset: [0, -6] });
+      jget('https://api.rainviewer.com/public/weather-maps.json').then(function (j) { rHost = j.host; rF = j.radar.past.slice(-13); if (!rF.length) throw 0; rShow(rF.length - 1); }).catch(function () { var t = $('epRadT'); if (t) t.textContent = '雷達沒抓到，等一下再試，或看韓國氣象廳。'; });
+    }
+    // 韓國氣象廳衛星：每 10 分鐘一張，檔名就是世界標準時間；最新一張還沒出來就往前找
+    function sat(b, back) {
+      var t0 = Math.floor((Date.now() - 6 * 60e3) / 600e3) * 600e3 - back * 3600e3, tr = 0;
+      b.innerHTML = '<div class="ep-seg">' + [2, 1, 0].map(function (k) { return '<button type="button" data-sat="' + k + '"' + (k === back ? ' class="on"' : '') + '>' + (k ? k + ' 小時前' : '現在') + '</button>'; }).join('') + '</div><img class="ep-sat" alt="韓國氣象廳衛星雲圖"><div class="muted" id="epSatT">讀取中…</div><div class="ew-src">越白雲越厚、越高。韓國在圖的中間偏下，雲大多由西往東移。來源：<a href="https://nmsc.kma.go.kr/" target="_blank" rel="noopener">韓國國家氣象衛星中心</a>（GK2A 紅外線）。</div>';
+      var im = b.querySelector('img'), s = b.querySelector('#epSatT');
+      function next() {
+        var ms = t0 - tr * 600e3, d = new Date(ms).toISOString(), y = d.slice(0, 4) + d.slice(5, 7), dd = d.slice(8, 10), hh = d.slice(11, 13), mi = d.slice(14, 16);
+        im.onload = function () { s.textContent = kst(ms) + '（韓國時間）的雲圖'; };
+        im.onerror = function () { if (++tr < 6) next(); else { im.style.display = 'none'; s.textContent = '雲圖沒抓到，等一下再試，或看韓國氣象廳。'; } };
+        im.src = 'https://nmsc.kma.go.kr/IMG/GK2A/AMI/PRIMARY/L1B/COMPLETE/KO/' + y + '/' + dd + '/' + hh + '/gk2a_ami_le1b_ir105_ko020lc_' + y + dd + hh + mi + '.srv.png';
+      }
+      next();
+    }
+    $('epP2').addEventListener('click', function (e) {
+      var u = e.target.closest('[data-use]'), r = e.target.closest('[data-re]'), ra = e.target.closest('[data-rad]'), sa = e.target.closest('[data-sat]'), rf = e.target.closest('[data-rf]'), b = $('epImg');
+      if (u) { S.rain = u.getAttribute('data-use'); if (u.getAttribute('data-til')) { S.til = u.getAttribute('data-til'); fillF(); } up(); }
+      else if (r) { getWx(true); drawWx(); }
+      else if (ra) { if (rMap) { radarOff(); b.innerHTML = ''; } else radar(b); }
+      else if (sa) { radarOff(); sat(b, +sa.getAttribute('data-sat')); }
+      if ((ra || sa) && b.firstChild && !b.contains(e.target)) b.scrollIntoView({ block: 'center' });
+      if (rf) { var v = rf.getAttribute('data-rf'); if (v === 'p') { if (rT) { clearInterval(rT); rT = null; rf.textContent = '▶ 播放'; } else { rT = setInterval(function () { rShow(rN + 1); }, 900); rf.textContent = '⏸ 停'; } } else rShow(rN + +v); }
+    });
+    function radarOff() { if (rT) { clearInterval(rT); rT = null; } if (rMap) { rMap.remove(); rMap = null; rLay = null; } }
+    /* ---------- 我附近：只在手機上算距離，不外傳、不存 ---------- */
+    var nT = 0, nOn = false;
+    function near() {
+      var b = $('epNear'); if (!b || !nOn) return;
+      if (!G.pos) { b.innerHTML = '<div class="ep-off">' + (G.err ? esc(G.err) : '定位中，第一次可能要 5～20 秒。請允許「位置」。') + '</div>'; return; }
+      var far = geo(G.pos.lat, G.pos.lon, 35.8525, 128.5645).d; if (far > 1500) { b.innerHTML = '<div class="ep-off">你離 E-World 約 ' + (far >= 10000 ? Math.round(far / 1000) : (far / 1000).toFixed(1)) + ' 公里，到園區再按就會列出附近的設施。</div>'; return; }
+      var nw = mins(seoulNow());
+      var l = ITEMS.filter(function (i) { return !done[i.id] && !cant(i) && !S.off[i.id] && !offi(i.id); }).map(function (i) { var p = ptOf(i.id), g = geo(G.pos.lat, G.pos.lon, p.lat, p.lon); return { i: i, d: g.d, b: g.b, wait: i.open && nw < mins(i.open), end: i.close && nw >= mins(i.close), s: S.sel.indexOf(i.id) >= 0 }; })
+        .filter(function (x) { return !x.end; }).sort(function (a, c) { return (a.wait || noTime(a.i) ? 1 : 0) - (c.wait || noTime(c.i) ? 1 : 0) || Math.round(a.d / 60) - Math.round(c.d / 60) || (c.s ? 1 : 0) - (a.s ? 1 : 0) || met(c.i, 'v') - met(a.i, 'v'); }).slice(0, 8);
+      b.innerHTML = '<div class="muted">GPS 誤差約 ' + Math.round(G.acc || 0) + ' 公尺。點一項就有指南針帶路。</div>' + l.map(function (x) { var i = x.i; return '<div class="ep-it z-' + i.z + '" style="grid-template-columns:62px minmax(0,1fr) 58px"><b style="color:var(--zc);font-size:15px;line-height:1.25">' + Math.round(x.d / 10) * 10 + ' m<br><small>往' + d8(x.b, DIR8) + '</small></b><button type="button" class="m" data-inf="' + i.id + '" data-gps="1"><b>' + esc(i.ko) + '</b>' + esc(i.zh) + '<span class="f"><i>📏 ' + hTx(i) + '</i><i>' + inTx(i) + '</i></span>' + (x.s ? '<span class="ew-tag red">你勾過</span>' : '') + (x.wait ? '<span class="ew-tag">' + i.open + ' 才開</span>' : '') + (i.tag ? '<span class="ew-tag">' + esc(i.tag) + '</span>' : '') + '</button><button type="button" class="inf" data-inf="' + i.id + '" data-gps="1">帶路 ›</button></div>'; }).join('') +
+        '<button type="button" class="btn ghost" data-here="1">🧭 從這裡、從現在開始重排路線</button>';
+    }
+    window.krwNear = function () { if (nOn && Date.now() - nT > 5000) { nT = Date.now(); near(); } };
+    $('ew-near').addEventListener('click', function (e) {
+      var f = e.target.closest('[data-inf]');
+      if (f) { openSheet(f.getAttribute('data-inf')); return; }
+      if (e.target.closest('#epNearB')) { nOn = true; gActivate(); near(); return; }
+      if (e.target.closest('[data-here]') && G.pos) {
+        var z = Object.keys(ZN).map(function (k) { return [geo(G.pos.lat, G.pos.lon, GPT[k].lat, GPT[k].lon).d, k]; }).sort(function (a, c) { return a[0] - c[0]; })[0][1], n = seoulNow();
+        S.from = z; if (mins(n) < mins(S.tout)) S.tin = mins(n) < 600 ? '10:00' : n; fillF(); go(3);
+      }
     });
     function reorder(ids) { S.man = ids; up(); }
     function idsNow() { return Array.prototype.map.call(box.querySelectorAll('.ep-row[data-id]'), function (r) { return r.getAttribute('data-id'); }); }
@@ -4133,9 +4262,9 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var offT = 0;
     function getOff() {
       if (!window.fetch || Date.now() - offT < 60000) return; offT = Date.now();
-      fetch('data/ew-off.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.day && j.ids) { OFFI = j; try { localStorage.setItem(EK + '.off', JSON.stringify(j)); } catch (e) {} draw(); } }).catch(function () {});
+      fetch('data/ew-off.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.day && j.ids) { OFFI = j; if (j.kma) KMA = j.kma; try { localStorage.setItem(EK + '.off', JSON.stringify(j)); } catch (e) {} draw(); } }).catch(function () {});
     }
-    try { var oj = JSON.parse(localStorage.getItem(EK + '.off')); if (oj && oj.ids && oj.day >= OFFI.day) OFFI = oj; } catch (e) {}
+    try { var oj = JSON.parse(localStorage.getItem(EK + '.off')); if (oj && oj.ids && oj.day >= OFFI.day) { OFFI = oj; if (oj.kma) KMA = oj.kma; } } catch (e) {}
     draw(); setTimeout(getOff, 1200);
     document.querySelector('#tabs [data-tab=ew]').addEventListener('click', function () { setTimeout(function () { sec.scrollIntoView({ block: 'start' }); getOff(); }, 60); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) getOff(); });
