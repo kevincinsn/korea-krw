@@ -3814,8 +3814,9 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   }
   // 把高度差不多、排成一列的黑塊接成一排，照高度由大到小。中間有逗號時，間距可以寬一點
   function rows(cs, w, h, mn) {
-    function comma(L, R, H) {                              // L 右邊、R 左邊、貼著下緣的小點；L 不給就看 R 左邊有沒有落單的逗號
-      return cm.some(function (c) { var by = L ? (L.y1 + R.y1) / 2 : R.y1; return c.h < H * 0.62 && c.h > H * 0.08 && c.w < H * 0.42 && c.x1 <= R.x0 + H * 0.2 && c.x0 >= (L ? L.x1 : R.x0 - H * 0.55) - H * 0.12 && c.y1 > by - H * 0.14 && c.y0 < by + H * 0.12 && c.y0 > by - H * 0.5; });
+    function comma(L, R, H) {                              // L 右邊、R 左邊、貼著下緣的小點；L 不給就看 R 左邊有沒有落單的數字加逗號
+      return cm.some(function (c) { var by = L ? (L.y1 + R.y1) / 2 : R.y1; return c.h < H * 0.62 && c.h > H * 0.08 && c.w < H * 0.42 && c.x1 <= R.x0 + H * 0.2 && c.x0 >= (L ? L.x1 : R.x0 - H * 0.55) - H * 0.12 && c.y1 > by - H * 0.14 && c.y0 < by + H * 0.12 && c.y0 > by - H * 0.5
+        && (L || cs.some(function (q) { return q.h > H * 0.75 && q.h < H * 1.3 && q.w > q.h * 0.12 && q.w < q.h * 1.2 && q.x1 <= c.x0 + H * 0.15 && q.x1 > c.x0 - H * 0.6 && Math.abs(q.y1 - by) < H * 0.3; })); });
     }
     var cm = cs.filter(function (c) { return c.h >= 3 && c.w <= c.h * 2.2 && c.h < h * 0.4; }), d = cs.filter(function (c) { var r = c.w / c.h, f = c.a / (c.w * c.h); return c.h >= Math.max(14, h * mn) && c.h < h * 0.92 && r > 0.12 && r < 1.05 && f > 0.16 && f < 0.97; }).sort(function (a, b) { return a.x0 - b.x0; }), used = {}, out = [];
     d.forEach(function (c) {
@@ -3824,7 +3825,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         var n = d[k]; if (used[n.id] || n.x0 < last.x0) continue;
         var gap = n.x0 - last.x1, r = n.h / last.h, sl = g.length > 1 ? ((last.y0 + last.y1) - (g[0].y0 + g[0].y1)) / 2 / Math.max(1, last.x0 - g[0].x0) : 0, ex = (last.y0 + last.y1) / 2 + sl * (n.x0 - last.x0);
         if (gap > last.h * (comma(last, n, last.h) ? 1.15 : 0.62) || gap < -last.w * 0.35) continue;
-        if (r < 0.8 || r > 1.25 || Math.abs((n.y0 + n.y1) / 2 - ex) > last.h * 0.2) continue;
+        if (r < 0.8 || r > 1.25 || Math.abs((n.y0 + n.y1) / 2 - ex) > last.h * 0.2 + (g.length < 2 ? (n.x0 - last.x0) * 0.17 : 0)) continue;
         g.push(n); used[n.id] = 1; last = n;
       }
       var hs = g.map(function (x) { return x.h; }).sort(function (a, b) { return a - b; }), H = hs[hs.length >> 1];
@@ -3919,12 +3920,14 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   }
   function rec(img) { return wait(wk.recognize(img), 9000, '讀太久').catch(function (e) { try { if (wk) wk.terminate(); } catch (x) {} wk = null; job = null; throw e; }); }
   // 照高度由大到小讀；最大那排讀不清楚時，不拿下面的小字頂替
-  function read(im, min, max) {
+  function read(im, min, max, one) {
     var L = krwOcr.find(im, mk, min, max), out = [], i = 0;
     function next() {
       if (i >= L.length) return Promise.resolve(out);
       var c = L[i++];
-      return rec(c.img).then(function (a) { return rec(c.img2).then(function (b) { var p = krwOcr.price(a.data.text, b.data.text, c.r.g.length, c.seps, c.hs, c.r.lead); if (p) { p.h = c.r.h; p.box = c.r; p.cut = c.cut; out.push(p); } return next(); }); });
+      return rec(c.img).then(function (a) {
+        var na = a.data.text.replace(/[^\d]/g, '').length; if (na < 2) return next();
+        return (na === c.r.g.length ? rec(c.img2) : Promise.resolve(a)).then(function (b) { var p = krwOcr.price(a.data.text, b.data.text, c.r.g.length, c.seps, c.hs, c.r.lead); if (p) { p.h = c.r.h; p.box = c.r; p.cut = c.cut; out.push(p); if (one && !p.why && !p.cut) return out; } return next(); }); });
     }
     return next();
   }
@@ -3950,7 +3953,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function tick() {
       if (!S.live(g)) return; var c = null; try { c = crop(); } catch (e) {}
       if (!c) { S.msg(Date.now() - t0 > 6000 ? '鏡頭沒有畫面。按「再掃一次」，或改用「拍照／選照片」' : '等鏡頭畫面…'); return again(250); }
-      read(c.getContext('2d').getImageData(0, 0, c.width, c.height), 0.055, 6).then(function (ps) {
+      read(c.getContext('2d').getImageData(0, 0, c.width, c.height), 0.04, 8, true).then(function (ps) {
         if (!S.live(g)) return; bad = 0; n++; var top = pick(ps), p = top.filter(function (q) { return !q.why && !q.cut; })[0], s = Date.now() - t0;
         if (p && p.k === last) { done(c, p); return; }
         last = p ? p.k : 0;
