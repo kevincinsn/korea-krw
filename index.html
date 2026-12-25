@@ -2926,14 +2926,14 @@ function nvAsk(from) {                                 // 查走路路線；失�
   var n = NV; if (!n || n.busy || Date.now() - n.at < 12000) return;
   n.busy = true; n.at = Date.now(); n.from = from;
   var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 10000);
-  function end(ok) { clearTimeout(tm); if (NV !== n) return; n.busy = false; n.bad = !ok; if (!ok) n.rt = null; nvLine(); nvDraw(); }
+  function end(ok) { clearTimeout(tm); if (NV !== n) return; n.busy = false; if (n.from !== from) { n.at = 0; nvDraw(); return; } n.bad = !ok; if (!ok) n.rt = null; nvLine(); nvDraw(); }
   fetch('https://routing.openstreetmap.de/routed-foot/route/v1/foot/' + from.lon.toFixed(5) + ',' + from.lat.toFixed(5) + ';' + n.t.lon + ',' + n.t.lat + '?overview=full&geometries=geojson&steps=true', { signal: ac ? ac.signal : undefined, referrerPolicy: 'origin' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
       var r = j.routes && j.routes[0]; if (!r || !r.geometry || r.geometry.coordinates.length < 2) throw 0;
       var p = r.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }), cum = [0], st = [], at = 0, k;
       for (k = 1; k < p.length; k++) cum.push(cum[k - 1] + nvLL(p[k - 1], p[k]));
       r.legs[0].steps.forEach(function (x) { var mv = x.maneuver; if (at > 0 && NVTURN[mv.modifier] && ['turn', 'end of road', 'fork', 'continue', 'roundabout turn'].indexOf(mv.type) >= 0) st.push({ at: at, t: NVTURN[mv.modifier], nm: x.name || '' }); at += x.distance; });
-      if (NV === n) { n.rt = { p: p, cum: cum, len: cum[cum.length - 1], st: st }; n.off = 0; }
+      if (NV === n && n.from === from) { n.rt = { p: p, cum: cum, len: cum[cum.length - 1], st: st }; n.off = 0; }
       end(true);
     }).catch(function () { end(false); });
 }
@@ -2967,7 +2967,9 @@ function nvDraw() {
   rose.setAttribute('transform', 'rotate(' + (hv ? -G.hs : 0).toFixed(1) + ' 48 50)'); fwd.style.display = hv ? '' : 'none';
   if (!q) {
     hide();
-    if (G.err) { t = '抓不到你的位置'; sub = G.err; if (n.base && !n.from) nvAsk(n.base); if (n.from && n.from === n.base) w = '先畫從' + esc(n.base.zh) + '走過去的路線給你看' + (n.rt ? '，約 ' + Math.round(n.rt.len) + ' 公尺、慢走約 ' + Math.max(1, Math.ceil(n.rt.len / 50)) + ' 分。' : '。'); }
+    if (n.base && !n.from) nvAsk(n.base);                // 還沒定位到，先畫從飯店（集合點）走過去的路線
+    if (n.from && n.from === n.base) w = '先畫從' + esc(n.base.zh) + '走過去的路線給你看' + (n.rt ? '，約 ' + Math.round(n.rt.len) + ' 公尺、慢走約 ' + Math.max(1, Math.ceil(n.rt.len / 50)) + ' 分。' : '。');
+    if (G.err) { t = '抓不到你的位置'; sub = G.err; }
     else { t = '定位中…'; sub = '第一次可能要 5～20 秒，到戶外比較快'; }
   } else {
     var d = hav(q.lat, q.lon, n.t.lat, n.t.lon), acc = Math.round(G.acc || 0), sn = null, rem = d, aim = n.t, nx = null, moved = !n.me || G.pt !== n.pt;
