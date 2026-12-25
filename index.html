@@ -2751,7 +2751,7 @@ window.krwZoneMap = function (box, z, pt, nm, est) {
 function shLoc(s) {                                // 店家的小地圖；shTgt＝「帶路」要去的點
   var a = s.a, m = a ? frM(a) : null, k = FRK[s.k], nm = s.ko.replace(/（.*/, ''), pts = [], cap = '';
   if (m) pts.push({ lat: m.lat, lon: m.lon, l: a.hotel ? '宿' : '集', c: '#8a5a00', t: a.hotel ? '飯店' : '集合點' });
-  if (s.lat) { pts.push({ lat: s.lat, lon: s.lon, l: k[0], c: k[2], t: nm, on: 1 }); shTgt = { lat: s.lat, lon: s.lon, ko: nm, zh: s.zh, base: m ? { lat: m.lat, lon: m.lon, zh: a.hotel ? '飯店' : '集合點' } : null }; if (s.k !== 'spot' && !s.exact) cap = '位置用門牌推算，可能差 30 公尺。'; }
+  if (s.lat) { pts.push({ lat: s.lat, lon: s.lon, l: k[0], c: k[2], t: nm, on: 1 }); shTgt = { lat: s.lat, lon: s.lon, ko: nm, zh: s.zh, base: m ? { lat: m.lat, lon: m.lon, zh: a.hotel ? '飯店' : '集合點' } : null }; if (s.k !== 'spot' && !s.exact) { cap = '位置用門牌推算，可能差 30 公尺。'; shTgt.ap = 1; } }
   else if (s.z) {
     s.z.forEach(function (z) { var c = FRZ[z]; pts.push({ lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }); });
     cap = s.unloc ? '<b style="color:var(--bad)">固定位置沒有查到。</b>紅圈是園內有賣冰沙的區域，先到這幾區問。' : '紅圈是大概位置（' + s.z.map(function (z) { return esc(FRZ[z][2]); }).join('、') + '），到了看招牌。';
@@ -2993,6 +2993,7 @@ function nvDraw() {
     else if (G.tilt) t = '手機放平，箭頭才準';
     else { var a = Math.abs(rel); t = a <= 25 ? '往前走' : a >= 150 ? '走反了，請轉身' : (rel > 0 ? '往右' : '往左') + (a > 60 ? '轉' : '一點'); }
     if (!near && nx && nx.at - sn.at < 400) sub += '\n前面 ' + Math.max(10, Math.round((nx.at - sn.at) / 10) * 10) + ' 公尺' + nx.t + (nx.nm ? '，路名 ' + nx.nm : '');
+    if (n.t.ap) w += (w ? '<br>' : '') + '這家的位置用門牌推算，可能差 30 公尺，快到時看招牌。';
     if (!n.rt && !near) w = (n.busy && !n.bad ? '正在查走路路線…' : '查不到走路路線，灰色虛線是直線，不是路線。會自動再試。') + (w ? '<br>' + w : '');
     if (n.map) {
       var ll = [q.lat, q.lon];
