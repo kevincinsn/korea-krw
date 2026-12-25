@@ -339,6 +339,18 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ep-row.drag{position:relative;z-index:5;box-shadow:0 6px 18px rgba(15,27,51,.25);border-radius:12px;border-top-color:transparent}
 .ep-row .h{position:absolute;right:0;top:10px;width:48px;height:48px;border:0;border-radius:10px;background:#f1f3f8;color:var(--sub);font-size:22px;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .ep-guide{margin-top:8px}
+.ep-sh{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:12px 0;scroll-margin-top:8px}
+.ep-shb{border:2px solid #c62f2f;background:#fff5f3;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.ep-shb .id,.ep-shid b{font-size:22px;letter-spacing:2px;color:#c62f2f}
+.ep-shb small{display:block;font-size:14px;color:var(--sub)}
+.ep-shid{font-size:16px;font-weight:700;margin:12px 0 0}
+.ep-shr{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:8px;align-items:center}
+.ep-shr .btn{margin:0;min-height:48px}
+.ep-hs{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:8px;align-items:center;width:100%;border:0;border-top:1px solid var(--line);background:#fff;padding:10px 0;min-height:56px;text-align:left;font-size:15px;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.ep-hs.on{background:#fff5f3}
+.ep-hs>b{color:#c62f2f;letter-spacing:1px}
+.ep-hs small{display:block;font-size:13px;color:var(--sub)}
+.ep-hs i{font-style:normal;font-size:14px;font-weight:700;color:var(--blue)}
 .ep-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}
 .ep-lg button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 6px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
 .ep-lg b{width:28px;height:28px;border-radius:50%;background:var(--zc);color:#fff;font-size:14px;line-height:28px;text-align:center}
@@ -797,6 +809,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
     <nav class="ew-jump" id="ewJump">
       <a href="#ew-plan" data-step="1">🧭 排路線</a>
       <a href="#ew-plan" data-step="3">🗺️ 我的路線圖</a>
+      <a href="#ew-plan" data-step="3" data-to="epSh">📤 分享、歷史</a>
       <a href="#ew-near">📍 我附近</a>
       <a href="#ew-food">🍜 吃飯</a>
       <a href="#ew-tips">⚠️ 注意</a>
@@ -838,10 +851,23 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <div class="ep-next"><button class="btn" type="button" id="epN2">看路線圖 ›</button></div>
       </div>
       <div id="epP3" class="hidden">
+        <div id="epShB"></div>
         <div class="ep-h" id="epT3"></div>
         <div class="ep-seg" id="epMode"></div>
         <div class="ep-sum" id="epSum" aria-live="polite"></div>
         <div id="epMap"></div>
+        <div class="ep-sh" id="epSh">
+          <div class="ep-h">📤 分享這條路線</div>
+          <label class="f" for="epNick">你的暱稱（這支手機會記住）</label>
+          <input class="inp" type="text" id="epNick" maxlength="24" autocomplete="off" placeholder="例：阿明">
+          <button class="btn" type="button" id="epMk">產生序號和連結</button>
+          <div id="epShO"></div>
+          <div class="muted">對方點連結，路線就會出現，再轉傳給別人也能用。</div>
+          <label class="f" for="epShId">收到的序號</label>
+          <div class="ep-shr"><input class="inp" type="text" id="epShId" autocomplete="off" autocapitalize="characters" placeholder="點連結會自動填好"><button class="btn ghost" type="button" id="epShU0">帶出路線</button></div>
+          <div class="muted" id="epShN" aria-live="polite"></div>
+          <details class="ep-more" id="epShD"><summary>🕘 規劃歷史</summary><div class="muted">只列這支手機建立或點開過的。時間是韓國時間，照建立那支手機的時鐘。</div><div id="epShH"></div></details>
+        </div>
         <div class="ep-off" id="epOffNote"></div>
         <div id="epList"></div>
         <div id="epAdd"></div>
@@ -1153,6 +1179,7 @@ function copyText(txt) {
   toast(ok ? '已複製' : '複製失敗，請長按選取');
 }
 var toastTimer = null;
+window.krwCopy = copyText; window.krwToast = toast;
 function toast(msg) {
   var el = $('toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.style.cssText = 'position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#14213d;color:#fff;padding:10px 18px;border-radius:999px;z-index:3000;font-size:14px;box-shadow:0 4px 18px rgba(0,0,0,.25)'; document.body.appendChild(el); }
@@ -4132,7 +4159,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       var ks = Object.keys(r.why), dn = Object.keys(done).filter(function (x) { return IT[x]; }), more2 = Object.keys(S.off).filter(function (k) { return IT[k] && ks.indexOf(k) < 0; });
       $('epLeft').innerHTML = (ks.length || more2.length ? '<h3>沒排進去的</h3>' + ks.concat(more2).map(function (k) { return '<div class="ep-out"><div>' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）<small>' + esc(r.why[k] || '你標了停駛') + '</small></div>' + (S.off[k] || offi(k) ? '<button type="button" data-back="' + k + '">現場有開</button>' : '') + '</div>'; }).join('') : '') +
         (dn.length ? '<h3>玩過的</h3>' + dn.map(function (k) { return '<div class="ep-out"><div>✓ ' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）</div><button type="button" data-undo="' + k + '">還沒玩</button></div>'; }).join('') : '');
-      gTick();
+      drawShare(); gTick();
     }
     function draw() {
       Array.prototype.forEach.call($('epTabs').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === +S.step); });
@@ -4148,7 +4175,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function fillF() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); }
     fillF();
     Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; up(); }); });
-    sec.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) { e.preventDefault(); e.stopPropagation(); go(+b.getAttribute('data-step')); } }, true);
+    sec.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) { e.preventDefault(); e.stopPropagation(); go(+b.getAttribute('data-step')); var to = b.getAttribute('data-to'); if (to) $(to).scrollIntoView({ block: 'start' }); } }, true);
     $('epTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-v')); });
     $('epN1').addEventListener('click', function () { go(2); });
     $('epN2').addEventListener('click', function () { go(3); });
@@ -4161,7 +4188,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (f) { openSheet(f.getAttribute('data-inf')); return; }
       if (b) { tog(b.getAttribute('data-p')); up(); }
     });
-    $('epClr').addEventListener('click', function () { S.sel = []; S.man = []; S.mode = 'auto'; up(); });
+    $('epClr').addEventListener('click', function () { S.sel = []; S.man = []; S.mode = 'auto'; SH.cur = ''; shMsg = ''; shSave(); noHash(); up(); });
     $('epNow').addEventListener('click', function () {
       var n = seoulNow(); if (mins(n) >= mins(S.tout)) { $('epSum').textContent = '韓國現在 ' + n + '，已經過了離開時間。請到②改「幾點離開」。'; return; }
       S.tin = mins(n) < 600 ? '10:00' : n; fillF(); up();
@@ -4329,7 +4356,118 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       fetch('data/ew-off.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.day && j.ids) { OFFI = j; if (j.kma) KMA = j.kma; try { localStorage.setItem(EK + '.off', JSON.stringify(j)); } catch (e) {} draw(); } }).catch(function () {});
     }
     try { var oj = JSON.parse(localStorage.getItem(EK + '.off')); if (oj && oj.ids && oj.day >= OFFI.day) { OFFI = oj; if (oj.kma) KMA = oj.kma; } } catch (e) {}
-    draw(); setTimeout(getOff, 1200);
+    /* ---------- 分享路線：路線、暱稱、建立時間、序號全部放在網址 # 後面，不經過伺服器；紀錄只存在這支手機 ---------- */
+    var SK = 'krwtool.ew.share.v1', SH = { nick: '', cur: '', hist: [], back: [] }, shMsg = '';
+    var MD = ['auto', 'wish', 'man'], RM = ['auto', 'l', 'v'], RN = ['til', 'all', 'no'], QS = [10, 15, 20, 30, 45], ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+    function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+    function shLoad() { try { var o = JSON.parse(localStorage.getItem(SK)); if (o && typeof o === 'object') { SH.nick = nickOf(o.nick); SH.cur = String(o.cur || ''); SH.hist = Array.isArray(o.hist) ? o.hist : []; SH.back = Array.isArray(o.back) ? o.back : []; } } catch (e) {} }
+    function shSave() { try { localStorage.setItem(SK, JSON.stringify(SH)); } catch (e) {} }
+    function nickOf(t) {
+      t = String(t == null ? '' : t).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, '').trim(); t = Array.from(t).slice(0, 12).join('');
+      try { encodeURIComponent(t); } catch (e) { t = t.replace(/[\ud800-\udfff]/g, ''); } return t;
+    }
+    function kOf(o) { return Object.keys(o).filter(function (k) { return has(IT, k) && o[k]; }).sort().join(''); }
+    function idsOf(t) { return typeof t !== 'string' || t.length > 400 ? [] : (t.match(/[rxk]\d+|zoo|deck|glow|rink|lunch/g) || []).filter(function (k, n, a) { return has(IT, k) && a.indexOf(k) === n; }); }
+    function mapOf(t) { var o = {}; idsOf(t).forEach(function (k) { o[k] = 1; }); return o; }
+    // 目前這條路線的內容；同樣的內容一定得到同樣的字，拿來比有沒有改過
+    function pack() {
+      var p = S.sel.length, m = p && MD.indexOf(S.mode) > 0 ? MD.indexOf(S.mode) : 0;
+      return JSON.stringify([S.sel.join(''), m === 2 ? S.man.filter(function (k) { return has(IT, k); }).join('') : '', m, p ? 0 : Math.max(0, RM.indexOf(S.rmode)), Math.max(0, RN.indexOf(S.rain)), S.til, S.tin, S.tout, S.from, S.to, +S.q, S.h === '' ? '' : +S.h, kOf(S.off), kOf(S.open), kOf(done)]);
+    }
+    function unpack(st) {
+      var a; try { a = JSON.parse(st); } catch (e) { return null; }
+      function tm(t) { return typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+      if (!Array.isArray(a) || a.length !== 15 || !MD[a[2]] || !RM[a[3]] || !RN[a[4]] || !tm(a[5]) || !tm(a[6]) || !tm(a[7]) || !has(ZN, a[8]) || !(a[9] === 'gate' || a[9] === 'tower') || QS.indexOf(a[10]) < 0 || !(a[11] === '' || (typeof a[11] === 'number' && a[11] > 0 && a[11] < 260))) return null;
+      return { sel: idsOf(a[0]).filter(function (k) { return k !== 'lunch'; }), man: idsOf(a[1]), mode: MD[a[2]], rmode: RM[a[3]], rain: RN[a[4]], til: a[5], tin: a[6], tout: a[7], from: a[8], to: a[9], q: a[10], h: a[11], off: mapOf(a[12]), open: mapOf(a[13]), done: mapOf(a[14]) };
+    }
+    function applySt(st) {
+      var o = unpack(st); if (!o) return false;
+      Object.keys(o).forEach(function (k) { if (k !== 'done') S[k] = o[k]; });
+      Object.keys(done).forEach(function (k) { if (has(IT, k)) delete done[k]; }); Object.keys(o.done).forEach(function (k) { done[k] = 1; });
+      guide = ''; fillF(); save(); saveDone(); return true;
+    }
+    function sum(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return ('000000' + ((h >>> 0) % 2176782336).toString(36)).slice(-6); }
+    function linkOf(e) {
+      var d = btoa(unescape(encodeURIComponent(JSON.stringify([e.ts, e.nick, e.o || 0, e.st])))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      return location.origin + location.pathname + '?openExternalBrowser=1#ew=' + e.id + '.' + d + '.' + sum(e.id + d);
+    }
+    function okId(t) { return typeof t === 'string' && /^[2-9A-HJKMNP-Z]{5}$/.test(t); }
+    function okTs(t) { return typeof t === 'number' && t > 17e8 && t < 4e9 && t % 1 === 0; }
+    function parse(t) {
+      var m = /ew=([2-9A-HJKMNP-Z]{5})\.([\w-]{20,6000})\.([0-9a-z]{6})/.exec(t), a; if (!m || sum(m[1] + m[2]) !== m[3]) return null;
+      try { a = JSON.parse(decodeURIComponent(escape(atob(m[2].replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; }
+      if (!Array.isArray(a) || !okTs(a[0]) || !unpack(a[3])) return null;
+      var o = a[2]; o = Array.isArray(o) && okId(o[0]) && okTs(o[2]) ? [o[0], nickOf(o[1]), o[2]] : 0;
+      return { id: m[1], ts: a[0], nick: nickOf(a[1]) || '沒寫', o: o, st: a[3] };
+    }
+    function find(id) { return SH.hist.filter(function (x) { return x.id === id; })[0]; }
+    function noHash() { if (/^#ew=/.test(location.hash)) history.replaceState(null, '', location.pathname); }
+    function when(ts) { var d = new Date(ts * 1000 + 9 * 3600e3); return d.getUTCFullYear() + '/' + (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '（' + '日一二三四五六'[d.getUTCDay()] + '）' + hm(d.getUTCHours() * 60 + d.getUTCMinutes()); }
+    function openPlan(e) {
+      var st = pack(), c = find(SH.cur), h = find(e.id);
+      if (!h) { e.at = Math.floor(Date.now() / 1000); SH.hist.unshift(e); SH.hist = SH.hist.slice(0, 80); h = e; }
+      // 自己勾的先留一份，按一下就換回來
+      if (st !== h.st && !(c && c.st === st)) { SH.back.push({ st: st, cur: SH.cur }); SH.back = SH.back.slice(-5); }
+      SH.cur = h.id; shSave(); applySt(h.st); shMsg = '';
+    }
+    function make() {
+      shLoad(); var st = pack(), c = find(SH.cur), nk = nickOf($('epNick').value);
+      if (c && c.st === st && (!c.me || c.nick === nk)) return;
+      if (!nk) { shMsg = '先填你的暱稱，對方才知道是誰排的。'; drawShare(); $('epNick').focus(); return; }
+      var id, b = new Uint8Array(5); do { if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for (var i = 0; i < 5; i++) b[i] = Math.floor(Math.random() * 256); id = Array.prototype.map.call(b, function (x) { return ABC[x % ABC.length]; }).join(''); } while (find(id));
+      SH.nick = nk; SH.hist.unshift({ id: id, nick: nk, ts: Math.floor(Date.now() / 1000), o: c ? c.o || [c.id, c.nick, c.ts] : 0, st: st, me: 1 }); SH.hist = SH.hist.slice(0, 80);
+      SH.cur = id; shMsg = ''; shSave(); noHash(); drawShare();
+    }
+    function orig(e) { return e.o ? '最早是 <b>' + esc(e.o[1]) + '</b> 在 ' + when(e.o[2]) + ' 建立的（序號 ' + esc(e.o[0]) + '）' : ''; }
+    function cnt(e) { var n = idsOf((unpack(e.st) || { sel: [] }).sel.join('')).length; return n ? '勾 ' + n + ' 項' : '推薦路線'; }
+    function drawShare() {
+      var c = find(SH.cur), same = c && c.st === pack(), ln = /\bLine\//i.test(navigator.userAgent), h = '';
+      if (shMsg) h += '<div class="ep-off" role="alert"><b>' + esc(shMsg) + '</b></div>';
+      if (c) h += '<div class="ep-shb"><span>序號</span> <b class="id">' + esc(c.id) + '</b><div><b>' + esc(c.nick) + '</b> 在 ' + when(c.ts) + ' 建立</div>' + (c.o ? '<small>' + orig(c) + '</small>' : '') + (same ? '' : '<small>你改過了，跟這個序號不一樣。要傳出去就再產生一個。</small>') +
+        '<div class="fr-lk">' + (same ? '' : '<button type="button" data-sh="re">回到這個序號的路線</button>') + (SH.back.length ? '<button type="button" data-sh="back">換回我原本勾的</button>' : '') + '</div></div>';
+      if (ln && c) h += '<div class="ep-off">現在是 LINE 裡的瀏覽器，紀錄和 Safari 分開。指南針不動時，請改用 Safari 打開。</div>';
+      $('epShB').innerHTML = h;
+      if (document.activeElement !== $('epNick')) $('epNick').value = SH.nick;
+      if (document.activeElement !== $('epShId')) $('epShId').value = c ? c.id : '';
+      var need = !same || (c.me && nickOf($('epNick').value) !== c.nick); $('epMk').classList.toggle('hidden', !need);
+      $('epMk').textContent = c && !same ? '產生新的序號和連結' : '產生序號和連結';
+      $('epShO').innerHTML = need ? '' : '<div class="ep-shid">序號 <b>' + esc(c.id) + '</b></div><button class="btn" type="button" data-sh="send">📤 傳到 LINE、簡訊</button><button class="btn ghost" type="button" data-sh="copy">複製連結</button><input class="inp" id="epShU" readonly aria-label="分享連結" value="' + esc(linkOf(c)) + '">' + (c.me ? '' : '<div class="muted">你沒有改，所以傳出去還是原本的序號和建立者。</div>');
+      $('epShH').innerHTML = SH.hist.length ? SH.hist.map(function (e) { return '<button type="button" class="ep-hs' + (c === e ? ' on' : '') + '" data-shid="' + esc(e.id) + '"><b>' + esc(e.id) + '</b><span><b>' + esc(e.nick) + '</b>　' + cnt(e) + '<small>' + when(e.ts) + ' 建立' + (e.me ? '（這支手機）' : '') + '</small>' + (e.o ? '<small>' + orig(e) + '</small>' : '') + '</span><i>打開 ›</i></button>'; }).join('') : '<div class="muted">還沒有。建立或點開過的連結會列在這裡。</div>';
+    }
+    function toMap() { S.step = 3; up(); $('ew-plan').scrollIntoView({ block: 'start' }); }
+    $('epNick').addEventListener('input', function () { SH.nick = nickOf(this.value); shSave(); drawShare(); });
+    $('epMk').addEventListener('click', make);
+    $('epShU0').addEventListener('click', function () {
+      var t = $('epShId').value.trim(), e = parse(t), id = t.toUpperCase(); shLoad(); $('epShId').blur();
+      if (e || (e = find(id))) { noHash(); openPlan(e); toMap(); return; }
+      $('epShN').textContent = !t ? '先填序號。' : '這支手機沒有開過這個序號，只有序號帶不出路線。請對方把連結傳給你，點連結就會出現。';
+    });
+    $('epP3').addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-sh]'), hb = ev.target.closest('[data-shid]'), c, k;
+      if (hb) { shLoad(); c = find(hb.getAttribute('data-shid')); if (c) { noHash(); openPlan(c); toMap(); } return; }
+      if (!b) return; k = b.getAttribute('data-sh'); shLoad(); c = find(SH.cur);
+      if (k === 'back' && SH.back.length) { var o = SH.back.pop(); SH.cur = o.cur || ''; shSave(); noHash(); applySt(o.st); toMap(); window.krwToast('換回來了'); }
+      else if (k === 're' && c) { openPlan(c); toMap(); }
+      else if (c && k === 'copy') window.krwCopy(linkOf(c));
+      else if (c && k === 'send') {
+        var tx = '이월드（E-World 樂園）路線，' + c.nick + ' 排的，序號 ' + c.id + '\n' + linkOf(c);
+        if (navigator.share) navigator.share({ text: tx }).catch(function (x) { if (x && x.name !== 'AbortError') window.krwCopy(tx); }); else { window.krwCopy(tx); }
+      }
+    });
+    function takeLink() {
+      if (!/^#ew=/.test(location.hash)) return;
+      var e = parse(location.hash); shLoad();
+      if (!e) { shMsg = '這個連結不完整，路線帶不出來。請對方按「複製連結」再傳一次。你原本勾的沒有變。'; noHash(); }
+      else if (SH.cur !== e.id) openPlan(e);
+      S.step = 3; save(); document.querySelector('#tabs [data-tab=ew]').click(); draw();
+      setTimeout(function () { $('ew-plan').scrollIntoView({ block: 'start' }); }, 150);
+    }
+    shLoad(); window.addEventListener('hashchange', takeLink);
+    // 同一支手機開兩個分頁時，以最後改的為準
+    window.addEventListener('storage', function (e) {
+      if (e.key === SK) shLoad(); else if (e.key === EK && e.newValue) { try { var o = JSON.parse(e.newValue), k0 = S.step; Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; }); S.step = k0; fillF(); } catch (x) {} } else if (e.key === KEY) { try { var d = JSON.parse(e.newValue) || {}; Object.keys(done).forEach(function (k) { delete done[k]; }); Object.keys(d).forEach(function (k) { done[k] = d[k]; }); render(); } catch (x) {} } else return; draw();
+    });
+    draw(); takeLink(); setTimeout(getOff, 1200);
     document.querySelector('#tabs [data-tab=ew]').addEventListener('click', function () { setTimeout(function () { sec.scrollIntoView({ block: 'start' }); getOff(); }, 60); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) getOff(); });
   })();
