@@ -4408,8 +4408,8 @@ var BKN = (function () {
   /* ---- 比價本 ---- */
   var V = $('scK'), q = '', open = {};
   function share() {
-    if (!ST.fam) return '<div class="bk-q">📵 還沒共用：現在只記在這支手機、這個瀏覽器裡。家人的手機看不到。</div>';
-    var w = list('p').concat(list('s')).filter(function (o) { return DB.d[o.id].q; }).length; return '<div class="bk-z">👨‍👩‍👧 全家共用中。' + (ST.err ? '目前連不上，' : '') + (w ? w + ' 筆等有網路時傳出去。' : '已經同步' + (ST.at ? ' ' + when(ST.at) : '') + '。') + ' <button type="button" class="bk-l" id="bkInv">加入另一支手機</button></div>';
+    if (!ST.fam) return '<div class="bk-q">📵 還沒共用：現在只記在這支手機、這個瀏覽器裡。其他手機看不到。</div>';
+    var w = list('p').concat(list('s')).filter(function (o) { return DB.d[o.id].q; }).length; return '<div class="bk-z">🔗 共用中。' + (ST.err === '密碼不對' ? '<b class="bk-up">密碼不對，請重新開一次收到的邀請連結。</b>' : ST.err ? '目前連不上，' : '') + (w ? w + ' 筆等有網路時傳出去。' : '已經同步' + (ST.at ? ' ' + when(ST.at) : '') + '。') + ' <button type="button" class="bk-l" id="bkInv">加入另一支手機</button></div>';
   }
   function book() {
     var gs = groups(), r = rates(), b = best(r), nq = BKN.norm(q), who = {}; list('s').forEach(function (s) { if (s.by) who[s.by] = (who[s.by] || 0) + 1; });
@@ -4449,19 +4449,19 @@ var BKN = (function () {
   $('scL').addEventListener('click', function () { S.pause(); view(true); }); $('scBk').addEventListener('click', function () { view(false); S.resume(); });
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return; if (!S.isOpen()) S.show(true); else S.pause(); view(true); });
 
-  /* ---- 全家共用（要先建好家裡的資料庫才會開） ---- */
+  /* ---- 多支手機共用（要先建好自己的資料庫才會開） ---- */
   var busy = false;
   function sync() {
     if (!ST.fam || busy || navigator.onLine === false) return; busy = true;
     var ids = Object.keys(DB.d).filter(function (i) { return DB.d[i].q; }).slice(0, 150), sent = {}; ids.forEach(function (i) { sent[i] = JSON.stringify(DB.d[i].f); });
     fetch('https://' + ST.fam.h + '/sync', { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ST.fam.k }, body: JSON.stringify({ since: DB.seq || 0, items: ids.map(function (i) { return { id: i, k: DB.d[i].k, f: DB.d[i].f }; }) }) }).then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? '密碼不對' : '連線 ' + r.status); return r.json(); }).then(function (j) {
-      ids.forEach(function (i) { if (JSON.stringify(DB.d[i].f) === sent[i]) delete DB.d[i].q; }); (j.items || []).forEach(function (x) { if (/^[ps]_[\w]+$/.test(x.id) && (x.k === 'p' || x.k === 's')) merge(x.id, x); }); DB.seq = j.seq || DB.seq; ST.at = Date.now(); ST.err = ''; put(); keep(); busy = false; count(); if (!V.hidden && document.activeElement !== $('bkQ')) book(); if (j.more || Object.keys(DB.d).some(function (i) { return DB.d[i].q; })) setTimeout(sync, 300);
-    }).catch(function (e) { busy = false; ST.err = String(e && e.message || '連不上'); keep(); if (!V.hidden && document.activeElement !== $('bkQ')) book(); });
+      ids.forEach(function (i) { if (JSON.stringify(DB.d[i].f) === sent[i]) delete DB.d[i].q; }); (j.items || []).forEach(function (x) { if (/^[ps]_[\w]+$/.test(x.id) && (x.k === 'p' || x.k === 's')) merge(x.id, x); }); DB.seq = j.seq || DB.seq; ST.at = Date.now(); ST.err = ''; put(); keep(); busy = false; count(); if (!V.hidden && !$('bkJoin') && document.activeElement !== $('bkQ')) book(); if (j.more || Object.keys(DB.d).some(function (i) { return DB.d[i].q; })) setTimeout(sync, 300);
+    }).catch(function (e) { busy = false; ST.err = String(e && e.message || '連不上'); keep(); if (!V.hidden && !$('bkJoin') && document.activeElement !== $('bkQ')) book(); });
   }
-  function invite() { var u = location.href.replace(/[?#].*/, '') + '#join=' + ST.fam.k + '@' + ST.fam.h; if (navigator.share) navigator.share({ title: '全家比價本', text: '點這個連結，加入全家比價本：', url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('連結已複製，只傳給家人'); }); else prompt('只傳給家人', u); }
+  function invite() { var u = location.href.replace(/[?#].*/, '') + '#join=' + ST.fam.k + '@' + ST.fam.h; if (navigator.share) navigator.share({ title: '共用比價本', text: '點這個連結，加入共用比價本：', url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('連結已複製，只傳給要一起用的人'); }); else prompt('只傳給要一起用的人', u); }
   function join() {
-    var m = /^#join=([A-Za-z0-9_-]{32,64})@([a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); S.show(true); view(true);
-    V.innerHTML = '<div class="bk-t">加入全家比價本</div><div class="bk-z">這支手機掃到的商品、價格、店名、時間和你的暱稱，會和家人的手機共用。不會傳照片，也不會傳位置。</div>' + whoRow() + '<button type="button" class="bk-go" id="bkJoin">加入</button>';
+    var m = /^#join=([A-Za-z0-9_-]{32,64})@([a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); S.show(true); view(true); if (ST.fam && ST.fam.k === m[1] && ST.fam.h === m[2]) { toast('這支手機已經加入了'); return; }
+    V.innerHTML = '<div class="bk-t">加入共用比價本</div><div class="bk-z">這支手機掃到的商品、價格、店名、時間和你的暱稱，會和加入的手機共用。不會傳照片，也不會傳位置。</div>' + whoRow() + '<button type="button" class="bk-go" id="bkJoin">加入</button>';
     $('bkJoin').onclick = function () { var n = $('bkMe').value.trim().slice(0, 12); if (!n) { toast('先填暱稱'); $('bkMe').focus(); return; } ST.me = n; ST.fam = { k: m[1], h: m[2] }; DB.seq = 0; Object.keys(DB.d).forEach(function (i) { DB.d[i].q = 1; }); put(); keep(); book(); sync(); toast('加入了'); };
   }
   window.addEventListener('online', sync); setInterval(function () { if (S.isOpen() && !document.hidden) sync(); }, 25000);
