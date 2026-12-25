@@ -3818,14 +3818,16 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var h = null;
     if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
       h = e.webkitCompassHeading - 8.5;   // iPhone 給的是磁北；大邱磁北偏西約 8.5 度，換成地圖的正北
-      G.cal = (typeof e.webkitCompassAccuracy === 'number' && (e.webkitCompassAccuracy < 0 || e.webkitCompassAccuracy > 30));
+      var ca = e.webkitCompassAccuracy; G.cal = typeof ca === 'number' && (ca < 0 || ca > 30);
     } else if ((e.absolute || e.type === 'deviceorientationabsolute') && typeof e.alpha === 'number') { h = 360 - e.alpha; G.cal = false; }
     if (h == null) return;
-    h = ((h + scrAngle()) % 360 + 360) % 360; G.oriOk = true;
+    h = ((h + scrAngle()) % 360 + 360) % 360; G.oriOk = true; G.ht = Date.now();
+    // 手機太直立時方位會亂跳，要放平才準
+    G.tilt = typeof e.beta === 'number' && typeof e.gamma === 'number' && Math.cos(rad(e.beta)) * Math.cos(rad(e.gamma)) < 0.42;
     G.hs = G.hs == null ? h : (G.hs + n180(h - G.hs) * 0.25 + 360) % 360;
     gTick();
   }
-  function onPos(p) { G.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; G.acc = p.coords.accuracy; G.err = ''; gTick(); if (window.krwNear) window.krwNear(); }
+  function onPos(p) { G.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; G.acc = p.coords.accuracy; G.pt = Date.now(); G.err = ''; gTick(); if (window.krwNear) window.krwNear(); }
   function onPosErr(er) {
     if (er && er.code === 1) G.err = '沒有位置權限：到 iPhone「設定 > 隱私權與安全性 > 定位服務 > Safari 網站」改成「使用 App 期間」，再重新整理這頁';
     else if (er && er.code === 3) G.err = '定位逾時，到空曠一點的地方再試';
@@ -3835,7 +3837,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   function gTick() { if (G.raf) return; G.raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 50); })(function () { G.raf = 0; gDraw(); }); }
   function gDraw() {
     var rows = document.querySelectorAll('.ew-live[data-gleg]'); if (!rows.length) return;
-    var haveH = G.hs != null;
+    var haveH = G.hs != null && Date.now() - G.ht < 3000, ok = haveH && !G.cal && !G.tilt;
     Array.prototype.forEach.call(rows, function (row) {
       var pt = ptOf(row.getAttribute('data-gleg')); if (!pt) return;
       var h = row.querySelector('.ew-live-h'), d = row.querySelector('.ew-live-d'), arr = row.querySelector('.ew-larr');
@@ -3844,35 +3846,39 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       var good = false, t, sub;
       if (!G.asked) { row.classList.add('off'); return; }
       row.classList.remove('off');
-      if (!G.run) { t = '即時方向已暫停'; sub = '回到這一頁就會繼續'; arr.setAttribute('opacity', '.25'); }
-      else if (!G.pos) { t = G.err ? '沒有位置' : '定位中…'; sub = G.err || '第一次可能要 5～20 秒'; arr.setAttribute('opacity', '.25'); }
+      if (!G.run) { t = '即時方向已暫停'; sub = '回到這一頁就會繼續'; arr.setAttribute('opacity', '0'); }
+      else if (!G.pos) { t = G.err ? '沒有位置' : '定位中…'; sub = G.err || '第一次可能要 5～20 秒'; arr.setAttribute('opacity', '0'); }
       else {
-        var r = geo(G.pos.lat, G.pos.lon, pt.lat, pt.lon), acc = Math.round(G.acc || 0);
-        var rel = haveH ? n180(r.b - G.hs) : r.b;
-        var close = r.d <= Math.max(30, acc);   // 誤差比距離大時，方向不可信
-        arr.setAttribute('opacity', close || r.d > 5000 ? '0' : '1'); arr.setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 48 50)');
-        if (r.d > 5000) { t = '你不在園區附近'; }
-        else if (close) { t = '就在附近，看四周'; good = true; }
-        else if (!haveH) t = '目標在你的' + d8(r.b, DIR8) + '方';
+        var r = geo(G.pos.lat, G.pos.lon, pt.lat, pt.lon), acc = Math.round(G.acc || 0), old = Date.now() - G.pt > 180000;
+        var far = r.d > 5000, near = r.d <= Math.max(30, acc), weak = acc > 60 || old, rel = haveH ? n180(r.b - G.hs) : 0;
+        // 位置、方位都可靠才畫箭頭，不然寧可不指
+        var show = ok && !far && !near && !weak;
+        arr.setAttribute('opacity', show ? '1' : '0'); if (show) arr.setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 48 50)');
+        sub = '直線 ' + (r.d >= 1000 ? (r.d / 1000).toFixed(1) + ' km' : Math.round(r.d) + ' m') + (acc ? '・GPS ±' + acc + ' m' : '');
+        if (far) { t = '你不在園區附近'; sub = '離 E-World 約 ' + Math.round(r.d / 1000) + ' km，到園區才會指方向'; }
+        else if (weak) { t = 'GPS 太弱，先不指方向'; sub += old ? '・位置超過 3 分鐘沒更新' : '・走到空曠處等幾秒'; }
+        else if (near) { t = '就在附近，看四周'; good = true; }
+        else if (!haveH) {
+          t = '目標在你的' + d8(r.b, DIR8) + '方';
+          sub += G.oriOk === false ? '・沒有「動作與方向」權限，所以沒有箭頭。把這個分頁關掉重開，問的時候按「允許」' : '・還沒收到手機的方位，所以沒有箭頭';
+        }
+        else if (G.cal) { t = '指南針要校正'; sub += '・離開鐵架，拿手機在空中畫幾次「8」字'; }
+        else if (G.tilt) { t = '請把手機放平'; sub += '・螢幕朝上，箭頭才準'; }
         else {
           var a = Math.round(Math.abs(rel));
           if (a <= 20) { t = '方向對了，往前走'; good = true; }
           else if (a >= 150) t = '目標在背後，請轉身';
           else t = (rel > 0 ? '往右轉約 ' : '往左轉約 ') + a + '°';
         }
-        sub = '直線 ' + (r.d >= 1000 ? (r.d / 1000).toFixed(1) + ' km' : Math.round(r.d) + ' m') + (acc ? '・GPS ±' + acc + ' m' + (acc > 50 ? '（訊號弱）' : '') : '');
-        if (r.d > 5000) sub = '離 이월드（E-World）約 ' + Math.round(r.d / 1000) + ' km；到園區後才會指方向';
-        else if (!haveH) sub += G.oriOk === false ? '・沒有「動作與方向」權限，箭頭以北方為上' : '・箭頭以北方為上';
-        else if (G.cal) sub += '・指南針請在空中畫幾次「8」字校正';
       }
       h.textContent = t; d.textContent = sub;
       row.classList.toggle('good', good);
     });
   }
   function gStartSensors() {
-    if (G.run) return; G.run = true; G.t0 = Date.now();
+    if (G.run) return; G.run = true; G.t0 = Date.now(); G.tk = setInterval(gTick, 1000);
     if (GPS_DEMO) {
-      var k = 0; G.pos = { lat: 35.85250, lon: 128.56300 }; G.acc = 18; G.oriOk = true;
+      var k = 0; G.pos = { lat: 35.85250, lon: 128.56300 }; G.acc = 18; G.pt = 9e15; G.ht = 9e15; G.oriOk = true;
       G.demoT = setInterval(function () { k++; G.hs = (150 + 80 * Math.sin(k / 20) + 360) % 360; gTick(); }, 80);
       gTick(); return;
     }
@@ -3885,7 +3891,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     gTick();
   }
   function gStopSensors() {
-    if (!G.run) return; G.run = false;
+    if (!G.run) return; G.run = false; clearInterval(G.tk);
     if (G.wid != null && navigator.geolocation) navigator.geolocation.clearWatch(G.wid);
     G.wid = null; G.pos = null; G.acc = null; G.hs = null;
     window.removeEventListener('deviceorientation', onOri, true); window.removeEventListener('deviceorientationabsolute', onOri, true);
@@ -3922,7 +3928,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       nt.innerHTML = '<b>📍 即時方向</b>點一次「即時方向」圓盤就啟用，之後一路跟著你轉。' +
         '<ul><li>iPhone 會問兩次權限：「位置」和「動作與方向」，都選「允許」。</li>' +
         '<li>園區裡 GPS 常差 10～50 m，箭頭是直線方向；實際請走步道、看現場標誌。</li>' +
-        '<li>離園區 5 km 以上時不顯示箭頭。</li>' +
+        '<li>手機要放平。GPS 太弱、指南針沒校正，或離園區 5 km 以上時，不會出現箭頭。</li>' +
         '<li>目標座標：' + ['adv', 'dyn', 'tower', 'mag', 'fan', 'gate'].map(function (k) { return esc(GPT[k].name) + '＝' + esc(GPT[k].src); }).join('；') + '。</li>' +
         '<li>🔒 位置只在這支手機上計算，不會上傳、不會存檔；離開這個分頁、切到別的 App 或鎖螢幕就停止定位。</li></ul>';
       north.parentNode.insertBefore(nt, north.nextSibling);
