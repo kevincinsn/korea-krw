@@ -2726,7 +2726,7 @@ function shMapDraw() {
 window.krwZoneMap = function (box, z, pt, nm, est) {
   if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = '<div class="note" style="padding:12px">地圖要有網路才看得到，照下面的方向走也可以。</div>'; return null; }
   var keep = [shMp, shPts], g = FRZ.gate, m;
-  box.id = 'shMap'; shPts = [{ lat: g[0], lon: g[1], l: '門', c: '#8a5a00', t: '正門' }].concat(est ? [{ lat: est[0], lon: est[1], r: 40, t: nm }] : pt ? [{ lat: pt[0], lon: pt[1], l: '到', c: '#c62f2f', t: nm, on: 1 }] : (z === 'none' ? ['tower'] : [z]).map(function (k) { var c = FRZ[k]; return { lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }; }));
+  box.id = 'shMap'; shPts = [{ lat: g[0], lon: g[1], l: '門', c: '#8a5a00', t: '正門' }].concat(est ? [{ lat: est[0], lon: est[1], r: est[2] || 40, t: nm }] : pt ? [{ lat: pt[0], lon: pt[1], l: '到', c: '#c62f2f', t: nm, on: 1 }] : (z === 'none' ? ['tower'] : [z]).map(function (k) { var c = FRZ[k]; return { lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }; }));
   shMapDraw(); m = shMp; box.id = ''; shMp = keep[0]; shPts = keep[1];
   return m;
 };
@@ -3693,7 +3693,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         ((mk.h || r.h) ? '<div class="ew-sh-rows">📏 ' + esc(mk.h || r.h) + '</div>' : '');
     }).join('');
     var times = (r.tags || []).map(function (t) { return esc(t[1]); }).join('・');
-    h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">' + (GPX[id] ? '紅色「到」就是它，可能差 10 公尺左右' : GPE[id] ? '紅圈是照官方導覽圖估的大概位置' : '紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號')) + '。</div>';
+    h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">' + (APX[id] ? '紅圈是照官方導覽圖和空照圖認的位置，可能差 ' + APX[id][2] + ' 公尺' : GPX[id] ? '紅色「到」就是它，可能差 10 公尺左右' : GPE[id] ? '紅圈是照官方導覽圖估的大概位置' : '紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號')) + '。</div>';
     h += '<div class="ew-sh-leg"><div class="ew-sh-legh">🧭 從你現在的位置走過去</div>' + gpsRow(id, 1) + '</div>';
     h += '<div class="ew-sh-rows">' + (r.rank ? (r.opt ? '➕ 有空再加' : '🏆 推薦第 ' + r.rank + ' 名') + '<br>' : '') + (times ? '🕒 ' + times + '<br>' : '') + esc(r.why || '') + '</div>';
     if (window.krwEpBtns) h += window.krwEpBtns(id);
@@ -3704,7 +3704,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     sheetIn.innerHTML = h.replace(/ loading="lazy"/g, ''); lastFocus = document.activeElement;
     lockBg(); sheet.classList.remove('hidden'); sheetIn.scrollTop = 0;
     if (zMap) { zMap.remove(); zMap = null; }
-    var zb = sheetIn.querySelector('[data-zmap]'); if (zb && window.krwZoneMap) zMap = window.krwZoneMap(zb, zb.getAttribute('data-zmap'), GPX[id], r.m[0].ko, GPE[id]);
+    var zb = sheetIn.querySelector('[data-zmap]'); if (zb && window.krwZoneMap) zMap = window.krwZoneMap(zb, zb.getAttribute('data-zmap'), GPX[id], r.m[0].ko, GPE[id] || APX[id]);
     var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus({ preventScroll: true });
   }
   // iPhone Safari 只設 overflow:hidden 鎖不住背景，改成把 body 固定在原位，關閉時捲回原處
@@ -3778,11 +3778,15 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   function gpsLive(L) { return !GPS_ON || L.cable || !LEGT[L.k] ? '' : mapRow(L.k); }
   // 每項設施自己的位置：Google 地圖的標記，或衛星圖上標了名稱的那棟（12/25 逐項核對）。沒列的只知道在哪一區
   var GPX = { r1: [35.84992, 128.56596], r2: [35.85215, 128.56493], r3: [35.85129, 128.56608], r4: [35.85279, 128.56548], r5: [35.85044, 128.56646], r7: [35.85197, 128.56475], r9: [35.85269, 128.56381], r10: [35.85246, 128.56528], r11: [35.8523, 128.56381], r14: [35.85275, 128.56466], r15: [35.85235, 128.56424], r17: [35.85115, 128.56547], r18: [35.84998, 128.56743], x1: [35.85095, 128.5666], x2: [35.85209, 128.56366], x6: [35.85169, 128.56514], x7: [35.85254, 128.56564], zoo: [35.84938, 128.56653] };
-  // 沒有自己標記的：用官方導覽圖（2026 年 7 月版）對其他 11 項的實際位置換算，可能差 40 公尺，只拿來排順序和算時間，不給箭頭
-  var GPE = { r12: [35.85282, 128.56452], r13: [35.85321, 128.56522], x3: [35.85224, 128.56338], x4: [35.85248, 128.56425], x5: [35.84938, 128.56653], x8: [35.85349, 128.56411], k1: [35.85249, 128.56326], k2: [35.85264, 128.56333], k3: [35.85274, 128.56347], k4: [35.85268, 128.56426] };
+  GPX.k2 = [35.85239, 128.56346]; GPX.k3 = [35.85262, 128.56361]; GPX.k4 = [35.85269, 128.56401];
+  // 地圖沒標名稱的：照官方導覽圖的相鄰順序，在空照圖上認出是哪一棟。第三個數字是可能差幾公尺
+  var APX = { r13: [35.85365, 128.56503, 15], r12: [35.85307, 128.56437, 15], x4: [35.85259, 128.56414, 25], x3: [35.8521, 128.56355, 25], k1: [35.85225, 128.56353, 25] };
+  Object.keys(APX).forEach(function (k) { GPX[k] = APX[k].slice(0, 2); });
+  // 只知道大概在哪的：只拿來算時間，不給箭頭
+  var GPE = { x5: [35.84938, 128.56653], x8: [35.85349, 128.56411] };
   // 照導覽圖寫的「在誰旁邊」，後面是箭頭可以先帶到的那一項
   var NBR = {
-    r13: ['紅色尖屋頂的房子，前面是菱形格子地板的廣場。從바이킹（大海盜船）經過스타벅스（星巴克）就到。', 'r4'],
+    r13: ['從바이킹（大海盜船）經過스타벅스（星巴克），走到地上有格子圖案的廣場，靠83타워（83 塔）那一側的房子就是。導覽圖上畫的是紅色尖屋頂。', 'r4'],
     r12: ['在후룸라이드（激流泛舟）旁邊，隔壁是一本打開的大魔法書造型。', 'r14'],
     x3: ['在스위티컵（咖啡杯）後面，紅色飛機造型。', 'r11'], x4: ['회전목마（旋轉木馬）旁邊的小摩天輪。', 'r15'],
     x5: ['在동물농장（動物農場）裡面，藍色圓頂。', 'zoo'], x8: ['導覽圖上的눈썰매장（雪橇場）在正門上來的長步道旁邊。', ''],
@@ -3795,7 +3799,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     if (LEGT[k]) return GPT[LEGT[k]]; if (GPT[k]) return GPT[k];
     var r = BY[k]; if (!r) return null; var g = GPX[k], z = GPT[RZ[r.leg]];
     if (r.leg === '2') return { lat: z.lat, lon: z.lon, name: '83타워（83 塔）', hit: 1 };
-    return g ? { lat: g[0], lon: g[1], name: r.m[0].ko + '（' + r.zh + '）', hit: 1 } : { lat: (GPE[k] || [z.lat])[0], lon: (GPE[k] || [0, z.lon])[1], name: z.name, est: 1 };
+    return g ? { lat: g[0], lon: g[1], name: r.m[0].ko + '（' + r.zh + '）', hit: 1, ap: APX[k] ? APX[k][2] : 0 } : { lat: (GPE[k] || [z.lat])[0], lon: (GPE[k] || [0, z.lon])[1], name: z.name, est: 1 };
   }
   // 照片＋大字韓文名＋地圖按鈕
   function mapRow(k, noPh) {
@@ -3803,11 +3807,12 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var r = LEGT[k] || GPT[k] ? null : BY[k], ko = r ? r.m[0].ko : '', by = r && p.est, ph = r && !noPh && r.m[0].ph;
     return '<div class="ew-mapgo">' + (ph ? '<img src="' + PHB + ph + '" alt="' + esc(ko) + ' 官網照片" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
       '<b lang="ko">' + (ko ? esc(ko) : esc(p.name)) + '</b>' + (r ? '<span>' + esc(r.zh) + (by ? '，在 ' + esc(RZN[RZ[r.leg]]) : '') + '</span>' : '') +
+      (r && !by && NBR[k] ? '<small class="ew-hint"><b>怎麼找：</b>' + esc(NBR[k][0]) + '找不到就把上面的韓文給工作人員看。</small>' : '') +
       (by ? '<small class="ew-hint">' + (NBR[k] ? '<b>怎麼找：</b>' + esc(NBR[k][0]) : '只查到在這一區。') + (ph ? '找長得像照片的，' : '') + '也可以把上面的韓文給工作人員看。</small>' : k === 'bus' ? '<small>' + esc(p.tx) + '。</small>' : '') +
       '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(by && !GPE[k] ? '이월드 ' + ko : p.lat + ',' + p.lon) + '">📍 用 Google 地圖看' + (by && GPE[k] ? '大概' : '') + '位置</a>' +
       (by ? '<a class="btn ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent('이월드 ' + ko) + '">NAVER 地圖</a>' :
         '<a class="btn ghost" href="nmap://route/walk?dlat=' + p.lat + '&dlng=' + p.lon + '&dname=' + encodeURIComponent(ko || p.name.split('（')[0]) + '&appname=kevincinsn.github.io">NAVER 地圖步行導航（要先裝 App）</a>') +
-      '<small>地圖上藍點是你，紅標是要去的地方' + (by && GPE[k] ? '，照官方導覽圖估的，可能差 40 公尺' : '') + '。</small></div>';
+      '<small>地圖上藍點是你，紅標是要去的地方' + (by && GPE[k] ? '，照官方導覽圖估的，可能差 40 公尺' : p.ap ? '，位置約略，可能差 ' + p.ap + ' 公尺' : '') + '。</small></div>';
   }
   // 只有知道實際位置的才給箭頭
   function gpsRow(k, noPh) {
@@ -3864,14 +3869,14 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       else if (!G.pos) { t = G.err ? '沒有位置' : '定位中…'; sub = G.err || '第一次可能要 5～20 秒'; arr.setAttribute('opacity', '0'); }
       else {
         var r = geo(G.pos.lat, G.pos.lon, pt.lat, pt.lon), acc = Math.round(G.acc || 0), old = Date.now() - G.pt > 180000;
-        var far = r.d > 5000, near = r.d <= Math.max(30, acc), weak = acc > 60 || old, rel = haveH ? n180(r.b - G.hs) : 0;
+        var far = r.d > 5000, near = r.d <= Math.max(30, acc, pt.ap ? pt.ap + 10 : 0), weak = acc > 60 || old, rel = haveH ? n180(r.b - G.hs) : 0;
         // 位置、方位都可靠才畫箭頭，不然寧可不指
         var show = ok && !far && !near && !weak;
         arr.setAttribute('opacity', show ? '1' : '0'); if (show) arr.setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 48 50)');
-        sub = '直線 ' + (r.d >= 1000 ? (r.d / 1000).toFixed(1) + ' km' : Math.round(r.d) + ' m') + (acc ? '・GPS ±' + acc + ' m' : '');
+        sub = '直線 ' + (r.d >= 1000 ? (r.d / 1000).toFixed(1) + ' km' : Math.round(r.d) + ' m') + (acc ? '・GPS ±' + acc + ' m' : '') + (pt.ap ? '・位置約略，可能差 ' + pt.ap + ' 公尺' : '');
         if (far) { t = '你不在園區附近'; sub = '離 E-World 約 ' + Math.round(r.d / 1000) + ' km，到園區才會指方向'; }
         else if (weak) { t = 'GPS 太弱，先不指方向'; sub += old ? '・位置超過 3 分鐘沒更新' : '・走到空曠處等幾秒'; }
-        else if (near) { t = '就在附近，看四周'; good = true; }
+        else if (near) { t = '就在附近，看照片找'; good = true; }
         else if (!haveH) {
           t = '目標在你的' + d8(r.b, DIR8) + '方';
           sub += G.oriOk === false ? '・沒有「動作與方向」權限，所以沒有箭頭。把這個分頁關掉重開，問的時候按「允許」' : '・還沒收到手機的方位，所以沒有箭頭';
