@@ -567,7 +567,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
 .sc-v video,.sc-v canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sc-v canvas{object-fit:contain;background:#0b1222}
 .sc-f{position:absolute;left:7%;right:7%;top:21%;bottom:21%;border:3px solid #f5c542;border-radius:12px;box-shadow:0 0 0 999px rgba(5,10,25,.45);pointer-events:none}
-.sc-m{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:14px;font-weight:700;text-shadow:0 1px 3px #000}
+.sc-m{margin-top:8px;min-height:44px;display:flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:12px;background:#26324d;color:#ffe08a;text-align:center;font-size:17px;line-height:1.4;font-weight:800}.sc-m:empty{visibility:hidden}
 .sc-n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:18px;text-align:center;font-size:15px;line-height:1.6}
 .sc-n[hidden],.sc-f[hidden]{display:none}
 .sc-r{margin-top:10px;background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px}
@@ -1134,7 +1134,8 @@ table.rank tr[data-bk] .go{color:var(--blue)}
 <div id="frBg" hidden></div>
 <div id="scan" role="dialog" aria-modal="true" aria-label="掃價格" hidden><div class="sc-in">
   <div class="sc-h"><span>📷 掃價格</span><button type="button" id="scX" aria-label="關閉">✕</button></div>
-  <div class="sc-v" id="scV"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv" hidden></canvas><div class="sc-f" id="scF"></div><div class="sc-m" id="scM"></div><div class="sc-n" id="scN" hidden></div></div>
+  <div class="sc-v" id="scV"><video id="scVid" playsinline muted autoplay></video><canvas id="scCv" hidden></canvas><div class="sc-f" id="scF"></div><div class="sc-n" id="scN" hidden></div></div>
+  <div class="sc-m" id="scM" role="status" aria-live="polite"></div>
   <div class="sc-r"><label><span>₩</span><input id="scI" inputmode="numeric" autocomplete="off" placeholder="標價" aria-label="韓元標價，可以改"></label>
     <div class="sc-t" id="scT">NT$ —</div><div class="sc-s" id="scS"></div><div class="sc-w" id="scW" hidden></div><div class="sc-c" id="scC"></div></div>
   <div class="sc-b"><button type="button" class="p" id="scA">再掃一次</button><label>拍照／選照片<input type="file" id="scP" accept="image/*"></label></div>
@@ -3773,8 +3774,8 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   $('scX').addEventListener('click', hide);
   $('scA').addEventListener('click', function () { setWon(0); $('scC').innerHTML = ''; start(); });
   $('scP').addEventListener('change', function () { var f = this.files && this.files[0]; this.value = ''; if (f) { setWon(0); $('scC').innerHTML = ''; photo(f); } });
-  inp.addEventListener('focus', function () { gen++; msg(''); inp.select(); });
-  inp.addEventListener('input', function () { gen++; var d = inp.value.replace(/\D/g, '').slice(0, 9); inp.value = d ? fmt(+d) : ''; draw(); });
+  inp.addEventListener('focus', function () { inp.select(); });
+  inp.addEventListener('input', function () { gen++; msg('用你打的數字算。要自動讀，按「再掃一次」'); var d = inp.value.replace(/\D/g, '').slice(0, 9); inp.value = d ? fmt(+d) : ''; draw(); });
   document.addEventListener('keydown', function (e) { if (open && e.key === 'Escape') hide(); });
   document.addEventListener('visibilitychange', function () { if (!open) return; if (document.hidden) { if (st) { gen++; stop(); box.setAttribute('data-re', '1'); } } else if (box.getAttribute('data-re')) { box.removeAttribute('data-re'); if (!num(inp.value)) start(); } });
   window.krwScan = { show: show, hide: hide, set: setWon, msg: msg, live: function (g) { return open && g === gen; }, vid: vid, cv: cv, frame: $('scF'), stop: stop, isOpen: function () { return open; }, again: start, freeze: function () { gen++; vid.pause(); vid.hidden = true; $('scF').hidden = true; cv.hidden = false; } };
@@ -3811,20 +3812,23 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     out.lab = lab; return out;
   }
-  // 把高度差不多、排成一列的黑塊接成一排，照高度由大到小
+  // 把高度差不多、排成一列的黑塊接成一排，照高度由大到小。中間有逗號時，間距可以寬一點
   function rows(cs, w, h, mn) {
-    var d = cs.filter(function (c) { var r = c.w / c.h, f = c.a / (c.w * c.h); return c.h >= Math.max(14, h * mn) && c.h < h * 0.92 && r > 0.12 && r < 1.05 && f > 0.16 && f < 0.97; }).sort(function (a, b) { return a.x0 - b.x0; }), used = {}, out = [];
+    function comma(L, R, H) {                              // L 右邊、R 左邊、貼著下緣的小點；L 不給就看 R 左邊有沒有落單的逗號
+      return cm.some(function (c) { var by = L ? (L.y1 + R.y1) / 2 : R.y1; return c.h < H * 0.62 && c.h > H * 0.08 && c.w < H * 0.42 && c.x1 <= R.x0 + H * 0.2 && c.x0 >= (L ? L.x1 : R.x0 - H * 0.55) - H * 0.12 && c.y1 > by - H * 0.14 && c.y0 < by + H * 0.12 && c.y0 > by - H * 0.5; });
+    }
+    var cm = cs.filter(function (c) { return c.h >= 3 && c.w <= c.h * 2.2 && c.h < h * 0.4; }), d = cs.filter(function (c) { var r = c.w / c.h, f = c.a / (c.w * c.h); return c.h >= Math.max(14, h * mn) && c.h < h * 0.92 && r > 0.12 && r < 1.05 && f > 0.16 && f < 0.97; }).sort(function (a, b) { return a.x0 - b.x0; }), used = {}, out = [];
     d.forEach(function (c) {
       if (used[c.id]) return; var g = [c], last = c; used[c.id] = 1;
       for (var k = 0; k < d.length; k++) {
         var n = d[k]; if (used[n.id] || n.x0 < last.x0) continue;
         var gap = n.x0 - last.x1, r = n.h / last.h, sl = g.length > 1 ? ((last.y0 + last.y1) - (g[0].y0 + g[0].y1)) / 2 / Math.max(1, last.x0 - g[0].x0) : 0, ex = (last.y0 + last.y1) / 2 + sl * (n.x0 - last.x0);
-        if (gap > last.h * 0.62 || gap < -last.w * 0.35) continue;
+        if (gap > last.h * (comma(last, n, last.h) ? 1.15 : 0.62) || gap < -last.w * 0.35) continue;
         if (r < 0.8 || r > 1.25 || Math.abs((n.y0 + n.y1) / 2 - ex) > last.h * 0.2) continue;
         g.push(n); used[n.id] = 1; last = n;
       }
       var hs = g.map(function (x) { return x.h; }).sort(function (a, b) { return a - b; }), H = hs[hs.length >> 1];
-      out.push({ g: g, h: H, x0: g[0].x0, x1: last.x1, y0: Math.min.apply(null, g.map(function (x) { return x.y0; })), y1: Math.max.apply(null, g.map(function (x) { return x.y1; })) });
+      out.push({ g: g, h: H, lead: comma(null, g[0], H), x0: g[0].x0, x1: last.x1, y0: Math.min.apply(null, g.map(function (x) { return x.y0; })), y1: Math.max.apply(null, g.map(function (x) { return x.y1; })) });
     });
     return out.filter(function (r) { return r.g.length >= 2 && r.g.length <= 8; }).sort(function (a, b) { return b.h - a.h; });
   }
@@ -3856,9 +3860,10 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   }
   var HOLE = { 0: [1], 1: [0], 2: [0], 3: [0], 4: [0, 1], 5: [0], 6: [1], 7: [0], 8: [2], 9: [1] };
   // 讀出來的字變成價格；逗號位置、尾數、信心不對就當不確定
-  function price(txt, txt2, n, seps, hs) {
+  function price(txt, txt2, n, seps, hs, lead) {
     var d = String(txt).replace(/[^\d]/g, ''), k = +d, why = '';
-    if (!d || d.length < 2 || d[0] === '0') return null;
+    if (!d || d.length < 2) return null;
+    if (d[0] === '0' || lead) return { k: 0, why: '前面的數字沒讀到' };
     if (d.length !== n) why = '數字黏在一起或少讀到';
     else if (d.length >= 4 && seps.length && seps.some(function (p) { return (n - p) % 3; })) why = '逗號位置不對';
     else if (k < 100 || k > 9999999) why = '金額不像標價';
@@ -3866,10 +3871,10 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     else if (String(txt2).replace(/[^\d]/g, '') !== d || hs && hs.some(function (v, i) { return HOLE[d[i]].indexOf(v) < 0; })) why = '看不清楚';
     return { k: k, why: why };
   }
-  function find(im, mk, mn) {
+  function find(im, mk, mn, mx) {
     var w = im.width, h = im.height, all = [];
     [0, 1].forEach(function (inv) {
-      var cs = comps(binar(gray(im, inv), w, h), w, h); rows(cs, w, h, mn || 0.07).slice(0, mn < 0.05 ? 10 : 4).forEach(function (r) { var c = clean(cs, r, w, h, mk, 44), c2 = clean(cs, r, w, h, mk, 31); all.push({ r: r, img: c.c, img2: c2.c, seps: c.seps, hs: r.g.map(function (q) { return holes(cs, q, w); }), inv: inv, cut: r.x0 <= 2 || r.x1 >= w - 3 || r.y0 <= 1 || r.y1 >= h - 2 }); });
+      var cs = comps(binar(gray(im, inv), w, h), w, h); rows(cs, w, h, mn || 0.07).slice(0, mx || 4).forEach(function (r) { var c = clean(cs, r, w, h, mk, 44), c2 = clean(cs, r, w, h, mk, 31); all.push({ r: r, img: c.c, img2: c2.c, seps: c.seps, hs: r.g.map(function (q) { return holes(cs, q, w); }), inv: inv, cut: r.x0 <= 2 || r.x1 >= w - 3 || r.y0 <= 1 || r.y1 >= h - 2 }); });
     });
     return all.sort(function (a, b) { return b.r.h - a.r.h; });
   }
@@ -3879,24 +3884,47 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
 (function () {
   var S = window.krwScan, wk = null, job = null, tryN = 0;
   function mk(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+  var note = '', NEED = 7100000;
+  function wait(p, ms, why) { return new Promise(function (ok, no) { var t = setTimeout(function () { no(new Error(why)); }, ms); p.then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); }); }); }
+  function simd() { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch (e) { return false; } }
+  function say(t) { note = t; if (S.isOpen() && !$('scF').hidden || S.isOpen() && busy) S.msg(t); }
+  var busy = false;
+  function pull(B) {                                       // 先自己下載，畫面才能顯示幾 %；每個檔 20 秒沒動靜就算斷線
+    var got = 0, L = [simd() ? 'tesseract-core-simd-lstm.wasm.js' : 'tesseract-core-lstm.wasm.js', 'eng.traineddata.gz', 'worker.min.js'];
+    function show() { say('下載辨識工具 ' + Math.min(99, Math.round(got / NEED * 100)) + '%（只有第一次）'); }
+    show();
+    return Promise.all(L.map(function (f) {
+      return wait(fetch(B + '/' + f), 20000, '連線太慢').then(function (a) {
+        if (!a.ok) throw new Error('下載不到 ' + a.status);
+        if (!a.body || !a.body.getReader) return a.arrayBuffer().then(function (b) { got += b.byteLength; show(); return new Uint8Array(b); });
+        var rd = a.body.getReader(), ps = [], n = 0;
+        return (function step() { return wait(rd.read(), 20000, '下載中斷').then(function (x) { if (x.done) { var o = new Uint8Array(n), k = 0; ps.forEach(function (q) { o.set(q, k); k += q.length; }); return o; } ps.push(x.value); n += x.value.length; got += x.value.length; show(); return step(); }); })();
+      });
+    }));
+  }
   function load() {                                        // 第一次才下載，之後手機裡就有
     if (job) return job;
-    job = new Promise(function (ok, no) {
-      if (window.Tesseract) return ok(); var t = document.createElement('script'); t.src = 'ocr/tesseract.min.js'; t.onload = ok; t.onerror = no; document.head.appendChild(t);
-    }).then(function () {
-      var B = new URL('ocr/', location.href.replace(/[?#].*/, '')).href.replace(/\/$/, '');
-      return Tesseract.createWorker('eng', 1, { workerPath: B + '/worker.min.js', corePath: B, langPath: B, workerBlobURL: false, gzip: true });
-    }).then(function (w) { wk = w; return w.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789,' }); });
+    var B = new URL('ocr/', location.href.replace(/[?#].*/, '')).href.replace(/\/$/, '');
+    function once(plain) {
+      return wait(new Promise(function (ok, no) {
+        if (window.Tesseract) return ok(); var t = document.createElement('script'); t.src = 'ocr/tesseract.min.js'; t.onload = ok; t.onerror = function () { no(new Error('下載不到')); }; document.head.appendChild(t);
+      }), 20000, '連線太慢').then(function () { return pull(B); }).then(function () {
+        say('啟動辨識工具…');
+        return wait(Tesseract.createWorker('eng', 1, { workerPath: B + '/worker.min.js', corePath: B, langPath: B, workerBlobURL: false, gzip: true, cacheMethod: plain ? 'none' : 'write', errorHandler: function () {} }), 25000, '啟動太久');
+      }).then(function (w) { wk = w; return w.setParameters({ tessedit_pageseg_mode: '7', tessedit_char_whitelist: '0123456789,' }); });
+    }
+    job = once().catch(function (e) { say('沒成功（' + (e && e.message || '不明') + '），自動再試一次…'); return new Promise(function (ok) { setTimeout(ok, 1200); }).then(function () { return once(true); }); });
     job.catch(function () { job = null; wk = null; });
     return job;
   }
+  function rec(img) { return wait(wk.recognize(img), 9000, '讀太久').catch(function (e) { try { if (wk) wk.terminate(); } catch (x) {} wk = null; job = null; throw e; }); }
   // 照高度由大到小讀；最大那排讀不清楚時，不拿下面的小字頂替
   function read(im, min, max) {
-    var L = krwOcr.find(im, mk, min).slice(0, max), out = [], i = 0;
+    var L = krwOcr.find(im, mk, min, max), out = [], i = 0;
     function next() {
       if (i >= L.length) return Promise.resolve(out);
       var c = L[i++];
-      return wk.recognize(c.img).then(function (a) { return wk.recognize(c.img2).then(function (b) { var p = krwOcr.price(a.data.text, b.data.text, c.r.g.length, c.seps, c.hs); if (p) { p.h = c.r.h; p.box = c.r; p.cut = c.cut; out.push(p); } return next(); }); });
+      return rec(c.img).then(function (a) { return rec(c.img2).then(function (b) { var p = krwOcr.price(a.data.text, b.data.text, c.r.g.length, c.seps, c.hs, c.r.lead); if (p) { p.h = c.r.h; p.box = c.r; p.cut = c.cut; out.push(p); } return next(); }); });
     }
     return next();
   }
@@ -3915,34 +3943,40 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   }
   $('scC').addEventListener('click', function (e) { var b = e.target.closest('[data-sk]'); if (b) S.set(+b.getAttribute('data-sk')); });
   function live(g) {
-    var last = 0, t0 = Date.now(), hint = '';
-    S.msg(wk ? '把標價放進黃框' : '準備辨識工具，第一次要下載約 7 MB…');
-    load().then(function () { if (!S.live(g)) return; t0 = Date.now(); S.msg('把標價放進黃框'); tick(); }, function () { if (S.live(g)) S.msg('辨識工具沒下載到，請直接打數字'); });
+    var last = 0, t0 = Date.now(), n = 0, bad = 0;
+    S.msg(wk ? '讀取中，把標價放進黃框' : note || '準備辨識工具…');
+    load().then(function () { if (!S.live(g)) return; t0 = Date.now(); S.msg('讀取中，把標價放進黃框'); tick(); }, function (e) { if (S.live(g)) S.msg('辨識工具開不起來（' + (e && e.message || '不明') + '）。按「再掃一次」重試，或先打數字'); });
     function again(ms) { setTimeout(tick, ms); }
     function tick() {
-      if (!S.live(g)) return; var c = crop(); if (!c) return again(250);
-      read(c.getContext('2d').getImageData(0, 0, c.width, c.height), 0.13, 4).then(function (ps) {
-        if (!S.live(g)) return; var top = pick(ps), p = top.filter(function (q) { return !q.why && !q.cut; })[0];
+      if (!S.live(g)) return; var c = null; try { c = crop(); } catch (e) {}
+      if (!c) { S.msg(Date.now() - t0 > 6000 ? '鏡頭沒有畫面。按「再掃一次」，或改用「拍照／選照片」' : '等鏡頭畫面…'); return again(250); }
+      read(c.getContext('2d').getImageData(0, 0, c.width, c.height), 0.055, 6).then(function (ps) {
+        if (!S.live(g)) return; bad = 0; n++; var top = pick(ps), p = top.filter(function (q) { return !q.why && !q.cut; })[0], s = Date.now() - t0;
         if (p && p.k === last) { done(c, p); return; }
         last = p ? p.k : 0;
-        hint = p ? '看到 ₩' + fmt(p.k) + '，拿穩再確認…' : top.some(function (q) { return q.cut; }) ? '數字超出黃框，拿遠一點' : Date.now() - t0 > 9000 ? '讀不到。靠近一點、避開反光，或直接打數字' : top.length ? '看不清楚，拿穩一點' : '把標價放進黃框';
-        S.msg(hint); again(p ? 60 : 160);
-      }).catch(function () { if (S.live(g)) again(600); });
+        S.msg(p ? '看到 ₩' + fmt(p.k) + '，再確認一次…' : top.some(function (q) { return q.cut; }) ? '數字超出黃框，拿遠一點' : top.length ? '讀到數字但不夠清楚，拿穩一點' + dots() : s > 8000 ? '還沒看到標價。靠近一點、避開反光，或按「拍照／選照片」' + dots() : '讀取中，把標價放進黃框' + dots());
+        again(p ? 60 : 160);
+      }).catch(function (e) {
+        if (!S.live(g)) return; bad++;
+        if (bad > 3) { S.msg('一直讀不成功（' + (e && e.message || '不明') + '）。請按「拍照／選照片」，或直接打數字'); return; }
+        S.msg('這次沒讀成功，自動再試…'); if (!wk) load().then(function () { again(200); }, function () { if (S.live(g)) S.msg('辨識工具開不起來。按「再掃一次」重試，或先打數字'); }); else again(500);
+      });
     }
+    function dots() { return ['　', '・', '・・', '・・・'][n % 4]; }
   }
   function done(c, p) {
     var v = S.cv; v.width = c.width; v.height = c.height; v.getContext('2d').drawImage(c, 0, 0); mark(v, p.box); S.freeze(); S.set(p.k); $('scC').innerHTML = ''; S.msg('讀到 ₩' + fmt(p.k) + '，和標價對一下');
   }
   function photo(g, cv) {
-    S.msg(wk ? '讀標價中…' : '準備辨識工具，第一次要下載約 7 MB…');
+    busy = true; S.msg(wk ? '讀標價中…' : note || '準備辨識工具…');
     load().then(function () {
-      if (!S.live(g)) return; S.msg('讀標價中…');
-      return read(cv.getContext('2d').getImageData(0, 0, cv.width, cv.height), 0.022, 10).then(function (ps) {
+      busy = false; if (!S.live(g)) return; S.msg('讀標價中…');
+      return read(cv.getContext('2d').getImageData(0, 0, cv.width, cv.height), 0.015, 24).then(function (ps) {
         if (!S.live(g)) return; var top = pick(ps), p = top.filter(function (q) { return !q.why; })[0], rest = ps.filter(function (q) { return q !== p && q.k >= 100 && q.k % 10 === 0; });
         if (p) { mark(cv, p.box); S.set(p.k); S.msg('讀到 ₩' + fmt(p.k) + '，和標價對一下'); chips(rest); }
-        else { S.set(0, rest.length ? '不太確定，請點對的數字，或直接打。' : '讀不到標價。拍近一點，讓標價占滿畫面，或直接打數字。'); chips(rest); S.msg(''); }
+        else { S.set(0, rest.length ? '不太確定，請點對的數字，或直接打。' : '讀不到標價。拍近一點，讓標價占滿畫面，或直接打數字。'); chips(rest); S.msg(rest.length ? '不太確定' : '這張讀不到標價'); }
       });
-    }).catch(function () { if (S.live(g)) { S.msg(''); S.set(0, '辨識工具沒下載到，請看著照片直接打數字。'); } });
+    }).catch(function (e) { busy = false; if (S.live(g)) { S.msg('這張沒讀成功（' + (e && e.message || '不明') + '）'); S.set(0, '再選一次照片，或看著照片直接打數字。'); } });
   }
   window.krwScanLive = live; window.krwScanPhoto = photo;
   if (S.isOpen()) S.again();
