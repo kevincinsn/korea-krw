@@ -603,6 +603,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
 .bk-i{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:2px solid var(--line)}.bk-i.w{border-left:5px solid var(--bad);padding-left:6px}.bk-i .bk-c{margin:0;width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center}.bk-c input{width:26px;height:26px;accent-color:#c62f2f}.bk-m{flex:1;min-width:0}.bk-m img{display:block;max-width:100%;max-height:110px;border-radius:8px;margin-bottom:4px}
 .bk-p{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.bk-p label{display:flex;align-items:center;gap:4px;margin:0;font-size:18px;color:var(--ink)}.sc-k .bk-p input{width:110px;font-size:18px;margin:0}.bk-p b{color:var(--bad);font-size:19px}
 .bk-g{border:2px solid var(--line);border-radius:14px;margin-top:8px;overflow:hidden}.bk-h{display:block;width:100%;padding:10px 12px;border:0;background:#fff;color:var(--ink);font:inherit;text-align:left}.bk-h>span{display:block}.bk-w b{font-size:20px;color:var(--bad)}.bk-h .bk-z .bk-z{display:inline}
+.bk-sr{padding-bottom:10px;margin-bottom:10px;border-bottom:2px solid var(--line)}.bk-sr .bk-l{flex:1;min-width:0;white-space:normal;padding:0 6px;line-height:1.25}.bk-l.r{background:var(--bad);border-color:var(--bad);color:#fff}.bk-l:disabled{opacity:.55}
 .bk-best{display:inline-block!important;margin-top:2px;padding:1px 8px;border-radius:8px;background:#fdecec;color:#9b1c1c;font-size:13px;font-weight:800}
 .bk-x{padding:0 12px 12px;border-top:2px solid var(--line)}.bk-sh{padding:10px 0;border-bottom:1px solid var(--line)}.bk-l{min-height:44px;margin-top:6px}.sc-k .bk-find{margin-top:10px}
 .sc-x{margin-top:10px;font-size:13px;line-height:1.6;color:#b9c3da}
@@ -4135,7 +4136,7 @@ var BKN = (function () {
     ['choco', '🍫 巧克力、夾心派', /초코|빼빼로|브라우니|초콜릿|가나|크런키|자유시간|몽쉘|오예스|카스타드|핫브레이크|키세스|허쉬|킨더|비쵸비/], ['candy', '🍬 糖果、軟糖', /젤리|캔디|사탕|껌|카라멜|마이쮸|츄잉|하리보|목캔디|호올스|멘토스/],
     ['snack', '🍿 洋芋片、鹹餅乾', /칩|깡|스낵|꼬북|바나나킥|포카|스윙|썬|프링글스|감자|콘칩|오징어|양파링|치토스|도리토스|꿀꽈배기|맛동산|팝콘|예감|고래밥|자가비|오감자|나쵸|빵부장/], ['cookie', '🍪 餅乾、藥菓', /쿠키|비스킷|크래커|약과|한과|쿠크다스|버터링|마가렛|다이제|에이스|참크래커|웨하스|롤리폴리|계란과자|산도|오레오|빈츠|칙촉/],
     ['bread', '🍞 麵包、蛋糕', /빵|보름달|크림빵|단팥|호빵|카스테라|케이크|케익|도넛|식빵|크루아상|롤케익|샌드위치/], ['nut', '🥜 堅果', /아몬드|땅콩|견과|호두|캐슈|마카다미아|넛츠|바프/],
-    ['rice', '🍚 飯、年糕、料理包', /햇반|즉석밥|떡볶이|죽|카레|짜장|컵밥|만두|교자|떡|김밥|주먹밥|도시락|스프|수프/], ['sauce', '🌶 醬料、油', /고추장|된장|쌈장|간장|소스|참기름|들기름|식용유|마요|케찹|식초|소금|설탕|다시다|고춧가루/], ['alcohol', '🍺 酒', /맥주|소주|막걸리|참이슬|처음처럼|진로|카스|테라|켈리|하이볼|와인|하이트|클라우드|새로/],
+    ['rice', '🍚 飯、年糕、料理包', /햇반|즉석밥|떡볶이|죽|카레|짜장|컵밥|만두|교자|떡|김밥|주먹밥|도시락|스프|수프/], ['sauce', '🌶 醬料、油', /고추장|된장|쌈장|간장|소스|참기름|들기름|식용유|마요|케찹|식초|소금|설탕|다시다|고춧가루/], ['alcohol', '🍺 酒', /맥주|소주|막걸리|참이슬|처음처럼|진로|카스|테라|켈리|하이볼|와인|하이트|클라우드|새로(?!운)/],
     ['meat', '🥩 肉、蛋、海鮮', /한우|불고기|삼겹|목살|닭|계란|달걀|햄|스팸|소시지|참치|어묵|오뎅|새우|오징|명란|육포/], ['fresh', '🍓 水果、蔬菜', /딸기|샤인머스캣|귤|배추|김치|바나나|토마토|버섯/], ['daily', '🧴 日用品', /치약|칫솔|샴푸|세제|마스크|물티슈|휴지|핫팩|비누|로션|크림$|마스크팩/]
   ];
   // 常見商品：韓文、中文（標價上的寫法；品牌可省略）
@@ -4402,18 +4403,20 @@ var BKN = (function () {
     if (!ST.me) { var m = $('bkMe'); ST.me = m ? m.value.trim().slice(0, 12) : ''; if (!ST.me) { toast('先填暱稱，之後就不用再填'); if (m) m.focus(); return; } keep(); }
     if (!a.length) return toast('沒有要記的商品'); if (items.length === 1 && !a[0].ko) { toast('先填品名，之後才比得出來'); var d = B.querySelector('details'); if (d) d.open = true; return; }
     var none = a.filter(function (i) { return !i.ko; }).length; a = a.filter(function (i) { return i.ko; }); var n = 0; a.forEach(function (i) { n += add(i); }); if (!put()) return; var one = a.length === 1 ? a[0] : null; items = []; mode = '';
-    B.innerHTML = '<div class="bk-ok">✓ ' + (n ? '記下 ' + n + ' 筆' : '剛剛記過了，沒有重複記') + (a.length - n && n ? '，' + (a.length - n) + ' 筆剛剛記過' : '') + (none ? '。' + none + ' 個沒有品名，沒記' : '') + '</div>' + (one ? verdict(one).replace('這家記過，<b>價格一樣</b>。', '') : '') + '<button type="button" class="bk-go2" data-book="1">📒 看比價本</button>'; count(); sync();
+    B.innerHTML = '<div class="bk-ok">✓ ' + (n ? '記下 ' + n + ' 筆' : '剛剛記過了，沒有重複記') + (a.length - n && n ? '，' + (a.length - n) + ' 筆剛剛記過' : '') + (none ? '。' + none + ' 個沒有品名，沒記' : '') + '</div>' + (one ? verdict(one).replace('這家記過，<b>價格一樣</b>。', '') : '') + '<button type="button" class="bk-go2" data-book="1">📒 看比價本</button>'; count();
   }
 
   /* ---- 比價本 ---- */
   var V = $('scK'), q = '', open = {};
+  function fresh() { return Object.keys(DB.d).filter(function (i) { var x = DB.d[i]; return x.q && !isSeed(x) && (x.k === 'p' || !x.f.t || x.f.t[0]); }); }
   function share() {
-    if (!ST.fam) return '<div class="bk-q">📵 還沒共用：現在只記在這支手機、這個瀏覽器裡。其他手機看不到。</div>';
-    var w = list('p').concat(list('s')).filter(function (o) { return DB.d[o.id].q; }).length; return '<div class="bk-z">🔗 共用中。' + (ST.err === '密碼不對' ? '<b class="bk-up">密碼不對，請重新開一次收到的邀請連結。</b>' : ST.err ? '目前連不上，' : '') + (w ? w + ' 筆等有網路時傳出去。' : '已經同步' + (ST.at ? ' ' + when(ST.at) : '') + '。') + ' <button type="button" class="bk-l" id="bkInv">加入另一支手機</button></div>';
+    var n = fresh().length, all = list('s').some(function (s) { return s.t; });
+    return '<div class="bk-sr"><div class="bk-z">資料只存在這支手機的這個瀏覽器。要一起比價，就把連結傳給對方，對方點開就合併。<b>不會自動同步</b>，有新的要再分享一次。連結裡有商品、價格、店名、時間和暱稱，沒有照片和位置。</div>'
+      + '<div class="bk-r">' + (n ? '<button type="button" class="bk-l r" data-sh="n">📤 分享新的</button>' : all ? '<button type="button" class="bk-l" disabled>新的都分享過了</button>' : '') + (all ? '<button type="button" class="bk-l" data-sh="a">分享全部</button>' : '') + '<button type="button" class="bk-l" data-sh="p">貼上連結</button></div><div id="bkSh"></div></div>';
   }
   function book() {
     var gs = groups(), r = rates(), b = best(r), nq = BKN.norm(q), who = {}; list('s').forEach(function (s) { if (s.by) who[s.by] = (who[s.by] || 0) + 1; });
-    var h = share() + '<div class="bk-z">現在匯率：' + (b ? '1,000 韓元約 ' + nt(1000 * r[b][0] * fee(b), 2) + '（' + SRC[b] + (fee(b) > 1 ? '，含 1.5% 國外手續費' : '') + '，' + esc(r[b][1].replace('T', ' ')) + '）' : '還沒有匯率') + '</div>'
+    var h = '<div id="bkIn"></div>' + share() + '<div class="bk-z">現在匯率：' + (b ? '1,000 韓元約 ' + nt(1000 * r[b][0] * fee(b), 2) + '（' + SRC[b] + (fee(b) > 1 ? '，含 1.5% 國外手續費' : '') + '，' + esc(r[b][1].replace('T', ' ')) + '）' : '還沒有匯率') + '</div>'
       + (Object.keys(who).length ? '<div class="bk-z">誰掃的：' + Object.keys(who).sort(function (a, c) { return who[c] - who[a]; }).map(function (k) { return esc(k) + ' ' + who[k] + ' 筆'; }).join('、') + '</div>' : '') + '<input class="bk-find" id="bkQ" placeholder="找商品，韓文或中文" value="' + esc(q) + '" autocomplete="off">';
     if (nq || q) gs = gs.filter(function (g) { return BKN.norm(g.p.ko).indexOf(nq) >= 0 && nq || String(g.p.zh || '').indexOf(q) >= 0; });
     var any = 0; BKN.cats.forEach(function (c) {
@@ -4438,33 +4441,100 @@ var BKN = (function () {
   }
   V.addEventListener('input', function (e) { if (e.target.id === 'bkQ' && !e.isComposing) { q = e.target.value.trim(); var p = e.target.selectionStart; book(); var i = $('bkQ'); i.focus(); try { i.setSelectionRange(p, p); } catch (x) {} } });
   V.addEventListener('compositionend', function (e) { if (e.target.id === 'bkQ') { q = e.target.value.trim(); book(); $('bkQ').focus(); } });
-  V.addEventListener('change', function (e) { var f = e.target.getAttribute('data-be'), id = e.target.getAttribute('data-p'), o = {}; if (!f) return; o[f] = e.target.value.trim().slice(0, 60); groups().filter(function (g) { return g.p.id === id; }).forEach(function (g) { g.ps.forEach(function (p) { set(p.id, 'p', o); }); }); put(); book(); sync(); toast('改好了'); });
+  V.addEventListener('change', function (e) { var f = e.target.getAttribute('data-be'), id = e.target.getAttribute('data-p'), o = {}; if (!f) return; o[f] = e.target.value.trim().slice(0, 60); groups().filter(function (g) { return g.p.id === id; }).forEach(function (g) { g.ps.forEach(function (p) { set(p.id, 'p', o); }); }); put(); book(); toast('改好了'); });
   V.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-bg],[data-bd],#bkInv'); if (!t) return; if (t.id === 'bkInv') return invite();
+    var t = e.target.closest('[data-bg],[data-bd]'); if (!t) return;
     if (t.hasAttribute('data-bg')) { var k = t.getAttribute('data-bg'); open[k] = !open[k]; book(); return; }
-    var id = t.getAttribute('data-bd'); if (t.getAttribute('data-sure')) { set(id, 's', { del: 1 }); put(); book(); count(); sync(); toast('刪掉了'); } else { t.setAttribute('data-sure', '1'); t.textContent = '再按一次就刪掉'; }
+    var id = t.getAttribute('data-bd'); if (t.getAttribute('data-sure')) { set(id, 's', { del: 1 }); put(); book(); count(); toast('刪掉了'); } else { t.setAttribute('data-sure', '1'); t.textContent = '再按一次就刪掉'; }
   });
   function count() { var n = list('s').filter(function (s) { return s.t; }).length; $('scL').textContent = '📒 比價本' + (n ? ' ' + n : ''); }
-  function view(on) { $('scMain').hidden = on; V.hidden = !on; $('scL').hidden = on; $('scBk').hidden = !on; $('scTt').textContent = on ? '📒 比價本' : '📷 掃價格'; if (on) { q = ''; book(); sync(); } $('scan').scrollTop = 0; }
+  function view(on) { $('scMain').hidden = on; V.hidden = !on; $('scL').hidden = on; $('scBk').hidden = !on; $('scTt').textContent = on ? '📒 比價本' : '📷 掃價格'; if (on) { q = ''; book(); } $('scan').scrollTop = 0; }
   $('scL').addEventListener('click', function () { S.pause(); view(true); }); $('scBk').addEventListener('click', function () { view(false); S.resume(); });
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-book]'); if (!t) return; if (!S.isOpen()) S.show(true); else S.pause(); view(true); });
 
-  /* ---- 多支手機共用（要先建好自己的資料庫才會開） ---- */
-  var busy = false;
-  function sync() {
-    if (!ST.fam || busy || navigator.onLine === false) return; busy = true;
-    var ids = Object.keys(DB.d).filter(function (i) { return DB.d[i].q; }).slice(0, 150), sent = {}; ids.forEach(function (i) { sent[i] = JSON.stringify(DB.d[i].f); });
-    fetch('https://' + ST.fam.h + '/sync', { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ST.fam.k }, body: JSON.stringify({ since: DB.seq || 0, items: ids.map(function (i) { return { id: i, k: DB.d[i].k, f: DB.d[i].f }; }) }) }).then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? '密碼不對' : '連線 ' + r.status); return r.json(); }).then(function (j) {
-      ids.forEach(function (i) { if (JSON.stringify(DB.d[i].f) === sent[i]) delete DB.d[i].q; }); (j.items || []).forEach(function (x) { if (/^[ps]_[\w]+$/.test(x.id) && (x.k === 'p' || x.k === 's')) merge(x.id, x); }); DB.seq = j.seq || DB.seq; ST.at = Date.now(); ST.err = ''; put(); keep(); busy = false; count(); if (!V.hidden && !$('bkJoin') && document.activeElement !== $('bkQ')) book(); if (j.more || Object.keys(DB.d).some(function (i) { return DB.d[i].q; })) setTimeout(sync, 300);
-    }).catch(function (e) { busy = false; ST.err = String(e && e.message || '連不上'); keep(); if (!V.hidden && !$('bkJoin') && document.activeElement !== $('bkQ')) book(); });
+  /* ---- 用連結合併：資料全部放在網址 # 後面，不經過任何伺服器 ---- */
+  var A64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_', LIM = 3000, undo = null;
+  function utf(s) { s = unescape(encodeURIComponent(s)); var a = new Uint8Array(s.length), i; for (i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  // 壓縮：重複的字串改成「往前幾個、多長」，再轉成網址能用的字
+  function pack(str) {
+    var a = utf(str), n = a.length, o = [], cur = 0, nb = 0, at = {}, i = 0;
+    function put1(v, k) { while (k--) { cur = cur << 1 | v >> k & 1; if (++nb === 6) { o.push(A64[cur]); cur = nb = 0; } } }
+    function mark1(p) { if (p + 2 < n) { var h = a[p] << 16 | a[p + 1] << 8 | a[p + 2]; (at[h] || (at[h] = [])).push(p); } }
+    put1(n, 18);
+    while (i < n) {
+      var bl = 0, bp = 0, L = i + 2 < n ? at[a[i] << 16 | a[i + 1] << 8 | a[i + 2]] : null;
+      if (L) for (var k = L.length - 1, c = 0; k >= 0 && c < 40 && i - L[k] < 8192; k--, c++) { var l = 0; while (l < 34 && i + l < n && a[L[k] + l] === a[i + l]) l++; if (l > bl) { bl = l; bp = L[k]; } }
+      if (bl >= 3) { put1(1, 1); put1(i - bp, 13); put1(bl - 3, 5); while (bl--) mark1(i++); } else { put1(0, 1); put1(a[i], 8); mark1(i++); }
+    }
+    while (nb) put1(0, 1); return o.join('');
   }
-  function invite() { var u = location.href.replace(/[?#].*/, '') + '#join=' + ST.fam.k + '@' + ST.fam.h; if (navigator.share) navigator.share({ title: '共用比價本', text: '點這個連結，加入共用比價本：', url: u }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { toast('連結已複製，只傳給要一起用的人'); }); else prompt('只傳給要一起用的人', u); }
-  function join() {
-    var m = /^#join=([A-Za-z0-9_-]{32,64})@([a-z0-9-]+\.[a-z0-9-]+\.workers\.dev)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname); S.show(true); view(true); if (ST.fam && ST.fam.k === m[1] && ST.fam.h === m[2]) { toast('這支手機已經加入了'); return; }
-    V.innerHTML = '<div class="bk-t">加入共用比價本</div><div class="bk-z">這支手機掃到的商品、價格、店名、時間和你的暱稱，會和加入的手機共用。不會傳照片，也不會傳位置。</div>' + whoRow() + '<button type="button" class="bk-go" id="bkJoin">加入</button>';
-    $('bkJoin').onclick = function () { var n = $('bkMe').value.trim().slice(0, 12); if (!n) { toast('先填暱稱'); $('bkMe').focus(); return; } ST.me = n; ST.fam = { k: m[1], h: m[2] }; DB.seq = 0; Object.keys(DB.d).forEach(function (i) { DB.d[i].q = 1; }); put(); keep(); book(); sync(); toast('加入了'); };
+  function unpack(s) {
+    var p = 0, nb = 0, cur = 0, i, o; function get(k) { var v = 0; while (k--) { if (!nb) { cur = p < s.length ? A64.indexOf(s[p++]) : -1; if (cur < 0) throw 0; nb = 6; } v = v << 1 | cur >> --nb & 1; } return v; }
+    var n = get(18), a = new Uint8Array(n); if (n > 200000) throw 0;
+    for (i = 0; i < n;) { if (get(1)) { var d = get(13), l = get(5) + 3; if (!d || d > i || i + l > n) throw 0; while (l--) { a[i] = a[i - d]; i++; } } else a[i++] = get(8); }
+    for (o = '', i = 0; i < n; i++) o += String.fromCharCode(a[i]); return decodeURIComponent(escape(o));
   }
-  window.addEventListener('online', sync); setInterval(function () { if (S.isOpen() && !document.hidden) sync(); }, 25000);
+  function pid(p) { return 'p_' + hash((p.bc || BKN.norm(p.ko)) + p.v * (p.n || 1) + p.u); }
+  function isSeed(x) { return Object.keys(x.f).every(function (n) { return x.f[n][1] === 1; }); }
+  function hx(s) { var o = '', i; for (i = 0; i < 18; i += 3) { var v = parseInt(s.substr(i, 3), 16); o += A64[v >> 6] + A64[v & 63]; } return o; }
+  function unhx(s) { var o = '', i; for (i = 0; i < 12; i += 2) o += ('00' + (A64.indexOf(s[i]) << 6 | A64.indexOf(s[i + 1])).toString(16)).slice(-3); return o; }
+  var PF = ['ko', 'zh', 'v', 'u', 'n', 'cat', 'bc'];
+  function encode(ids) {
+    var o = { m: ST.me || '', S: [], B: [], R: [], P: [], C: [], D: [] }, T = 0, at = {}, rk = [];
+    function idx(a, v) { var i = a.indexOf(v); return i < 0 ? a.push(v) - 1 : i; }
+    ids.forEach(function (i) { var f = DB.d[i].f; Object.keys(f).forEach(function (n) { if (f[n][1] > 1 && (!T || f[n][1] < T)) T = f[n][1]; }); }); o.T = T;
+    function prod(id) {
+      if (at[id] !== undefined) return at[id]; var x = DB.d[id]; if (!x || isSeed(x)) return at[id] = id; var f = x.f, v = val(id), t = PF.map(function (n) { return f[n] ? f[n][1] - T : null; });
+      return at[id] = o.P.push([pid(v) === id ? 0 : id, PF.map(function (n) { return !f[n] ? null : n === 'zh' && v.zh && v.zh === BKN.zh(v.ko) ? 0 : n === 'cat' && v.cat === BKN.cat(v.ko) ? 0 : v[n]; }), t.every(function (z) { return z === t[0]; }) ? t[0] : t]) - 1;
+    }
+    ids.forEach(function (i) {
+      var x = DB.d[i], f = x.f; if (x.k === 'p') return prod(i); if (f.del && f.del[0]) { o.D.push([i, f.del[1]]); return; } var s = val(i), r = JSON.stringify(s.r || {}), k = rk.indexOf(r); if (k < 0) { k = rk.push(r) - 1; o.R.push(s.r || {}); }
+      o.C.push([/^s_[0-9a-f]{18}$/.test(i) ? hx(i.slice(2)) : i, prod(s.p), s.w, idx(o.S, s.sh || ''), idx(o.B, s.by || ''), s.t - T, k, f.w[1] - s.t].concat(s.dn ? [s.dn, s.dw] : []));
+    });
+    var j = JSON.stringify(o); return pack(j) + '.' + hash(j).slice(0, 6);
+  }
+  // 收到的每一欄都檢查型別和長度，不合格就丟掉；時間不准寫到未來
+  var str = function (n) { return function (v) { return typeof v === 'string' && v.length <= n; }; }, nm = function (a, z) { return function (v) { return typeof v === 'number' && isFinite(v) && v >= a && v <= z; }; };
+  var OK = {
+    p: { ko: str(80), zh: str(80), v: nm(0, 1e5), u: function (v) { return ['ml', 'g', '個'].indexOf(v) >= 0; }, n: nm(1, 500), cat: function (v) { return BKN.cats.some(function (c) { return c[0] === v; }); }, bc: function (v) { return typeof v === 'string' && /^\d{0,14}$/.test(v); } },
+    s: { p: function (v) { return typeof v === 'string' && /^p_\w{1,60}$/.test(v); }, w: nm(1, 1e8), sh: str(60), by: str(12), t: nm(1, 1e14), dn: nm(0, 100), dw: nm(0, 1e8), del: nm(0, 1), r: function (v) { return v && typeof v === 'object' && Object.keys(v).every(function (k) { return SRC[k] && k.length === 1 && Array.isArray(v[k]) && nm(.001, 1)(v[k][0]) && str(20)(v[k][1]); }); } }
+  };
+  function decode(code) {
+    var z = code.split('.'); if (!z[1]) throw 0; var j = unpack(z[0]); if (hash(j).slice(0, 6) !== z[1]) throw 0; var o = JSON.parse(j), out = [], ids = [], now = Date.now() + 6e4, T = +o.T || 0;
+    function add1(id, k, f) { if (!/^[ps]_\w{1,60}$/.test(id) || id[0] !== k) return; var g = {}; Object.keys(f).forEach(function (n) { if (OK[k][n] && OK[k][n](f[n][0]) && nm(0, 1e14)(f[n][1])) g[n] = [f[n][0], Math.min(f[n][1], now)]; }); if (k === 's' && !g.del && !(g.p && g.w && g.t) || k === 'p' && !g.ko) return; out.push({ id: id, k: k, f: g }); }
+    o.P.forEach(function (a) { var v = {}, f = {}; PF.forEach(function (n, i) { v[n] = a[1][i]; }); if (v.zh === 0) v.zh = BKN.zh(v.ko); if (v.cat === 0) v.cat = BKN.cat(v.ko); var id = a[0] || pid(v); ids.push(id); PF.forEach(function (n, i) { if (v[n] !== null) f[n] = [v[n], T + (Array.isArray(a[2]) ? a[2][i] : a[2])]; }); add1(id, 'p', f); });
+    o.C.forEach(function (a) { var t = T + a[5], w = t + a[7], f = { p: typeof a[1] === 'number' ? ids[a[1]] : a[1], w: a[2], sh: o.S[a[3]], by: o.B[a[4]], t: t, r: o.R[a[6]], dn: a[8] || 0, dw: a[9] || 0 }; Object.keys(f).forEach(function (n) { f[n] = [f[n], w]; }); add1(String(a[0]).length === 12 ? 's_' + unhx(a[0]) : a[0], 's', f); });
+    o.D.forEach(function (a) { add1(a[0], 's', { del: [1, a[1]] }); }); return { me: str(12)(o.m) ? o.m : '', items: out };
+  }
+  function links(ids) {                                    // 太長就分成幾個連結，每個都能單獨點開
+    if (!ids.length) return []; var c = encode(ids); if (c.length <= LIM || ids.length < 2) return [{ u: location.origin + location.pathname + '?openExternalBrowser=1#pb=' + c, ids: ids }]; var h = ids.length >> 1; return links(ids.slice(0, h)).concat(links(ids.slice(h)));
+  }
+  var parts = [];
+  function shareBook(all) {
+    var ids = all ? Object.keys(DB.d).filter(function (i) { var x = DB.d[i]; return !isSeed(x) && (x.k === 'p' || x.f.del || x.f.t && x.f.t[0]); }) : fresh();
+    ids.sort(function (a, b) { return DB.d[a].k === DB.d[b].k ? 0 : DB.d[a].k === 's' ? -1 : 1; });
+    // 價格會帶著自己的商品走，單獨列出的商品就不用重複放
+    var has = {}; ids.forEach(function (i) { var f = DB.d[i].f; if (DB.d[i].k === 's' && f.p && !(f.del && f.del[0])) has[f.p[0]] = 1; }); var lone = ids.filter(function (i) { return !has[i]; }); parts = links(lone); parts.forEach(function (p) { p.also = ids; });
+    if (!parts.length) return toast('還沒有可以分享的'); if (parts.length === 1) return send(0);
+    $('bkSh').innerHTML = '<div class="bk-q">東西比較多，分成 ' + parts.length + ' 個連結，每個都要傳。</div>' + parts.map(function (p, i) { return '<button type="button" class="bk-l" data-pt="' + i + '">傳第 ' + (i + 1) + ' 個</button>'; }).join(' ');
+  }
+  function send(i) {
+    var p = parts[i], tx = '📒 比價本' + (ST.me ? '（' + ST.me + ' 記的）' : '') + (parts.length > 1 ? '第 ' + (i + 1) + '／' + parts.length + ' 個' : '') + '，點開就會合併：\n' + p.u;
+    function done() { p.ok = 1; if (parts.every(function (q) { return q.ok; })) { p.also.forEach(function (d) { if (DB.d[d]) delete DB.d[d].q; }); put(); book(); } else { var b = V.querySelector('[data-pt="' + i + '"]'); if (b) b.textContent = '✓ 第 ' + (i + 1) + ' 個傳了'; } }
+    if (navigator.share) navigator.share({ text: tx }).then(done, function (e) { if (e && e.name !== 'AbortError') { window.krwCopy(tx); done(); } }); else { window.krwCopy(tx); done(); }
+  }
+  function take(text) {
+    var m = /#pb=([\w-]*(?:\.\w*)?)/.exec(text || ''), j; if (!m) return false; if (!S.isOpen()) S.show(true); else S.pause(); view(true);
+    try { j = decode(m[1]); } catch (e) { $('bkIn').innerHTML = '<div class="bk-q">這個連結不完整，沒有合併。請對方再分享一次，或把整段連結複製起來，按「貼上連結」。</div>'; return true; }
+    var old = {}, np = 0, ns = 0, ch = 0; j.items.forEach(function (x) { var had = DB.d[x.id]; old[x.id] = had ? JSON.stringify(had) : ''; if (merge(x.id, x)) { ch++; if (!had && !x.f.del) x.k === 'p' ? np++ : ns++; } }); undo = old; if (!put()) { back(); return true; } book(); count();
+    $('bkIn').innerHTML = '<div class="bk-v"><b>' + (ch ? '✓ 合併好了' : '這個連結之前合併過了') + '</b>' + (j.me ? '，' + esc(j.me) + ' 傳來的' : '') + '。' + (ch ? '新增 ' + ns + ' 筆價格' + (np ? '、' + np + ' 個商品' : '') + (ch - ns - np ? '，更新 ' + (ch - ns - np) + ' 筆' : '') + '。<br><button type="button" class="bk-l" data-sh="u">不要這次的，復原</button>' : '沒有重複記。') + '</div>'; return true;
+  }
+  function back() { Object.keys(undo || {}).forEach(function (i) { if (undo[i]) DB.d[i] = JSON.parse(undo[i]); else delete DB.d[i]; }); undo = null; put(); book(); count(); }
+  function paste() { $('bkSh').innerHTML = '<label>把收到的連結貼在這裡<input id="bkPs" autocomplete="off" placeholder="長按，選貼上"></label>'; $('bkPs').focus(); }
+  V.addEventListener('click', function (e) { var t = e.target.closest('[data-sh],[data-pt]'), a; if (!t) return; a = t.getAttribute('data-sh'); if (a === 'n') shareBook(false); else if (a === 'a') shareBook(true); else if (a === 'p') paste(); else if (a === 'u') { back(); toast('復原了'); } else send(+t.getAttribute('data-pt')); });
+  V.addEventListener('input', function (e) { if (e.target.id === 'bkPs' && !take(e.target.value) && e.target.value.length > 40) toast('這不是比價本的連結'); });
+  function open1() { if (location.hash.indexOf('#pb=') === 0) { var h = location.hash; history.replaceState(null, '', location.pathname); take(h); } }
+  window.addEventListener('hashchange', open1);
 
   /* ---- 給掃描用 ---- */
   window.krwBook = {
@@ -4473,9 +4543,9 @@ var BKN = (function () {
     fill: function (a, note) { mode = ''; srcNote = note || ''; items = a.map(fromRead); draw(); },
     price: function (k) { if (items.length === 1 && k > 0) { items[0].k = k; later(); } },
     blank: function (k, w) { mode = ''; srcNote = ''; items = [fromRead({ k: k, why: [w || '品名和容量沒讀到，可以自己填'] })]; draw(); },
-    clear: function () { items = []; mode = ''; B.innerHTML = ''; }, main: function () { view(false); }, sync: sync, _: { db: function () { return DB; }, groups: groups, set: set, merge: merge, cmp: cmpRate, val: val }
+    clear: function () { items = []; mode = ''; B.innerHTML = ''; }, main: function () { view(false); }, _: { encode: encode, decode: decode, links: links, take: take, fresh: fresh, db: function () { return DB; }, groups: groups, set: set, merge: merge, cmp: cmpRate, val: val }
   };
-  count(); join(); sync();
+  count(); open1();
 })();
 if (location.hash === '#scan') { history.replaceState(null, '', location.pathname); krwScan.show(); }
 })();
