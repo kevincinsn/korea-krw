@@ -5,6 +5,7 @@
    4. E-World 官網設施照片（file.eworld.kr）：看過或按過「先存照片」就存在這支手機的瀏覽器快取。照片不放進程式庫。
    開始日期、勾選、記下的標價存在別的地方（localStorage），這裡完全不碰。匯率也不經過這裡。 */
 var CACHE = 'krw-page-v1', IMG = 'krw-ewimg-v1', LIB = 'krw-lib-v1', TILE = 'krw-tile-v1', TILE_MAX = 500, tileN = 0;
+var OCR = new URL('ocr/', self.location).href, OCRC = 'krw-ocr-v1';
 var HOME = new URL('./', self.location).href, ATM = new URL('data/atm.json', self.location).href;
 var LEAF = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'];
 function keep(name, req, key) {
@@ -75,6 +76,13 @@ self.addEventListener('fetch', function (e) {
       }
       return res;
     }).catch(function () { return caches.open(TILE).then(function (c) { return c.match(req.url, { ignoreVary: true }); }).then(function (r) { return r || Response.error(); }); }));
+    return;
+  }
+  // 掃價格的辨識工具：檔案不會變，存一次就好，沒訊號也能掃
+  if (url.origin + url.pathname.replace(/[^\/]*$/, '') === OCR) {
+    e.respondWith(caches.open(OCRC).then(function (c) {
+      return c.match(req.url).then(function (hit) { return hit || fetch(req).then(function (res) { if (res && res.ok) c.put(req.url, res.clone()); return res; }); });
+    }).catch(function () { return fetch(req); }));
     return;
   }
   if (url.origin + url.pathname === ATM) {
