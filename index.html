@@ -351,6 +351,13 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ep-hs>b{color:#c62f2f;letter-spacing:1px}
 .ep-hs small{display:block;font-size:13px;color:var(--sub)}
 .ep-hs i{font-style:normal;font-size:14px;font-weight:700;color:var(--blue)}
+.ep-bus{border:2px solid #c62f2f;border-radius:16px;background:#fff;padding:12px 14px;margin:0 0 12px}
+.ep-bus .t{font-size:16px}
+.ep-bus .b{font-size:24px;font-weight:900;color:#c62f2f;line-height:1.3}
+.ep-bus small{display:block;font-size:14px;line-height:1.5;color:var(--sub);margin-top:2px}
+.ep-bus .bt{display:flex;gap:8px;margin-top:8px}
+.ep-bus .bt button{flex:1;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:48px;font-size:15px;font-weight:700;color:var(--ink);padding:4px 6px}
+.ep-bus.red{background:#c62f2f;color:#fff}.ep-bus.red .b,.ep-bus.red small{color:#fff}
 .ep-lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 4px}
 .ep-lg button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:7px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 6px;min-height:44px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
 .ep-lg b{width:28px;height:28px;border-radius:50%;background:var(--zc);color:#fff;font-size:14px;line-height:28px;text-align:center}
@@ -663,6 +670,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
   <!-- ===== 自由活動集合提醒 ===== -->
   <section class="tab" id="tab-meet">
     <div class="card">
+      <button class="btn" type="button" id="mtEw">🎢 E-World 上車倒數、提醒 ›</button>
       <h2>⏰ 自由活動集合提醒</h2>
       <label class="f">哪一段自由活動</label>
       <select class="inp" id="mtSess"></select>
@@ -811,6 +819,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
     </div>
 
     <nav class="ew-jump" id="ewJump">
+      <a href="#epBusSet">🚌 上車提醒</a>
       <a href="#ew-plan" data-step="1">🧭 排路線</a>
       <a href="#ew-plan" data-step="3">🗺️ 我的路線圖</a>
       <a href="#ew-plan" data-step="3" data-to="epSh">📤 分享、歷史</a>
@@ -822,6 +831,25 @@ table.rank tr[data-bk] .go{color:var(--blue)}
       <a href="#ew-rank">📋 對照表</a>
       <a href="#ew-route">📄 舊路線</a>
     </nav>
+
+    <div id="epBusTop" class="ep-bus" aria-live="polite"></div>
+    <details class="card ew-sec ew-fold" id="epBusSet"><summary>⏰ 上車時間、提醒、記住下車處</summary>
+      <div class="ep-set">
+        <div><label class="f" for="epBusT">幾點上車</label><input class="inp" type="time" id="epBusT"></div>
+        <div><label class="f" for="epRm">提早多久提醒</label><select class="inp" id="epRm"><option value="15">15 分前</option><option value="20">20 分前</option><option value="25">25 分前</option><option value="30">30 分前</option><option value="35">35 分前</option><option value="45">45 分前</option><option value="60">60 分前</option></select></div>
+        <div><label class="f" for="epBb">提早多久到車旁</label><select class="inp" id="epBb"><option value="0">剛好到</option><option value="5">5 分</option><option value="10">10 分</option><option value="15">15 分</option><option value="20">20 分</option></select></div>
+      </div>
+      <div class="ep-g" style="color:var(--ink)">📍 下車處</div>
+      <div id="epBusP" class="muted"></div>
+      <button class="btn" type="button" data-bus="here">我現在在下車處，記住這裡</button>
+      <button class="btn ghost" type="button" data-bus="map">已經走開了，在地圖上點</button>
+      <div id="epBusM"></div>
+      <div class="ep-g" style="color:var(--ink)">🔔 真的會響的提醒</div>
+      <div class="ep-off"><b>最保險是 iPhone 內建的鬧鐘：<span id="epBusA"></span></b><br>打開「時鐘」App 按 ＋ 設這個時間，鎖螢幕、靜音都會響。每支手機都要設一次。</div>
+      <button class="btn" type="button" data-bus="ics">📅 加到行事曆（提醒 3 次）</button>
+      <button class="btn ghost" type="button" data-bus="alarm">⏰ 用「集合鬧鐘」捷徑設（做過捷徑才能用）</button>
+      <div class="ew-note">這個網頁只有開著、螢幕亮著時才會變紅、出聲。關掉網頁或鎖螢幕就不會響。iPhone 7 Plus 最多到 iOS 15，沒有網頁通知（要 iOS 16.4 以上）。加到行事曆如果沒反應，請直接設鬧鐘。</div>
+    </details>
 
     <!-- 三步排路線 -->
     <div class="card ew-sec" id="ew-plan">
@@ -845,7 +873,7 @@ table.rank tr[data-bk] .go{color:var(--blue)}
         <details class="ep-more"><summary>⚙️ 改時間、排隊、身高</summary>
           <div class="ep-set">
             <div><label class="f" for="epIn">幾點下塔、自由活動</label><input class="inp" type="time" id="epIn"></div>
-            <div><label class="f" for="epOut">幾點集合離開</label><input class="inp" type="time" id="epOut"></div>
+            <div><label class="f" for="epOut">幾點上車</label><input class="inp" type="time" id="epOut"></div>
             <div><label class="f" for="epTil">幾點雨停</label><input class="inp" type="time" id="epTil"></div>
             <div><label class="f" for="epQ">每項含排隊</label><select class="inp" id="epQ"><option value="10">10 分（人少）</option><option value="15">15 分</option><option value="20">20 分</option><option value="30">30 分（人多）</option><option value="45">45 分（很多人）</option></select></div>
             <div><label class="f" for="epFrom">從哪裡開始</label><select class="inp" id="epFrom"></select></div>
@@ -1581,17 +1609,23 @@ function mtIcs() {
   var se = mtSess(), lv = mtLeave();
   if (!lv) { toast('請先輸入集合時間和所在位置'); return; }
   var ymd = dayOrToday(se.day), d = ymd.replace(/-/g, ''), t = lv.hm.replace(':', '') + '00', mt = (P.mtTime || '').replace(':', '') + '00';
-  var stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//korea-krw//meet//ZH', 'BEGIN:VEVENT', 'UID:' + se.id + '-' + Date.now() + '@korea-krw',
-    'DTSTAMP:' + stamp, 'DTSTART:' + d + 'T' + t, 'DTEND:' + d + 'T' + mt, 'SUMMARY:⏰ 出發回集合點（' + P.mtTime + ' 集合）',
-    'LOCATION:' + mtMeetName(), 'DESCRIPTION:' + se.zh + ' ' + se.meal + '自由活動，' + P.mtTime + ' 在' + mtMeetName() + '集合',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:該出發回集合點了', 'TRIGGER:-PT0M', 'END:VALARM',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:再 10 分鐘要出發', 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  krwIcs({ id: se.id, ymd: ymd, from: lv.mins, to: +P.mtTime.slice(0, 2) * 60 + +P.mtTime.slice(3), name: '⏰ 出發回集合點（' + P.mtTime + ' 集合）', where: mtMeetName(), desc: se.zh + ' ' + se.meal + '自由活動，' + P.mtTime + ' 在' + mtMeetName() + '集合', al: [[0, '該出發回集合點了'], [10, '再 10 分鐘要出發']] });
+}
+// 行事曆檔：時間一律當韓國時間，換成世界標準時間寫進去。al＝[提早幾分, 提醒文字]，負數是開始之後
+function krwIcs(o) {
+  var y = (o.ymd || new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10)).split('-');
+  function u(m) { return new Date(Date.UTC(+y[0], +y[1] - 1, +y[2], 0, m - 540)).toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; }
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//korea-krw//meet//ZH', 'BEGIN:VEVENT', 'UID:' + o.id + '-' + Date.now() + '@korea-krw',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART:' + u(o.from), 'DTEND:' + u(o.to), 'SUMMARY:' + o.name, 'LOCATION:' + o.where, 'DESCRIPTION:' + (o.desc || o.name)]
+    .concat(o.al.reduce(function (a, x) { return a.concat(['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + x[1], 'TRIGGER:' + (x[0] >= 0 ? '-PT' + x[0] : 'PT' + -x[0]) + 'M', 'END:VALARM']); }, []), ['END:VEVENT', 'END:VCALENDAR']).join('\r\n');
   var a = document.createElement('a');
   a.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
-  a.download = '集合提醒_' + ymd.slice(5) + '_' + lv.hm.replace(':', '') + '.ics';
+  a.download = '集合提醒_' + y[1] + y[2] + '.ics';
   document.body.appendChild(a); a.click(); a.remove();
 }
+window.krwIcs = krwIcs;
+window.krwAlarm = function (t, label) { mtRun(new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '/') + ' ' + t, label); };
+$('mtEw').addEventListener('click', function () { setTab('ew'); window.krwBusSet(); });
 $('mtSess').addEventListener('change', function () { P.mtSess = this.value; P.mtSpot = 's0'; P.mtPt = 'main'; P.mtGpsMin = null; renderMeet(); saveP(); });
 $('mtTime').addEventListener('input', function () { P.mtTime = this.value; renderMeet(); saveP(); });
 $('mtPt').addEventListener('change', function () { P.mtPt = this.value; renderMeet(); saveP(); });
@@ -3753,7 +3787,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var p = ptOf(k); if (!p) return '';
     return '<div class="ew-live off" data-gleg="' + k + '"><figure>' + liveDial() + '<figcaption>即時方向</figcaption></figure>' +
       '<div class="ew-live-t"><b class="ew-live-h">點這裡，箭頭就會帶路</b><span class="ew-live-d">指向' + esc(p.name) + '</span>' +
-      '<small>' + (p.hit ? '位置：Google 地圖' : '位置是這一區的中心，到了看招牌') + '。要允許「位置」和「動作與方向」。</small></div></div>';
+      '<small>' + (p.tx ? p.tx : p.hit ? '位置：Google 地圖' : '位置是這一區的中心，到了看招牌') + '。要允許「位置」和「動作與方向」。</small></div></div>';
   }
   var G = { asked: false, run: false, wid: null, pos: null, acc: null, hs: null, oriOk: null, err: '', cal: false, raf: 0, demoT: null, t0: 0 };
   function rad(d) { return d * Math.PI / 180; }
@@ -3929,7 +3963,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var box = document.getElementById('epList'); if (!box) return;
     var $ = function (id) { return document.getElementById(id); };
     var EK = 'krwtool.ew.plan.v2', LEGZ = { '1': 'mag', '3': 'dyn', '4': 'adv', '5': 'fan', 'C': 'tower' };
-    var ZN = { gate: '정문（正門）', mag: '매직월드（魔法世界）', fan: '판타지월드（幻想世界）', dyn: '다이나믹월드（動感世界）', adv: '어드벤처월드（冒險世界）', tower: '83타워（83 塔）' };
+    var ZN = { bus: '下車處', gate: '정문（正門）', mag: '매직월드（魔法世界）', fan: '판타지월드（幻想世界）', dyn: '다이나믹월드（動感世界）', adv: '어드벤처월드（冒險世界）', tower: '83타워（83 塔）' };
     var LUNCH = '애슐리퀸즈 대구이월드점（83타워 1F）';
     // w：in＝在 83 塔裡面，ask＝下雨有沒有開官網沒寫、推斷可能照開，out＝下雨先不排（推斷）
     var ITEMS = [], IT = {};
@@ -3960,7 +3994,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     [['k1', '미니카 레이싱', '迷你賽車', 10], ['k2', '미니 바이킹', '迷你海盜船', 9], ['k3', '날으는 코끼리', '飛天小象', 8], ['k4', '개구리점프', '青蛙跳', 3]].forEach(function (k) { more({ id: k[0], z: 'mag', ko: k[1], zh: k[2], min: 90, max: 130, w: 'out', ride: 1 }, k[3], '', '小小孩專用，超過 130 cm 不能坐。', []); });
     IT.lunch = { id: 'lunch', z: 'tower', ko: '애슐리퀸즈', zh: '午餐，1F 自助吧', stay: 60, open: '11:00', w: 'in', tag: '另付費' };
     var BASE = RIDES.filter(function (r) { return !r.opt; }).map(function (r) { return r.id; });
-    var S = { tin: '10:00', tout: '15:30', from: 'tower', to: 'gate', q: 20, h: 135, rain: 'til', til: '12:00', sel: [], man: [], mode: 'auto', rmode: 'auto', off: {}, open: {}, step: 1, so: 'z', gt: '', down: 0 };
+    var S = { tin: '10:00', tout: '15:30', from: 'tower', to: 'bus', q: 20, h: 135, rain: 'til', til: '12:00', sel: [], man: [], mode: 'auto', rmode: 'auto', off: {}, open: {}, step: 1, so: 'z', gt: '', down: 0, bb: 10, rm: 35, bp: '', bv: 0 };
     try {
       var o = JSON.parse(localStorage.getItem(EK)), o1 = o ? null : JSON.parse(localStorage.getItem('krwtool.ew.plan.v1'));
       if (o) Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; });
@@ -3969,6 +4003,10 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     S.sel = S.sel.filter(function (i) { return IT[i] && i !== 'lunch' && i !== 'deck'; });
     // 集體活動（大門→纜車→83 塔看風景→下樓）鎖在第一站：不在可排的清單裡，所以勾選、清空、拖拉、換天氣、點分享連結都動不到它。
     // 自由活動最早從 gt（下塔時間）開始，還沒下塔時一律從 83 塔出發。
+    // 舊設定換成 15:30 在下車處上車，只換一次；勾選、玩過、停駛都不動
+    if (!S.bv) { S.bv = 1; S.tout = '15:30'; if (S.to === 'gate') S.to = 'bus'; }
+    if (!okBp(S.bp)) S.bp = '';
+    function okBp(p) { return Array.isArray(p) && p.length === 2 && p[0] > 35.8 && p[0] < 35.9 && p[1] > 128.5 && p[1] < 128.62; }
     if (!S.gt) { S.gt = S.tin = '12:00'; S.tout = '15:30'; S.from = 'tower'; S.down = 0; }
     function T0() { return Math.max(mins(S.tin), mins(S.gt)); }
     function FR() { return S.down ? S.from : 'tower'; }
@@ -3979,11 +4017,16 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function save() { try { localStorage.setItem(EK, JSON.stringify(S)); } catch (e) {} }
     function hm(m) { m = Math.round(m); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
     function gd(a, b) { var p = GPT[a], q = GPT[b]; return geo(p.lat, p.lon, q.lat, q.lon); }
+    var WK = null;
+    function END() { return mins(S.tout) - S.bb; }   // 要提早這麼多分鐘到下車處
     function walk(a, b) {
-      if (a === b) return a === 'gate' ? 0 : 2;
+      if (a === b) return a === 'gate' || a === 'bus' ? 0 : 2;
       return Math.ceil(gd(a, b).d * 1.3 / 60) + (a === 'tower' || b === 'tower' ? 3 : 0);
     }
-    var WK = {}; Object.keys(ZN).forEach(function (a) { WK[a] = {}; Object.keys(ZN).forEach(function (b) { WK[a][b] = walk(a, b); }); });
+    // 下車處：沒記住之前先照正門算
+    function busPt() { GPT.bus = { lat: S.bp ? S.bp[0] : GPT.gate.lat, lon: S.bp ? S.bp[1] : GPT.gate.lon, name: S.bp ? '下車處' : '정문（正門），還沒記住下車處', src: '', tx: S.bp ? '位置是這支手機記住的下車處' : '還沒記住下車處，先指向正門' }; if (WK) Object.keys(ZN).forEach(function (a) { WK[a].bus = walk(a, 'bus'); WK.bus[a] = walk('bus', a); }); }
+    busPt();
+    WK = {}; Object.keys(ZN).forEach(function (a) { WK[a] = {}; Object.keys(ZN).forEach(function (b) { WK[a][b] = walk(a, b); }); });
     function stay(i) { return i.stay || +S.q; }
     function earliest(i) { var o = i.open ? mins(i.open) : 600; return S.rain === 'til' && i.w === 'out' ? Math.max(o, mins(S.til)) : o; }
     function cant(i) { return S.h && i.min && +S.h < i.min ? '身高要 ' + i.min + ' cm 以上' : S.h && i.max && +S.h > i.max ? '超過 ' + i.max + ' cm 不能坐' : ''; }
@@ -3995,11 +4038,11 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     // 照順序走一遍；放不下的跳過並記原因
     function sim(ids) {
-      var t = T0(), end = mins(S.tout), pos = FR(), rows = [], miss = {}, wait = 0, wk = 0;
+      var t = T0(), end = END(), pos = FR(), rows = [], miss = {}, wait = 0, wk = 0;
       ids.forEach(function (id) {
         var i = IT[id], w = WK[pos][i.z], a = t + w, s = Math.max(a, earliest(i)), f = s + stay(i), nx = i.to || i.z;
         if (i.close && s > mins(i.close)) { miss[id] = i.close + ' 就收，來不及'; return; }
-        if (f + WK[nx][S.to] > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，離開前排不下' : '離開前時間不夠'; return; }
+        if (f + WK[nx][S.to] > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，上車前排不下' : S.tout + ' 上車前時間不夠'; return; }
         rows.push({ i: i, p: pos, w: w, a: a, s: s, f: f }); wait += s - a; wk += w; t = f; pos = nx;
       });
       return { rows: rows, miss: miss, wait: wait, walk: wk + (rows.length ? WK[pos][S.to] : 0), end: rows.length ? t + WK[pos][S.to] : t, ok: !Object.keys(miss).length };
@@ -4052,7 +4095,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         ord = S.man.filter(function (x) { return all.indexOf(x) >= 0; }); all.forEach(function (x) { if (ord.indexOf(x) < 0) ord.push(x); });
       } else ord = auto(all);
       var r = sim(ord), kept = r.rows.map(function (x) { return x.i.id; });
-      all.forEach(function (id) { if (kept.indexOf(id) < 0) why[id] = r.miss[id] || sim([id]).miss[id] || '離開前時間不夠'; });
+      all.forEach(function (id) { if (kept.indexOf(id) < 0) why[id] = r.miss[id] || sim([id]).miss[id] || S.tout + ' 上車前時間不夠'; });
       // 下雨的空檔：補 83 塔室內或可能照開的，不拖到原本的項目
       if (S.rain !== 'no' && mode !== 'man') ['r2', 'r13', 'glow', 'rink'].forEach(function (id) {
         if (kept.indexOf(id) >= 0 || want.indexOf(id) >= 0 || done[id] || blocked(IT[id]) || r.wait < 25) return;
@@ -4088,13 +4131,13 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       $('epTilTx').textContent = '先排 83 塔室內和午餐，' + S.til + ' 後才排戶外';
       $('epWx').innerHTML = wxHtml(); getWx();
     }
-    function dirTx(a, b) { if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
+    function dirTx(a, b) { if (b === 'bus' && !S.bp) return a === 'gate' ? '在正門附近找車（還沒記住下車處）' : dirTx(a, 'gate') + '（先照正門算）'; if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
     var WT = { til: '🌦 上午下雨，' , all: '🌧 一直下雨', no: '☀️ 沒下雨' };
     /* ---------- 照勾選畫的路線圖：分區位置照原本的示意圖，放大一點好放編號 ---------- */
     var MZ = { tower: [68, 88, 62, 62, '#dfe6f3', '83타워', '83 塔'], dyn: [202, 104, 64, 60, '#d6e4f5', '다이나믹월드', '動感世界'], adv: [313, 176, 61, 66, '#ead8ea', '어드벤처월드', '冒險世界'], mag: [226, 270, 64, 62, '#fbe3c2', '매직월드', '魔法世界'], fan: [80, 276, 66, 62, '#f6d6d6', '판타지월드', '幻想世界'] };
     var MC = { tower: '#1f4f8f', dyn: '#2b6cb0', mag: '#d97b0f', adv: '#8e4a8a', fan: '#c23b3b' };
     function mapSvg(r) {
-      var by = {}, pts = [], GS = [160, 418], GE = [214, 418], fromG = FR() === 'gate', grp = FR() === 'tower', toG = S.to === 'gate';
+      var by = {}, pts = [], GS = [160, 418], GE = [S.to === 'bus' ? 268 : 214, 418], fromG = FR() === 'gate', grp = FR() === 'tower', toG = S.to !== 'tower';
       function put(z, o) { (by[z] = by[z] || []).push(o); return o; }
       var st = fromG ? { x: GS[0], y: GS[1] } : put(FR(), { t: grp ? '1' : '起', c: '#0f1b33' });
       r.rows.forEach(function (x, k) { pts.push(put(x.i.z, { t: x.i.id === 'lunch' ? '餐' : String(k + 2), c: MC[x.i.z], id: x.i.id, i: x.i })); });
@@ -4136,20 +4179,21 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         '<defs><marker id="epArrR" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c62f2f"/></marker><marker id="epArrB" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2459d6"/></marker></defs>' +
         Object.keys(MZ).map(function (z) { var m = MZ[z]; return '<ellipse cx="' + m[0] + '" cy="' + m[1] + '" rx="' + m[2] + '" ry="' + m[3] + '" fill="' + m[4] + '"' + (used[z] ? '' : ' opacity=".55"') + '/>'; }).join('') + h +
         Object.keys(MZ).map(function (z) { var m = MZ[z], y = m[1] - m[3]; return '<g text-anchor="middle" stroke="#fff" stroke-width="3" stroke-linejoin="round" style="paint-order:stroke"><text x="' + m[0] + '" y="' + (y + 15) + '" font-size="12.5" font-weight="800" fill="#14213d">' + m[5] + '</text><text x="' + m[0] + '" y="' + (y + 29) + '" font-size="12" font-weight="600" fill="#3f4a63">' + m[6] + '</text></g>'; }).join('') +
-        '<g font-weight="800" font-size="14" text-anchor="middle" fill="#fff">' + (fromG || grp ? '<circle cx="' + GS[0] + '" cy="' + GS[1] + '" r="14" fill="#0f1b33"/><text x="' + GS[0] + '" y="' + (GS[1] + 5) + '">S</text>' : '') + (toG ? '<circle cx="' + GE[0] + '" cy="' + GE[1] + '" r="14" fill="#0f1b33"/><text x="' + GE[0] + '" y="' + (GE[1] + 5) + '">終</text>' : '') + '</g>' +
-        '<text x="187" y="447" font-size="12" font-weight="700" text-anchor="middle" fill="#14213d">정문（正門）</text>' +
+        '<g font-weight="800" font-size="14" text-anchor="middle" fill="#fff">' + (fromG || grp ? '<circle cx="' + GS[0] + '" cy="' + GS[1] + '" r="14" fill="#0f1b33"/><text x="' + GS[0] + '" y="' + (GS[1] + 5) + '">S</text>' : '') + (toG ? '<circle cx="' + GE[0] + '" cy="' + GE[1] + '" r="14" fill="#0f1b33"/><text x="' + GE[0] + '" y="' + (GE[1] + 5) + '">' + (S.to === 'bus' ? '車' : '終') + '</text>' : '') + '</g>' +
+        '<g font-size="12" font-weight="700" text-anchor="middle" fill="#14213d"><text x="' + (S.to === 'bus' ? 150 : 187) + '" y="447">정문（正門）</text>' + (S.to === 'bus' ? '<text x="268" y="447" fill="#c62f2f">下車處 ' + S.tout + ' 上車</text>' : '') + '</g>' +
         Object.keys(by).map(function (z) { return by[z].map(pin).join(''); }).join('') +
         '<g transform="translate(346 398)"><circle r="20" fill="#fff" stroke="#14213d" stroke-width="1.5"/><g transform="rotate(265)"><path d="M-6,4L0,-15L6,4z" fill="#c62f2f"/></g><text x="-6" y="15" font-size="11" font-weight="800" fill="#c62f2f">北</text></g></svg>' +
         '<div class="ep-lg">' + (grp ? '<button type="button" class="z-tower" data-inf="deck"><b>1</b><span>단체 활동<small>集體上塔看風景</small></span></button>' : '') + pts.map(function (p) { return '<button type="button" class="z-' + p.i.z + '" ' + (p.id === 'lunch' ? 'data-itk="' + LUNCH + '"' : 'data-inf="' + p.id + '"') + '><b>' + p.t + '</b><span>' + esc(p.i.ko) + '<small>' + esc(p.id === 'lunch' ? '午餐' : p.i.zh.split('，')[0]) + '</small></span></button>'; }).join('') + '</div>' +
         '<div class="ew-src">紅箭頭是走路順序，點編號看介紹和指南針。' + (grp ? '藍虛線是集體搭的纜車，' + (cab ? '自己再搭的也用藍虛線。' : '從 ① 下塔後才開始自由活動。') : cab ? '藍虛線是空中纜車，有開才搭。' : '') + '這是示意圖，比例不準。</div>';
     }
     function drawRoute() {
-      var r = last = calc(), n = r.rows.length, bad = mins(S.tout) <= T0();
+      var r = last = calc(), n = r.rows.length, bad = END() <= T0();
       $('epT3').textContent = (r.pick ? '你勾的 ' + S.sel.length + ' 項' : '推薦路線') + '・' + (S.rain === 'til' ? WT.til + S.til + ' 後放晴' : WT[S.rain]);
       var ms = r.pick ? [['auto', '🧭 順路排'], ['wish', '⭐ 照勾的順序'], ['man', '✋ 自己拉']] : [['auto', '🧭 順路']].concat(ITEMS.some(function (i) { return met(i, 'l'); }) ? [['l', '❤️ IG 讚最多']] : [], [['v', '👁 影片最多人看']]);
       $('epMode').innerHTML = ms.map(function (m) { return '<button type="button" data-v="' + m[0] + '"' + (m[0] === r.mode ? ' class="on"' : '') + '>' + m[1] + '</button>'; }).join('');
-      $('epSum').innerHTML = bad ? '集合時間要晚於下塔時間，請回②改。' : !n ? '目前沒有排得進去的項目。' :
-        '集體活動後，' + hm(T0()) + ' 開始自由活動，約 ' + hm(r.end) + ' 回到' + esc(ZN[S.to]) + '<small>自由活動共 ' + n + ' 站，走路約 ' + r.walk + ' 分' + (r.wait > 0 ? '，等開放或等雨停約 ' + r.wait + ' 分' : '') + '</small>';
+      var late = Object.keys(r.why).filter(function (k) { return /上車前|來不及/.test(r.why[k]); }).map(function (k) { return IT[k].ko + '（' + IT[k].zh.split('，')[0] + '）'; });
+      $('epSum').innerHTML = bad ? '上車時間太近了，請在上面「改時間、設提醒」改。' : !n ? '目前沒有排得進去的項目。' :
+        '集體活動後，' + hm(T0()) + ' 開始自由活動，約 ' + hm(r.end) + ' 回到' + esc(ZN[S.to]) + '<small><b>' + S.tout + ' 上車，會早到約 ' + (mins(S.tout) - r.end) + ' 分。</b>' + (S.to === 'bus' && !S.bp ? '還沒記住下車處，先照正門算。' : '') + '</small>' + (late.length ? '<small><b>上車前排不下 ' + late.length + ' 項：</b>' + esc(late.join('、')) + '</small>' : '') + '<small>自由活動共 ' + n + ' 站，走路約 ' + r.walk + ' 分' + (r.wait > 0 ? '，等開放或等雨停約 ' + r.wait + ' 分' : '') + '</small>';
       var tdy = OFFI.day === today(), on = OFFI.ids.map(function (x) { return IT[x] ? IT[x].ko + '（' + IT[x].zh + '）' : x; }).join('、');
       $('epOffNote').innerHTML = (tdy ? '<b>官網停駛名單（' + esc(OFFI.at) + ' 查）：</b>' + (on ? esc(on) : '還沒公布') + '。名單會變，以現場為準。' : '<b>今天的停駛名單還沒查。</b>') + ' <a href="https://eworld.kr/home/service/operation" target="_blank" rel="noopener">看官網名單</a>';
       $('epLock').innerHTML = '<div class="k">🔒 1. 集體活動（固定第一站，不能移動或取消）</div><div class="r">정문（正門）→ 스카이웨이（纜車）→ 83타워（83 塔）→ 下樓</div><small>大家一起搭纜車到 83 塔 2 樓，換高速電梯上高樓層，看風景約 15 分，再一起下樓。</small><small><b>' + (S.down ? '✓ ' + S.gt + ' 已下塔，接著是自由活動。' : '先估 ' + S.gt + ' 下塔。實際下塔時按下面的按鈕，後面的時間會跟著改。') + '</b></small>' + (S.down ? '' : '<button class="btn" type="button" data-down="1" style="margin-top:8px">🔽 我們下塔了，從現在開始排</button>');
@@ -4166,7 +4210,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
           (L ? '<div class="al">也可以：<button type="button" data-itk="스타셰프 키친（83타워 3F）">스타셰프 키친 3F</button><button type="button" data-itk="리미니가든">리미니가든 4F</button></div>' : '') + '</div>';
       }).join('') + (n && !bad ? '<div class="ep-row"><span class="no" style="background:var(--navy)">終</span><span class="tm">' + hm(r.end) + '</span><div class="nm">回到 ' + esc(ZN[S.to]) + '</div><small>🚶 ' + dirTx(r.rows[n - 1].i.to || r.rows[n - 1].i.z, S.to) + '</small><div class="bt"><button type="button" class="go" data-go="gate" data-gps="1">🧭 帶路</button></div>' + (guide === 'gate' ? '<div class="ep-guide">' + gpsRow(S.to) + '</div>' : '') + '</div>' : '');
       // 提早結束：列出還來得及的，點了就加進去
-      var sp = mins(S.tout) - r.end, ad = bad || !n || sp < 25 ? [] : cands(r.rows[n - 1].i, r.ord, null).filter(function (c) { return bestInsert(r.ord, c.id); }).slice(0, 4);
+      var sp = END() - r.end, ad = bad || !n || sp < 25 ? [] : cands(r.rows[n - 1].i, r.ord, null).filter(function (c) { return bestInsert(r.ord, c.id); }).slice(0, 4);
       $('epAdd').innerHTML = ad.length ? '<div class="ep-off"><b>還有約 ' + Math.round(sp / 5) * 5 + ' 分，可以再加：</b><div class="fr-lk">' + ad.map(function (c) { return '<button type="button" data-add="' + c.id + '">＋ ' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）</button>'; }).join('') + '</div></div>' : '';
       var ks = Object.keys(r.why), dn = Object.keys(done).filter(function (x) { return IT[x]; }), more2 = Object.keys(S.off).filter(function (k) { return IT[k] && ks.indexOf(k) < 0; });
       $('epLeft').innerHTML = (ks.length || more2.length ? '<h3>沒排進去的</h3>' + ks.concat(more2).map(function (k) { return '<div class="ep-out"><div>' + esc(IT[k].ko) + '（' + esc(IT[k].zh) + '）<small>' + esc(r.why[k] || '你標了停駛') + '</small></div>' + (S.off[k] || offi(k) ? '<button type="button" data-back="' + k + '">現場有開</button>' : '') + '</div>'; }).join('') : '') +
@@ -4177,16 +4221,17 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       Array.prototype.forEach.call($('epTabs').children, function (b) { b.classList.toggle('on', +b.getAttribute('data-v') === +S.step); });
       [1, 2, 3].forEach(function (k) { $('epP' + k).classList.toggle('hidden', k !== +S.step); });
       if (+S.step === 1) drawPick(); else if (+S.step === 2) drawWx(); else drawRoute();
+      drawBus();
     }
     window.krwEpDraw = draw;
     function up() { save(); draw(); }
     function go(k) { S.step = k; guide = ''; up(); $('ew-plan').scrollIntoView({ block: 'start' }); }
     function saveDone() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} render(); }
-    ['epFrom', 'epTo'].forEach(function (id) { $(id).innerHTML = Object.keys(ZN).filter(function (z) { return id === 'epFrom' || z === 'gate' || z === 'tower'; }).map(function (z) { return '<option value="' + z + '">' + ZN[z] + '</option>'; }).join(''); });
-    var F = { epIn: 'tin', epOut: 'tout', epFrom: 'from', epTo: 'to', epQ: 'q', epH: 'h', epTil: 'til' };
+    ['epFrom', 'epTo'].forEach(function (id) { $(id).innerHTML = Object.keys(ZN).filter(function (z) { return id === 'epFrom' ? z !== 'bus' : z === 'bus' || z === 'gate' || z === 'tower'; }).map(function (z) { return '<option value="' + z + '">' + ZN[z] + '</option>'; }).join(''); });
+    var F = { epIn: 'tin', epOut: 'tout', epFrom: 'from', epTo: 'to', epQ: 'q', epH: 'h', epTil: 'til', epBusT: 'tout', epRm: 'rm', epBb: 'bb' };
     function fillF() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); $('epIn').value = hm(T0()); $('epFrom').value = FR(); $('epFrom').disabled = !S.down; }
     fillF();
-    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; if (k === 'epIn') S.gt = S.tin; up(); }); });
+    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; if (k === 'epIn') S.gt = S.tin; fillF(); up(); drawBusSet(); }); });
     sec.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) { e.preventDefault(); e.stopPropagation(); go(+b.getAttribute('data-step')); var to = b.getAttribute('data-to'); if (to) $(to).scrollIntoView({ block: 'start' }); } }, true);
     $('epTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-v')); });
     $('epN1').addEventListener('click', function () { go(2); });
@@ -4335,7 +4380,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (f) { openSheet(f.getAttribute('data-inf')); return; }
       if (e.target.closest('#epNearB')) { nOn = true; gActivate(); near(); return; }
       if (e.target.closest('[data-here]') && G.pos) {
-        var z = Object.keys(ZN).map(function (k) { return [geo(G.pos.lat, G.pos.lon, GPT[k].lat, GPT[k].lon).d, k]; }).sort(function (a, c) { return a[0] - c[0]; })[0][1], n = seoulNow();
+        var z = Object.keys(ZN).filter(function (k) { return k !== 'bus'; }).map(function (k) { return [geo(G.pos.lat, G.pos.lon, GPT[k].lat, GPT[k].lon).d, k]; }).sort(function (a, c) { return a[0] - c[0]; })[0][1], n = seoulNow();
         S.from = z; if (mins(n) < mins(S.tout)) S.tin = mins(n) < 600 ? '10:00' : n; fillF(); go(3);
       }
     });
@@ -4376,7 +4421,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     try { var oj = JSON.parse(localStorage.getItem(EK + '.off')); if (oj && oj.ids && oj.day >= OFFI.day) { OFFI = oj; if (oj.kma) KMA = oj.kma; } } catch (e) {}
     /* ---------- 分享路線：路線、暱稱、建立時間、序號全部放在網址 # 後面，不經過伺服器；紀錄只存在這支手機 ---------- */
     var SK = 'krwtool.ew.share.v1', SH = { nick: '', cur: '', hist: [], back: [] }, shMsg = '';
-    var MD = ['auto', 'wish', 'man'], RM = ['auto', 'l', 'v'], RN = ['til', 'all', 'no'], QS = [10, 15, 20, 30, 45], ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+    var MD = ['auto', 'wish', 'man'], RM = ['auto', 'l', 'v'], RN = ['til', 'all', 'no'], QS = [10, 15, 20, 30, 45], BBS = [0, 5, 10, 15, 20], RMS = [15, 20, 25, 30, 35, 45, 60], ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
     function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
     function shLoad() { try { var o = JSON.parse(localStorage.getItem(SK)); if (o && typeof o === 'object') { SH.nick = nickOf(o.nick); SH.cur = String(o.cur || ''); SH.hist = Array.isArray(o.hist) ? o.hist : []; SH.back = Array.isArray(o.back) ? o.back : []; } } catch (e) {} }
     function shSave() { try { localStorage.setItem(SK, JSON.stringify(SH)); } catch (e) {} }
@@ -4390,22 +4435,26 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     // 目前這條路線的內容；同樣的內容一定得到同樣的字，拿來比有沒有改過
     function pack() {
       var p = S.sel.length, m = p && MD.indexOf(S.mode) > 0 ? MD.indexOf(S.mode) : 0;
-      return JSON.stringify([S.sel.join(''), m === 2 ? S.man.filter(function (k) { return has(IT, k); }).join('') : '', m, p ? 0 : Math.max(0, RM.indexOf(S.rmode)), Math.max(0, RN.indexOf(S.rain)), S.til, S.tin, S.tout, S.from, S.to, +S.q, S.h === '' ? '' : +S.h, kOf(S.off), kOf(S.open), kOf(done)]);
+      return JSON.stringify([S.sel.join(''), m === 2 ? S.man.filter(function (k) { return has(IT, k); }).join('') : '', m, p ? 0 : Math.max(0, RM.indexOf(S.rmode)), Math.max(0, RN.indexOf(S.rain)), S.til, S.tin, S.tout, S.from, S.to, +S.q, S.h === '' ? '' : +S.h, kOf(S.off), kOf(S.open), kOf(done), S.gt, S.down ? 1 : 0, +S.bb, +S.rm, S.bp || 0]);
     }
     function unpack(st) {
       var a; try { a = JSON.parse(st); } catch (e) { return null; }
       function tm(t) { return typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
-      if (!Array.isArray(a) || a.length !== 15 || !MD[a[2]] || !RM[a[3]] || !RN[a[4]] || !tm(a[5]) || !tm(a[6]) || !tm(a[7]) || !has(ZN, a[8]) || !(a[9] === 'gate' || a[9] === 'tower') || QS.indexOf(a[10]) < 0 || !(a[11] === '' || (typeof a[11] === 'number' && a[11] > 0 && a[11] < 260))) return null;
-      return { sel: idsOf(a[0]).filter(function (k) { return k !== 'lunch'; }), man: idsOf(a[1]), mode: MD[a[2]], rmode: RM[a[3]], rain: RN[a[4]], til: a[5], tin: a[6], tout: a[7], from: a[8], to: a[9], q: a[10], h: a[11], off: mapOf(a[12]), open: mapOf(a[13]), done: mapOf(a[14]) };
+      if (!Array.isArray(a) || (a.length !== 15 && a.length !== 20) || !MD[a[2]] || !RM[a[3]] || !RN[a[4]] || !tm(a[5]) || !tm(a[6]) || !tm(a[7]) || !has(ZN, a[8]) || a[8] === 'bus' || ['bus', 'gate', 'tower'].indexOf(a[9]) < 0 || QS.indexOf(a[10]) < 0 || !(a[11] === '' || (typeof a[11] === 'number' && a[11] > 0 && a[11] < 260))) return null;
+      var n5 = a.length === 20; if (n5 && (!tm(a[15]) || BBS.indexOf(a[17]) < 0 || RMS.indexOf(a[18]) < 0 || (a[19] && !okBp(a[19])))) return null;
+      var o = { sel: idsOf(a[0]).filter(function (k) { return k !== 'lunch'; }), man: idsOf(a[1]), mode: MD[a[2]], rmode: RM[a[3]], rain: RN[a[4]], til: a[5], tin: a[6], tout: a[7], from: a[8], to: a[9], q: a[10], h: a[11], off: mapOf(a[12]), open: mapOf(a[13]), done: mapOf(a[14]) };
+      if (n5) { o.gt = a[15]; o.down = a[16] ? 1 : 0; o.bb = a[17]; o.rm = a[18]; if (a[19]) o.bp = a[19]; } else o.old = 1;
+      return o;
     }
     function applySt(st) {
       var o = unpack(st); if (!o) return false;
-      if (mins(o.tin) < mins(S.gt)) { o.tin = S.gt; o.tout = S.tout; }
-      if (o.from === 'gate') o.from = 'tower';
+      // 舊連結沒有上車時間：照這支手機現在設的上車時間和下車處
+      if (o.old) { o.tout = S.tout; if (o.to === 'gate') o.to = 'bus'; if (mins(o.tin) < mins(S.gt)) o.tin = S.gt; if (o.from === 'gate') o.from = 'tower'; }
+      delete o.old;
       o.sel = o.sel.filter(function (k) { return k !== 'deck'; });
       Object.keys(o).forEach(function (k) { if (k !== 'done') S[k] = o[k]; });
       Object.keys(done).forEach(function (k) { if (has(IT, k)) delete done[k]; }); Object.keys(o.done).forEach(function (k) { done[k] = 1; });
-      guide = ''; fillF(); save(); saveDone(); return true;
+      guide = ''; busPt(); fillF(); save(); saveDone(); drawBusSet(); return true;
     }
     function sum(t) { var h = 2166136261; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return ('000000' + ((h >>> 0) % 2176782336).toString(36)).slice(-6); }
     function linkOf(e) {
@@ -4429,7 +4478,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (!h) { e.at = Math.floor(Date.now() / 1000); SH.hist.unshift(e); SH.hist = SH.hist.slice(0, 80); h = e; }
       // 自己勾的先留一份，按一下就換回來
       if (st !== h.st && !(c && c.st === st)) { SH.back.push({ st: st, cur: SH.cur }); SH.back = SH.back.slice(-5); }
-      SH.cur = h.id; shSave(); applySt(h.st); shMsg = '';
+      SH.cur = h.id; applySt(h.st); h.st = pack(); shSave(); shMsg = '';
     }
     function make() {
       shLoad(); var st = pack(), c = find(SH.cur), nk = nickOf($('epNick').value);
@@ -4488,7 +4537,77 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     window.addEventListener('storage', function (e) {
       if (e.key === SK) shLoad(); else if (e.key === EK && e.newValue) { try { var o = JSON.parse(e.newValue), k0 = S.step; Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; }); S.step = k0; fillF(); } catch (x) {} } else if (e.key === KEY) { try { var d = JSON.parse(e.newValue) || {}; Object.keys(done).forEach(function (k) { delete done[k]; }); Object.keys(d).forEach(function (k) { done[k] = d[k]; }); render(); } catch (x) {} } else return; draw();
     });
-    draw(); takeLink(); setTimeout(getOff, 1200);
+    /* ---------- 上車提醒：倒數、該往回走、下車處位置。時間和位置只存在這支手機（分享連結時才帶上） ---------- */
+    function busWalk() {   // 走回下車處要幾分：有定位就照現在的位置，沒有就照最遠的一區算，寧可早到
+      if (G.pos && geo(G.pos.lat, G.pos.lon, GPT.gate.lat, GPT.gate.lon).d < 2500) return { m: Math.ceil(geo(G.pos.lat, G.pos.lon, GPT.bus.lat, GPT.bus.lon).d * 1.3 / 50), me: 1 };
+      return { m: Math.max.apply(null, ['mag', 'fan', 'dyn', 'adv', 'tower'].map(function (z) { return WK[z].bus; })) };
+    }
+    function dur(m) { return m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + m % 60 + ' 分' : '') : m + ' 分'; }
+    var bShown = '', bPick = null, bAu = null, bMsg = '';
+    function remAt() { return mins(S.tout) - S.rm; }
+    function drawBus() {
+      var n = mins(seoulNow()), out = mins(S.tout), w = busWalk(), go = out - S.bb - w.m, at = remAt(), red = n >= Math.min(at, go) && n < out, L = out - n;
+      $('epBusTop').className = 'ep-bus' + (red ? ' red' : '');
+      $('epBusTop').innerHTML = '<div class="t">🚌 <b>' + S.tout + '</b> 在下車處上車</div>' +
+        (n >= out + 90 || n < 360 ? '<div class="b">韓國現在 ' + seoulNow() + '</div>' : n >= out ? '<div class="b">上車時間到了</div>' : red ? '<div class="b">現在該往回走！還有 ' + dur(L) + '</div>' : '<div class="b">還有 ' + dur(L) + '</div>') +
+        '<small>' + hm(at) + ' 提醒往回走。' + (w.me ? '從你現在的位置走回去約 ' + w.m + ' 分' : '從最遠的一區走回去約 ' + w.m + ' 分') + '，最晚 ' + hm(go) + ' 要動身。' + (S.bp ? '' : '還沒記住下車處，先照정문（正門）算。') + '</small>' +
+        '<div class="bt"><button type="button" data-bus="go" data-gps="1">🧭 帶我回下車處</button><button type="button" data-bus="set">⚙️ 改時間、設提醒</button></div>' + (guide === 'bus' ? '<div class="ep-guide">' + gpsRow('bus') + '</div>' : '');
+      if (red && bShown !== S.tout + at && n >= at) { bShown = S.tout + at; beep(); }
+      gTick();
+    }
+    function beep() {
+      if (!bAu) return; try { for (var k = 0; k < 6; k++) { var o = bAu.createOscillator(), g = bAu.createGain(), t = bAu.currentTime + k * 0.5; o.frequency.value = 880; g.gain.value = 0.3; o.connect(g); g.connect(bAu.destination); o.start(t); o.stop(t + 0.3); } } catch (e) {}
+    }
+    function drawBusSet() {
+      $('epBusA').textContent = '⏰ ' + hm(remAt());
+      $('epBusP').innerHTML = S.bp ? '✓ 已記住下車處，帶路會指回那裡。<button type="button" class="ep-use" data-bus="clr">清掉</button>' : '還沒記住下車處，現在先照정문（正門）算，可能差幾分鐘。';
+      if (bMsg) $('epBusP').innerHTML += '<div class="ep-off">' + esc(bMsg) + '</div>';
+    }
+    function setBp(a) {
+      S.bp = a ? [Math.round(a[0] * 1e5) / 1e5, Math.round(a[1] * 1e5) / 1e5] : ''; busPt(); up(); drawBus(); drawBusSet();
+    }
+    function nearPark(la, lo) { return geo(la, lo, 35.8525, 128.5645).d < 3000; }
+    function here() {
+      if (!navigator.geolocation) { bMsg = '這支手機不能定位，改用下面的地圖點。'; drawBusSet(); return; }
+      var best = null, id, end; bMsg = '定位中，先站著不要走，約 10 秒…'; drawBusSet();
+      function fin(er) {
+        if (end) return; end = 1; navigator.geolocation.clearWatch(id); clearTimeout(tm);
+        if (!best) bMsg = er && er.code === 1 ? '手機沒有允許「位置」。請到 設定 › 隱私權 › 定位服務 › Safari 網站 打開，或改用地圖點。' : '抓不到位置，到空曠的地方再按一次，或改用地圖點。';
+        else if (!nearPark(best.latitude, best.longitude)) bMsg = '你現在離園區太遠，沒有記。到下車處再按。';
+        else { bMsg = '記住了，誤差約 ' + Math.round(best.accuracy) + ' 公尺。' + (best.accuracy > 40 ? '誤差偏大，可以再按一次。' : ''); setBp([best.latitude, best.longitude]); return; }
+        drawBusSet();
+      }
+      var tm = setTimeout(fin, 12000);
+      id = navigator.geolocation.watchPosition(function (p) { if (!best || p.coords.accuracy < best.accuracy) best = p.coords; if (best.accuracy <= 12) fin(); }, fin, { enableHighAccuracy: true, maximumAge: 0, timeout: 11000 });
+    }
+    function pickMap() {
+      var b = $('epBusM'); if (bPick) { bPick.remove(); bPick = null; b.innerHTML = ''; return; }
+      if (typeof L === 'undefined') { bMsg = '地圖要有網路才打得開。'; drawBusSet(); return; }
+      b.innerHTML = '<div class="muted">在地圖上點下車的位置，點錯再點一次就好。</div><div id="epBusL" class="ep-rad"></div>';
+      var c = S.bp || [GPT.gate.lat, GPT.gate.lon], mk = null; bPick = L.map('epBusL', { maxZoom: 19 }).setView(c, 17);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(bPick);
+      L.circleMarker([GPT.gate.lat, GPT.gate.lon], { radius: 7, color: '#0f1b33', weight: 3, fillColor: '#fff', fillOpacity: 1 }).addTo(bPick).bindTooltip('정문（正門）', { permanent: true, direction: 'top', offset: [0, -6] });
+      function put(p) { if (mk) mk.setLatLng(p); else mk = L.circleMarker(p, { radius: 9, color: '#c62f2f', weight: 4, fillColor: '#fff', fillOpacity: 1 }).addTo(bPick); }
+      if (S.bp) put(S.bp);
+      bPick.on('click', function (e) { if (!nearPark(e.latlng.lat, e.latlng.lng)) return; put(e.latlng); bMsg = '記住了，下車處是地圖上的紅圈。'; setBp([e.latlng.lat, e.latlng.lng]); });
+    }
+    function openBusSet() { var d = $('epBusSet'); d.open = true; drawBusSet(); d.scrollIntoView({ block: 'start' }); }
+    window.krwBusSet = openBusSet;
+    $('epBusTop').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bus]'); if (!b) return;
+      if (b.getAttribute('data-bus') === 'set') openBusSet(); else { guide = guide === 'bus' ? '' : 'bus'; drawBus(); }
+    });
+    $('epBusSet').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-bus]'); if (!b) return; var k = b.getAttribute('data-bus');
+      if (k === 'here') here(); else if (k === 'map') pickMap(); else if (k === 'clr') { bMsg = ''; setBp(null); }
+      else if (k === 'ics') window.krwIcs({ id: 'bus', from: remAt(), to: mins(S.tout), name: '🚌 往回走，' + S.tout + ' 上車', where: 'E-World 下車處', al: [[0, '現在往回走，' + S.tout + ' 上車'], [10, '再 10 分鐘要往回走'], [-Math.max(5, S.rm - 15), '再 15 分鐘上車']] });
+      else if (k === 'alarm') window.krwAlarm(hm(remAt()), S.tout + ' 上車，現在往回走');
+    });
+    // 網頁開著時才會響，所以先借使用者的任何一次點按把聲音打開
+    document.addEventListener('click', function () { if (bAu) return; var C = window.AudioContext || window.webkitAudioContext; if (C) try { bAu = new C(); if (bAu.resume) bAu.resume(); } catch (e) {} });
+    setInterval(function () { if (!document.hidden && guide !== 'bus') drawBus(); else if (!document.hidden && mins(seoulNow()) >= remAt() && bShown !== S.tout + remAt()) drawBus(); }, 15000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) drawBus(); });
+    drawBusSet(); draw(); takeLink(); setTimeout(getOff, 1200);
     document.querySelector('#tabs [data-tab=ew]').addEventListener('click', function () { setTimeout(function () { sec.scrollIntoView({ block: 'start' }); getOff(); }, 60); });
     document.addEventListener('visibilitychange', function () { if (!document.hidden) getOff(); });
   })();
