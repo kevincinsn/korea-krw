@@ -359,7 +359,8 @@ body.ew-lock{position:fixed;left:0;right:0;overflow:hidden}
 .ep-bus .bt button{flex:1;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:48px;font-size:15px;font-weight:700;color:var(--ink);padding:4px 6px}
 .ep-bus.red{background:#c62f2f;color:#fff}.ep-bus.red .b,.ep-bus.red small{color:#fff}
 .ew-mapgo{border:2px solid #c62f2f;border-radius:14px;padding:10px 12px;margin:8px 0;background:#fff;color:var(--ink)}
-.ew-mapgo b{display:block;font-size:22px;line-height:1.3}
+.ew-mapgo b{display:block;font-size:26px;line-height:1.3}
+.ew-mapgo img{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin:0 0 8px}
 .ew-mapgo span{display:block;font-size:16px}
 .ew-mapgo .btn{display:block;text-align:center;text-decoration:none;margin:8px 0 0}
 .ew-mapgo small,.ep-bus.red .ew-mapgo small{display:block;font-size:14px;line-height:1.5;color:var(--sub);margin-top:8px}
@@ -2720,10 +2721,10 @@ function shMapDraw() {
   shMp.fitBounds(bd, { paddingTopLeft: [46, 34], paddingBottomRight: [40, 44], maxZoom: 17.5, animate: false });
 }
 // E-World 設施視窗也用同一種小地圖：正門＋那一區的圓圈
-window.krwZoneMap = function (box, z) {
+window.krwZoneMap = function (box, z, pt, nm) {
   if (typeof L === 'undefined') { box.style.height = 'auto'; box.innerHTML = '<div class="note" style="padding:12px">地圖要有網路才看得到，照下面的方向走也可以。</div>'; return null; }
   var keep = [shMp, shPts], g = FRZ.gate, m;
-  box.id = 'shMap'; shPts = [{ lat: g[0], lon: g[1], l: '門', c: '#8a5a00', t: '正門' }].concat((z === 'none' ? ['tower'] : [z]).map(function (k) { var c = FRZ[k]; return { lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }; }));
+  box.id = 'shMap'; shPts = [{ lat: g[0], lon: g[1], l: '門', c: '#8a5a00', t: '正門' }].concat(pt ? [{ lat: pt[0], lon: pt[1], l: '到', c: '#c62f2f', t: nm, on: 1 }] : (z === 'none' ? ['tower'] : [z]).map(function (k) { var c = FRZ[k]; return { lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }; }));
   shMapDraw(); m = shMp; box.id = ''; shMp = keep[0]; shPts = keep[1];
   return m;
 };
@@ -2733,7 +2734,6 @@ function shLoc(s) {                                // 店家的小地圖；shTgt
   if (s.lat) { pts.push({ lat: s.lat, lon: s.lon, l: k[0], c: k[2], t: nm, on: 1 }); shTgt = { lat: s.lat, lon: s.lon }; if (s.k !== 'spot' && !s.exact) cap = '位置用門牌推算，可能差 30 公尺。'; }
   else if (s.z) {
     s.z.forEach(function (z) { var c = FRZ[z]; pts.push({ lat: c[0], lon: c[1], r: c[3], t: c[2].replace(/.*（|）/g, '') }); });
-    if (s.z.length === 1) shTgt = { lat: FRZ[s.z[0]][0], lon: FRZ[s.z[0]][1], zone: FRZ[s.z[0]][2] };
     cap = s.unloc ? '<b style="color:var(--bad)">固定位置沒有查到。</b>紅圈是園內有賣冰沙的區域，先到這幾區問。' : '紅圈是大概位置（' + s.z.map(function (z) { return esc(FRZ[z][2]); }).join('、') + '），到了看招牌。';
   }
   else if (s.ap) { pts.push({ lat: s.ap[0], lon: s.ap[1], r: s.ap[2] }); cap = '<b style="color:var(--bad)">確切位置沒有查到。</b>' + esc(s.ap[3]) + '，先用下面的「找店名」看最新位置。'; }
@@ -3691,8 +3691,8 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         ((mk.h || r.h) ? '<div class="ew-sh-rows">📏 ' + esc(mk.h || r.h) + '</div>' : '');
     }).join('');
     var times = (r.tags || []).map(function (t) { return esc(t[1]); }).join('・');
-    h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號') + '。</div>';
-    h += '<div class="ew-sh-leg"><div class="ew-sh-legh">🧭 從你現在的位置走過去</div>' + gpsRow(id) + '</div>';
+    h += '<div class="sh-map" data-zmap="' + r.m[0].z + '"></div><div class="sh-cap">' + (GPX[id] ? '紅色「到」就是它，可能差 10 公尺左右' : '紅圈是' + (r.m[0].z === 'none' ? '83 塔那一端的車站，另一端在正門' : '這一區的大概位置，到了看招牌和編號')) + '。</div>';
+    h += '<div class="ew-sh-leg"><div class="ew-sh-legh">🧭 從你現在的位置走過去</div>' + gpsRow(id, 1) + '</div>';
     h += '<div class="ew-sh-rows">' + (r.rank ? (r.opt ? '➕ 有空再加' : '🏆 推薦第 ' + r.rank + ' 名') + '<br>' : '') + (times ? '🕒 ' + times + '<br>' : '') + esc(r.why || '') + '</div>';
     if (window.krwEpBtns) h += window.krwEpBtns(id);
     if (rec(r)) h += '<div class="ew-sh-rows" style="font-weight:400">' + rec(r).rec + '</div>';
@@ -3702,7 +3702,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     sheetIn.innerHTML = h.replace(/ loading="lazy"/g, ''); lastFocus = document.activeElement;
     lockBg(); sheet.classList.remove('hidden'); sheetIn.scrollTop = 0;
     if (zMap) { zMap.remove(); zMap = null; }
-    var zb = sheetIn.querySelector('[data-zmap]'); if (zb && window.krwZoneMap) zMap = window.krwZoneMap(zb, zb.getAttribute('data-zmap'));
+    var zb = sheetIn.querySelector('[data-zmap]'); if (zb && window.krwZoneMap) zMap = window.krwZoneMap(zb, zb.getAttribute('data-zmap'), GPX[id], r.m[0].ko);
     var b = sheetIn.querySelector('.ew-sh-close'); if (b) b.focus({ preventScroll: true });
   }
   // iPhone Safari 只設 overflow:hidden 鎖不住背景，改成把 body 固定在原位，關閉時捲回原處
@@ -3774,25 +3774,35 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       '<circle cx="48" cy="50" r="4" fill="#14213d"/><path class="ew-lfwd" d="M43,4L48,-3L53,4z" fill="#14213d" transform="translate(0 5)" style="display:none"/></svg>';
   }
   function gpsLive(L) { return !GPS_ON || L.cable || !LEGT[L.k] ? '' : mapRow(L.k); }
-  // 有 Google 標記的項目指到那一點，其他指到那一區的中心
-  var GPX = { r1: [35.84992, 128.56596], r3: [35.85129, 128.56608], r5: [35.85044, 128.56646], r18: [35.84998, 128.56743], r14: [35.85275, 128.56466], r9: [35.85269, 128.56381], zoo: [35.84938, 128.56653] };
+  // 每項設施自己的位置：Google 地圖的標記，或衛星圖上標了名稱的那棟（12/25 逐項核對）。沒列的只知道在哪一區
+  var GPX = { r1: [35.84992, 128.56596], r2: [35.85215, 128.56493], r3: [35.85129, 128.56608], r4: [35.85279, 128.56548], r5: [35.85044, 128.56646], r7: [35.85197, 128.56475], r9: [35.85269, 128.56381], r10: [35.85246, 128.56528], r11: [35.8523, 128.56381], r14: [35.85275, 128.56466], r15: [35.85235, 128.56424], r17: [35.85115, 128.56547], r18: [35.84998, 128.56743], x1: [35.85095, 128.5666], x2: [35.85209, 128.56366], x6: [35.85169, 128.56514], x7: [35.85254, 128.56564], zoo: [35.84938, 128.56653] };
   var RZ = { '1': 'mag', '2': 'tower', '3': 'dyn', '4': 'adv', '5': 'fan', 'C': 'tower' };
+  var RZN = { mag: '매직월드（魔法世界）', tower: '83타워（83 塔）', dyn: '다이나믹월드（動感世界）', adv: '어드벤처월드（冒險世界）', fan: '판타지월드（幻想世界）' };
   function ptOf(k) {
     if (LEGT[k]) return GPT[LEGT[k]]; if (GPT[k]) return GPT[k];
     var r = BY[k]; if (!r) return null; var g = GPX[k], z = GPT[RZ[r.leg]];
+    if (r.leg === '2') return { lat: z.lat, lon: z.lon, name: '83타워（83 塔）', hit: 1 };
     return g ? { lat: g[0], lon: g[1], name: r.m[0].ko + '（' + r.zh + '）', hit: 1 } : { lat: z.lat, lon: z.lon, name: z.name, est: 1 };
   }
-  // 方向箭頭先停用：園區設施大多只查到「哪一區」，指錯比不指更糟。改成開地圖看自己的藍點和目標
-  function mapRow(k) {
+  // 照片＋大字韓文名＋地圖按鈕
+  function mapRow(k, noPh) {
     var p = ptOf(k); if (!p) return '';
-    var r = LEGT[k] || GPT[k] ? null : BY[k], ko = r ? r.m[0].ko : '', by = r && p.est, zn = r && { '1': '매직월드（魔法世界）', '2': '83타워（83 塔）', '3': '다이나믹월드（動感世界）', '4': '어드벤처월드（冒險世界）', '5': '판타지월드（幻想世界）' }[r.leg];
-    return '<div class="ew-mapgo"><b>' + (ko ? '招牌找：' + esc(ko) : esc(p.name)) + '</b>' + (r ? '<span>' + esc(r.zh) + (by ? '，在 ' + esc(zn) : '') + '</span>' : '') +
+    var r = LEGT[k] || GPT[k] ? null : BY[k], ko = r ? r.m[0].ko : '', by = r && p.est, ph = r && !noPh && r.m[0].ph;
+    return '<div class="ew-mapgo">' + (ph ? '<img src="' + PHB + ph + '" alt="' + esc(ko) + ' 官網照片" referrerpolicy="no-referrer" onerror="this.remove()">' : '') +
+      '<b lang="ko">' + (ko ? esc(ko) : esc(p.name)) + '</b>' + (r ? '<span>' + esc(r.zh) + (by ? '，在 ' + esc(RZN[RZ[r.leg]]) : '') + '</span>' : '') +
+      (by ? '<small>這項只查到在哪一區，所以不指方向。' + (ph ? '找長得像照片的，' : '') + '或把上面的韓文給工作人員看。</small>' : k === 'bus' ? '<small>' + esc(p.tx) + '。</small>' : '') +
       '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(by ? '이월드 ' + ko : p.lat + ',' + p.lon) + '">📍 用 Google 地圖看位置</a>' +
       (by ? '<a class="btn ghost" target="_blank" rel="noopener" href="https://map.naver.com/p/search/' + encodeURIComponent('이월드 ' + ko) + '">NAVER 地圖</a>' :
         '<a class="btn ghost" href="nmap://route/walk?dlat=' + p.lat + '&dlng=' + p.lon + '&dname=' + encodeURIComponent(ko || p.name.split('（')[0]) + '&appname=kevincinsn.github.io">NAVER 地圖步行導航（要先裝 App）</a>') +
-      '<small>' + (k === 'bus' ? esc(p.tx) + '。' : by ? '只查到在哪一區，沒有準確位置，請看招牌。' : '') + '地圖上藍點是你，紅標是要去的地方。方向箭頭先停用，因為有設施指錯。</small></div>';
+      '<small>地圖上藍點是你，紅標是要去的地方。</small></div>';
   }
-  function gpsRow(k) { return mapRow(k); }
+  // 只有知道實際位置的才給箭頭
+  function gpsRow(k, noPh) {
+    var p = ptOf(k); if (!p) return ''; if (p.est) return mapRow(k, noPh);
+    return '<div class="ew-live off" data-gleg="' + k + '"><figure>' + liveDial() + '<figcaption>即時方向</figcaption></figure>' +
+      '<div class="ew-live-t"><b class="ew-live-h">點這裡，箭頭就會指方向</b><span class="ew-live-d">指向' + esc(p.name) + '</span>' +
+      '<small>箭頭是直線方向，請走步道。要允許「位置」和「動作與方向」。</small></div></div>' + mapRow(k, noPh);
+  }
   var G = { asked: false, run: false, wid: null, pos: null, acc: null, hs: null, oriOk: null, err: '', cal: false, raf: 0, demoT: null, t0: 0 };
   function rad(d) { return d * Math.PI / 180; }
   function geo(a, b, c, d) {
@@ -3807,7 +3817,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
   function onOri(e) {
     var h = null;
     if (typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)) {
-      h = e.webkitCompassHeading;
+      h = e.webkitCompassHeading - 8.5;   // iPhone 給的是磁北；大邱磁北偏西約 8.5 度，換成地圖的正北
       G.cal = (typeof e.webkitCompassAccuracy === 'number' && (e.webkitCompassAccuracy < 0 || e.webkitCompassAccuracy > 30));
     } else if ((e.absolute || e.type === 'deviceorientationabsolute') && typeof e.alpha === 'number') { h = 360 - e.alpha; G.cal = false; }
     if (h == null) return;
@@ -3839,9 +3849,10 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       else {
         var r = geo(G.pos.lat, G.pos.lon, pt.lat, pt.lon), acc = Math.round(G.acc || 0);
         var rel = haveH ? n180(r.b - G.hs) : r.b;
-        arr.setAttribute('opacity', '1'); arr.setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 48 50)');
+        var close = r.d <= Math.max(30, acc);   // 誤差比距離大時，方向不可信
+        arr.setAttribute('opacity', close || r.d > 5000 ? '0' : '1'); arr.setAttribute('transform', 'rotate(' + rel.toFixed(1) + ' 48 50)');
         if (r.d > 5000) { t = '你不在園區附近'; }
-        else if (r.d <= Math.max(25, acc)) { t = '已到附近了'; good = true; }
+        else if (close) { t = '就在附近，看四周'; good = true; }
         else if (!haveH) t = '目標在你的' + d8(r.b, DIR8) + '方';
         else {
           var a = Math.round(Math.abs(rel));
@@ -3850,7 +3861,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
           else t = (rel > 0 ? '往右轉約 ' : '往左轉約 ') + a + '°';
         }
         sub = '直線 ' + (r.d >= 1000 ? (r.d / 1000).toFixed(1) + ' km' : Math.round(r.d) + ' m') + (acc ? '・GPS ±' + acc + ' m' + (acc > 50 ? '（訊號弱）' : '') : '');
-        if (r.d > 5000) sub = '箭頭指向大邱 이월드（E-World），距離約 ' + Math.round(r.d / 1000) + ' km；到園區後才會指向這一站';
+        if (r.d > 5000) sub = '離 이월드（E-World）約 ' + Math.round(r.d / 1000) + ' km；到園區後才會指方向';
         else if (!haveH) sub += G.oriOk === false ? '・沒有「動作與方向」權限，箭頭以北方為上' : '・箭頭以北方為上';
         else if (G.cal) sub += '・指南針請在空中畫幾次「8」字校正';
       }
@@ -3911,7 +3922,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       nt.innerHTML = '<b>📍 即時方向</b>點一次「即時方向」圓盤就啟用，之後一路跟著你轉。' +
         '<ul><li>iPhone 會問兩次權限：「位置」和「動作與方向」，都選「允許」。</li>' +
         '<li>園區裡 GPS 常差 10～50 m，箭頭是直線方向；實際請走步道、看現場標誌。</li>' +
-        '<li>在台灣或離園區 5 km 以上時，每個箭頭都會指向大邱的 이월드（E-World），到了園區才會分別指向各站。</li>' +
+        '<li>離園區 5 km 以上時不顯示箭頭。</li>' +
         '<li>目標座標：' + ['adv', 'dyn', 'tower', 'mag', 'fan', 'gate'].map(function (k) { return esc(GPT[k].name) + '＝' + esc(GPT[k].src); }).join('；') + '。</li>' +
         '<li>🔒 位置只在這支手機上計算，不會上傳、不會存檔；離開這個分頁、切到別的 App 或鎖螢幕就停止定位。</li></ul>';
       north.parentNode.insertBefore(nt, north.nextSibling);
@@ -3998,7 +4009,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     [['k1', '미니카 레이싱', '迷你賽車', 10], ['k2', '미니 바이킹', '迷你海盜船', 9], ['k3', '날으는 코끼리', '飛天小象', 8], ['k4', '개구리점프', '青蛙跳', 3]].forEach(function (k) { more({ id: k[0], z: 'mag', ko: k[1], zh: k[2], min: 90, max: 130, w: 'out', ride: 1 }, k[3], '', '小小孩專用，超過 130 cm 不能坐。', []); });
     IT.lunch = { id: 'lunch', z: 'tower', ko: '애슐리퀸즈', zh: '午餐，1F 自助吧', stay: 60, open: '11:00', w: 'in', tag: '另付費' };
     var BASE = RIDES.filter(function (r) { return !r.opt; }).map(function (r) { return r.id; });
-    var S = { tin: '10:00', tout: '15:30', from: 'tower', to: 'bus', q: 20, h: 135, rain: 'til', til: '12:00', sel: [], man: [], mode: 'auto', rmode: 'auto', off: {}, open: {}, step: 1, so: 'z', gt: '', down: 0, bb: 10, rm: 35, bp: '', bv: 0 };
+    var S = { tin: '10:00', tout: '15:30', from: 'tower', to: 'bus', q: 20, h: 135, rain: 'til', til: '12:00', sel: [], man: [], mode: 'auto', rmode: 'auto', off: {}, open: {}, step: 1, so: 'z', gt: '', down: 0, bb: 10, rm: 35, bp: '', bv: 0, fid: '' };
     try {
       var o = JSON.parse(localStorage.getItem(EK)), o1 = o ? null : JSON.parse(localStorage.getItem('krwtool.ew.plan.v1'));
       if (o) Object.keys(S).forEach(function (k) { if (o[k] != null) S[k] = o[k]; });
@@ -4020,17 +4031,19 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     function offi(id) { return OFFI.day === today() && OFFI.ids.indexOf(id) >= 0 && !S.open[id]; }
     function save() { try { localStorage.setItem(EK, JSON.stringify(S)); } catch (e) {} }
     function hm(m) { m = Math.round(m); return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); }
-    function gd(a, b) { var p = GPT[a], q = GPT[b]; return geo(p.lat, p.lon, q.lat, q.lon); }
-    var WK = null;
     function END() { return mins(S.tout) - S.bb; }   // 要提早這麼多分鐘到下車處
-    function walk(a, b) {
-      if (a === b) return a === 'gate' || a === 'bus' ? 0 : 2;
-      return Math.ceil(gd(a, b).d * 1.3 / 60) + (a === 'tower' || b === 'tower' ? 3 : 0);
-    }
     // 下車處：沒記住之前先照正門算
-    function busPt() { GPT.bus = { lat: S.bp ? S.bp[0] : GPT.gate.lat, lon: S.bp ? S.bp[1] : GPT.gate.lon, name: S.bp ? '下車處' : '정문（正門），還沒記住下車處', src: '', tx: S.bp ? '位置是這支手機記住的下車處' : '還沒記住下車處，先指向正門' }; if (WK) Object.keys(ZN).forEach(function (a) { WK[a].bus = walk(a, 'bus'); WK.bus[a] = walk('bus', a); }); }
+    function busPt() { WK = {}; GPT.bus = { lat: S.bp ? S.bp[0] : GPT.gate.lat, lon: S.bp ? S.bp[1] : GPT.gate.lon, name: S.bp ? '下車處' : '정문（正門），還沒記住下車處', src: '', tx: S.bp ? '這是手機記住的下車處' : '還沒記住下車處，先指向正門' }; }
+    // 一個點＝設施自己的位置（有查到）、或那一區、正門、下車處、83 塔
+    var WK = {};
+    function nd(i) { return GPX[i.id] ? i.id : i.z; }
+    function gd(a, b) { var p = GPX[a] || [GPT[a].lat, GPT[a].lon], q = GPX[b] || [GPT[b].lat, GPT[b].lon]; return geo(p[0], p[1], q[0], q[1]); }
+    function W(a, b) {
+      var k = a + '|' + b; if (WK[k] != null) return WK[k];
+      return (WK[k] = a === b ? (a === 'gate' || a === 'bus' ? 0 : 2) : a === 'gate' && b === 'bus' && !S.bp ? 0 : Math.max(2, Math.ceil(gd(a, b).d * 1.3 / 60)) + ((a === 'tower') !== (b === 'tower') ? 3 : 0));
+    }
+    function PS() { var f = S.down && S.fid && IT[S.fid]; return f && GPX[f.id] && f.z === S.from ? f.id : FR(); }
     busPt();
-    WK = {}; Object.keys(ZN).forEach(function (a) { WK[a] = {}; Object.keys(ZN).forEach(function (b) { WK[a][b] = walk(a, b); }); });
     function stay(i) { return i.stay || +S.q; }
     function earliest(i) { var o = i.open ? mins(i.open) : 600; return S.rain === 'til' && i.w === 'out' ? Math.max(o, mins(S.til)) : o; }
     function cant(i) { return S.h && i.min && +S.h < i.min ? '身高要 ' + i.min + ' cm 以上' : S.h && i.max && +S.h > i.max ? '超過 ' + i.max + ' cm 不能坐' : ''; }
@@ -4042,14 +4055,14 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     // 照順序走一遍；放不下的跳過並記原因
     function sim(ids) {
-      var t = T0(), end = END(), pos = FR(), rows = [], miss = {}, wait = 0, wk = 0;
+      var t = T0(), end = END(), pos = PS(), rows = [], miss = {}, wait = 0, wk = 0;
       ids.forEach(function (id) {
-        var i = IT[id], w = WK[pos][i.z], a = t + w, s = Math.max(a, earliest(i)), f = s + stay(i), nx = i.to || i.z;
+        var i = IT[id], w = W(pos, nd(i)), a = t + w, s = Math.max(a, earliest(i)), f = s + stay(i), nx = i.to || nd(i);
         if (i.close && s > mins(i.close)) { miss[id] = i.close + ' 就收，來不及'; return; }
-        if (f + WK[nx][S.to] > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，上車前排不下' : S.tout + ' 上車前時間不夠'; return; }
+        if (f + W(nx, S.to) > end) { miss[id] = s - a > 20 ? '最早 ' + hm(earliest(i)) + ' 才能玩，上車前排不下' : S.tout + ' 上車前時間不夠'; return; }
         rows.push({ i: i, p: pos, w: w, a: a, s: s, f: f }); wait += s - a; wk += w; t = f; pos = nx;
       });
-      return { rows: rows, miss: miss, wait: wait, walk: wk + (rows.length ? WK[pos][S.to] : 0), end: rows.length ? t + WK[pos][S.to] : t, ok: !Object.keys(miss).length };
+      return { rows: rows, miss: miss, wait: wait, walk: wk + (rows.length ? W(pos, S.to) : 0), end: rows.length ? t + W(pos, S.to) : t, ok: !Object.keys(miss).length };
     }
     var ORD = [];
     function cost(r) {
@@ -4081,7 +4094,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     // 替代：先看你勾過的，再看近不近，最後看影片觀看數
     function cands(i, used, at) {
       return ITEMS.filter(function (c) { return c.id !== i.id && used.indexOf(c.id) < 0 && !done[c.id] && !blocked(c) && c.id !== 'x8' && !/停駛過/.test(c.tag || '') && c.id.charAt(0) !== 'k' && (at == null || (earliest(c) <= at + 15 && (!c.close || at < mins(c.close)))); })
-        .map(function (c) { return [S.sel.indexOf(c.id) >= 0 ? 0 : 1, WK[i.z][c.z], -met(c, 'v'), c]; })
+        .map(function (c) { return [S.sel.indexOf(c.id) >= 0 ? 0 : 1, W(nd(i), nd(c)), -met(c, 'v'), c]; })
         .sort(function (a, b) { return a[0] - b[0] || a[1] - b[1] || a[2] - b[2]; }).map(function (x) { return x[3]; });
     }
     function calc() {
@@ -4135,7 +4148,13 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       $('epTilTx').textContent = '先排 83 塔室內和午餐，' + S.til + ' 後才排戶外';
       $('epWx').innerHTML = wxHtml(); getWx();
     }
-    function dirTx(a, b) { if (b === 'bus' && !S.bp) return a === 'gate' ? '在正門附近找車（還沒記住下車處）' : dirTx(a, 'gate') + '（先照正門算）'; if (a === b) return '同一區，走約 2 分'; var g = gd(a, b); return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + WK[a][b] + ' 分' + (b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : ''); }
+    function dirTx(a, b) {
+      if (b === 'bus' && !S.bp) return a === 'gate' ? '在正門附近找車（還沒記住下車處）' : dirTx(a, 'gate') + '（先照正門算）';
+      if (a === b) return '就在這附近，走約 2 分';
+      var g = gd(a, b), up = b === 'tower' ? '（上坡、樓梯）' : a === 'tower' ? '（下坡）' : '';
+      if (!GPX[b] && ['gate', 'bus', 'tower'].indexOf(b) < 0) return '走約 ' + W(a, b) + ' 分（沒有準確位置，看照片找）';
+      return '往' + d8(g.b, DIR8) + '，直線約 ' + Math.round(g.d / 10) * 10 + ' 公尺，走約 ' + W(a, b) + ' 分' + up;
+    }
     var WT = { til: '🌦 上午下雨，' , all: '🌧 一直下雨', no: '☀️ 沒下雨' };
     /* ---------- 照勾選畫的路線圖：分區位置照原本的示意圖，放大一點好放編號 ---------- */
     var MZ = { tower: [68, 88, 62, 62, '#dfe6f3', '83타워', '83 塔'], dyn: [202, 104, 64, 60, '#d6e4f5', '다이나믹월드', '動感世界'], adv: [313, 176, 61, 66, '#ead8ea', '어드벤처월드', '冒險世界'], mag: [226, 270, 64, 62, '#fbe3c2', '매직월드', '魔法世界'], fan: [80, 276, 66, 62, '#f6d6d6', '판타지월드', '幻想世界'] };
@@ -4188,7 +4207,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         Object.keys(by).map(function (z) { return by[z].map(pin).join(''); }).join('') +
         '<g transform="translate(346 398)"><circle r="20" fill="#fff" stroke="#14213d" stroke-width="1.5"/><g transform="rotate(265)"><path d="M-6,4L0,-15L6,4z" fill="#c62f2f"/></g><text x="-6" y="15" font-size="11" font-weight="800" fill="#c62f2f">北</text></g></svg>' +
         '<div class="ep-lg">' + (grp ? '<button type="button" class="z-tower" data-inf="deck"><b>1</b><span>단체 활동<small>集體上塔看風景</small></span></button>' : '') + pts.map(function (p) { return '<button type="button" class="z-' + p.i.z + '" ' + (p.id === 'lunch' ? 'data-itk="' + LUNCH + '"' : 'data-inf="' + p.id + '"') + '><b>' + p.t + '</b><span>' + esc(p.i.ko) + '<small>' + esc(p.id === 'lunch' ? '午餐' : p.i.zh.split('，')[0]) + '</small></span></button>'; }).join('') + '</div>' +
-        '<div class="ew-src">紅箭頭是走路順序，點編號看介紹和地圖。' + (grp ? '藍虛線是集體搭的纜車，' + (cab ? '自己再搭的也用藍虛線。' : '從 ① 下塔後才開始自由活動。') : cab ? '藍虛線是空中纜車，有開才搭。' : '') + '這是示意圖，比例不準。</div>';
+        '<div class="ew-src">紅箭頭是走路順序，點編號看介紹、方向和地圖。' + (grp ? '藍虛線是集體搭的纜車，' + (cab ? '自己再搭的也用藍虛線。' : '從 ① 下塔後才開始自由活動。') : cab ? '藍虛線是空中纜車，有開才搭。' : '') + '這是示意圖，比例不準。</div>';
     }
     function drawRoute() {
       var r = last = calc(), n = r.rows.length, bad = END() <= T0();
@@ -4206,13 +4225,13 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
         var i = x.i, nw = x.s - x.a, L = i.id === 'lunch', al = L ? [] : cands(i, r.ord.concat(Object.keys(r.sub)), x.s).slice(0, 2);
         return '<div class="ep-row z-' + i.z + '" data-id="' + i.id + '"><span class="no">' + (L ? '餐' : k + 2) + '</span>' + (r.mode === 'man' ? '<button type="button" class="h" aria-label="' + esc(i.zh) + '，按住上下拉換順序">☰</button>' : '') +
           '<span class="tm">' + hm(x.s) + '～' + hm(x.f) + '</span><button type="button" class="nm" ' + (L ? 'data-itk="' + LUNCH + '"' : 'data-inf="' + i.id + '"') + '>' + esc(i.ko) + '（' + esc(i.zh) + '） ›</button>' +
-          '<small>🚶 ' + esc(ZN[i.z]) + '：' + dirTx(x.p, i.z) + (nw > 0 ? '。會等約 ' + nw + ' 分' : '') + '</small>' + (L ? '' : '<small>📏 ' + hTx(i) + '　' + inTx(i) + '</small>') +
+          '<small>🚶 ' + esc(ZN[i.z]) + '：' + dirTx(x.p, nd(i)) + (nw > 0 ? '。會等約 ' + nw + ' 分' : '') + '</small>' + (L ? '' : '<small>📏 ' + hTx(i) + '　' + inTx(i) + '</small>') +
           (r.sub[i.id] ? '<span class="ew-tag red">代替 ' + esc(r.sub[i.id]) + '</span>' : '') + (r.fill[i.id] ? '<span class="ew-tag red">雨天空檔建議</span>' : '') + (i.tag ? '<span class="ew-tag">' + esc(i.tag) + '</span>' : '') +
-          '<div class="bt"><button type="button" class="go" data-go="1" data-gps="1">📍 看地圖</button><button type="button" class="y" data-ok="1">✓ ' + (L ? '吃過' : '玩過') + '</button>' + (L ? '' : '<button type="button" data-off="1">✕ 停駛</button>') + '</div>' +
+          '<div class="bt"><button type="button" class="go" data-go="1" data-gps="1">🧭 帶路</button><button type="button" class="y" data-ok="1">✓ ' + (L ? '吃過' : '玩過') + '</button>' + (L ? '' : '<button type="button" data-off="1">✕ 停駛</button>') + '</div>' +
           (guide === i.id ? '<div class="ep-guide">' + gpsRow(L ? 'tower' : i.id) + '</div>' : '') +
-          (al.length ? '<div class="al">沒開就換：' + al.map(function (c) { return '<button type="button" data-inf="' + c.id + '">' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）' + WK[i.z][c.z] + ' 分</button>'; }).join('') + '</div>' : '') +
+          (al.length ? '<div class="al">沒開就換：' + al.map(function (c) { return '<button type="button" data-inf="' + c.id + '">' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）' + W(nd(i), nd(c)) + ' 分</button>'; }).join('') + '</div>' : '') +
           (L ? '<div class="al">也可以：<button type="button" data-itk="스타셰프 키친（83타워 3F）">스타셰프 키친 3F</button><button type="button" data-itk="리미니가든">리미니가든 4F</button></div>' : '') + '</div>';
-      }).join('') + (n && !bad ? '<div class="ep-row"><span class="no" style="background:var(--navy)">終</span><span class="tm">' + hm(r.end) + '</span><div class="nm">回到 ' + esc(ZN[S.to]) + '</div><small>🚶 ' + dirTx(r.rows[n - 1].i.to || r.rows[n - 1].i.z, S.to) + '</small><div class="bt"><button type="button" class="go" data-go="gate" data-gps="1">📍 看地圖</button></div>' + (guide === 'gate' ? '<div class="ep-guide">' + gpsRow(S.to) + '</div>' : '') + '</div>' : '');
+      }).join('') + (n && !bad ? '<div class="ep-row"><span class="no" style="background:var(--navy)">終</span><span class="tm">' + hm(r.end) + '</span><div class="nm">回到 ' + esc(ZN[S.to]) + '</div><small>🚶 ' + dirTx(r.rows[n - 1].i.to || nd(r.rows[n - 1].i), S.to) + '</small><div class="bt"><button type="button" class="go" data-go="gate" data-gps="1">🧭 帶路</button></div>' + (guide === 'gate' ? '<div class="ep-guide">' + gpsRow(S.to) + '</div>' : '') + '</div>' : '');
       // 提早結束：列出還來得及的，點了就加進去
       var sp = END() - r.end, ad = bad || !n || sp < 25 ? [] : cands(r.rows[n - 1].i, r.ord, null).filter(function (c) { return bestInsert(r.ord, c.id); }).slice(0, 4);
       $('epAdd').innerHTML = ad.length ? '<div class="ep-off"><b>還有約 ' + Math.round(sp / 5) * 5 + ' 分，可以再加：</b><div class="fr-lk">' + ad.map(function (c) { return '<button type="button" data-add="' + c.id + '">＋ ' + esc(c.ko) + '（' + esc(c.zh.split('，')[0]) + '）</button>'; }).join('') + '</div></div>' : '';
@@ -4235,7 +4254,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     var F = { epIn: 'tin', epOut: 'tout', epFrom: 'from', epTo: 'to', epQ: 'q', epH: 'h', epTil: 'til', epBusT: 'tout', epRm: 'rm', epBb: 'bb' };
     function fillF() { Object.keys(F).forEach(function (k) { $(k).value = S[F[k]]; }); $('epIn').value = hm(T0()); $('epFrom').value = FR(); $('epFrom').disabled = !S.down; }
     fillF();
-    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; if (k === 'epIn') S.gt = S.tin; fillF(); up(); drawBusSet(); }); });
+    Object.keys(F).forEach(function (k) { $(k).addEventListener('change', function () { if (!this.value && k !== 'epH') { fillF(); return; } S[F[k]] = this.value; if (k === 'epFrom') S.fid = ''; if (k === 'epIn') S.gt = S.tin; fillF(); up(); drawBusSet(); }); });
     sec.addEventListener('click', function (e) { var b = e.target.closest('[data-step]'); if (b) { e.preventDefault(); e.stopPropagation(); go(+b.getAttribute('data-step')); var to = b.getAttribute('data-to'); if (to) $(to).scrollIntoView({ block: 'start' }); } }, true);
     $('epTabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-v')); });
     $('epN1').addEventListener('click', function () { go(2); });
@@ -4264,7 +4283,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       var rw = e.target.closest('.ep-row'); if (!rw) return; var id = rw.getAttribute('data-id'), f = e.target.closest('[data-inf]'), g = e.target.closest('[data-go]');
       if (f) openSheet(f.getAttribute('data-inf'));
       else if (g) { var k = g.getAttribute('data-go') === 'gate' ? 'gate' : id; guide = guide === k ? '' : k; drawRoute(); }
-      else if (e.target.closest('[data-ok]')) { var nw = seoulNow(); done[id] = 1; S.down = 1; S.from = IT[id].to || IT[id].z; if (mins(nw) >= 600 && mins(nw) < mins(S.tout)) { S.tin = nw; if (mins(nw) < mins(S.gt)) S.gt = nw; } guide = ''; fillF(); saveDone(); up(); }
+      else if (e.target.closest('[data-ok]')) { var nw = seoulNow(); done[id] = 1; S.down = 1; S.from = IT[id].to || IT[id].z; S.fid = IT[id].to ? '' : id; if (mins(nw) >= 600 && mins(nw) < mins(S.tout)) { S.tin = nw; if (mins(nw) < mins(S.gt)) S.gt = nw; } guide = ''; fillF(); saveDone(); up(); }
       else if (e.target.closest('[data-off]')) { S.off[id] = 1; delete S.open[id]; up(); }
     });
     $('epMap').addEventListener('click', function (e) { var f = e.target.closest('[data-inf]'); if (f) openSheet(f.getAttribute('data-inf')); });
@@ -4373,9 +4392,9 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (!G.pos) { b.innerHTML = '<div class="ep-off">' + (G.err ? esc(G.err) : '定位中，第一次可能要 5～20 秒。請允許「位置」。') + '</div>'; return; }
       var far = geo(G.pos.lat, G.pos.lon, 35.8525, 128.5645).d; if (far > 1500) { b.innerHTML = '<div class="ep-off">你離 E-World 約 ' + (far >= 10000 ? Math.round(far / 1000) : (far / 1000).toFixed(1)) + ' 公里，到園區再按就會列出附近的設施。</div>'; return; }
       var nw = mins(seoulNow());
-      var l = ITEMS.filter(function (i) { return !done[i.id] && !cant(i) && !S.off[i.id] && !offi(i.id); }).map(function (i) { var p = ptOf(i.id), g = geo(G.pos.lat, G.pos.lon, p.lat, p.lon); return { i: i, d: g.d, b: g.b, wait: i.open && nw < mins(i.open), end: i.close && nw >= mins(i.close), s: S.sel.indexOf(i.id) >= 0 }; })
-        .filter(function (x) { return !x.end; }).sort(function (a, c) { return (a.wait || noTime(a.i) ? 1 : 0) - (c.wait || noTime(c.i) ? 1 : 0) || Math.round(a.d / 60) - Math.round(c.d / 60) || (c.s ? 1 : 0) - (a.s ? 1 : 0) || met(c.i, 'v') - met(a.i, 'v'); }).slice(0, 8);
-      b.innerHTML = '<div class="muted">GPS 誤差約 ' + Math.round(G.acc || 0) + ' 公尺。寫「大概」的只知道在哪一區，請看招牌。點一項可以開地圖。</div>' + l.map(function (x) { var i = x.i; return '<div class="ep-it z-' + i.z + '" style="grid-template-columns:62px minmax(0,1fr) 58px"><b style="color:var(--zc);font-size:15px;line-height:1.25">' + Math.round(x.d / 10) * 10 + ' m<br><small>' + (ptOf(i.id).est ? '大概' : '往' + d8(x.b, DIR8)) + '</small></b><button type="button" class="m" data-inf="' + i.id + '" data-gps="1"><b>' + esc(i.ko) + '</b>' + esc(i.zh) + '<span class="f"><i>📏 ' + hTx(i) + '</i><i>' + inTx(i) + '</i></span>' + (x.s ? '<span class="ew-tag red">你勾過</span>' : '') + (x.wait ? '<span class="ew-tag">' + i.open + ' 才開</span>' : '') + (i.tag ? '<span class="ew-tag">' + esc(i.tag) + '</span>' : '') + '</button><button type="button" class="inf" data-inf="' + i.id + '" data-gps="1">地圖 ›</button></div>'; }).join('') +
+      var l = ITEMS.filter(function (i) { return !done[i.id] && !cant(i) && !S.off[i.id] && !offi(i.id); }).map(function (i) { var p = ptOf(i.id), g = geo(G.pos.lat, G.pos.lon, p.lat, p.lon); return { i: i, e: p.est ? 1 : 0, d: g.d, b: g.b, wait: i.open && nw < mins(i.open), end: i.close && nw >= mins(i.close), s: S.sel.indexOf(i.id) >= 0 }; })
+        .filter(function (x) { return !x.end; }).sort(function (a, c) { return a.e - c.e || (a.wait || noTime(a.i) ? 1 : 0) - (c.wait || noTime(c.i) ? 1 : 0) || Math.round(a.d / 60) - Math.round(c.d / 60) || (c.s ? 1 : 0) - (a.s ? 1 : 0) || met(c.i, 'v') - met(a.i, 'v'); }).slice(0, 8);
+      b.innerHTML = '<div class="muted">GPS 誤差約 ' + Math.round(G.acc || 0) + ' 公尺。點一項有箭頭和地圖。寫「在這區」的沒有準確位置，看照片找。</div>' + l.map(function (x) { var i = x.i; return '<div class="ep-it z-' + i.z + '" style="grid-template-columns:62px minmax(0,1fr) 58px"><b style="color:var(--zc);font-size:15px;line-height:1.25">' + (x.e ? '在這區' : Math.round(x.d / 10) * 10 + ' m<br><small>' + (x.d <= Math.max(30, G.acc || 0) ? '就在旁邊' : '往' + d8(x.b, DIR8)) + '</small>') + '</b><button type="button" class="m" data-inf="' + i.id + '" data-gps="1"><b>' + esc(i.ko) + '</b>' + esc(i.zh) + '<span class="f"><i>📏 ' + hTx(i) + '</i><i>' + inTx(i) + '</i></span>' + (x.s ? '<span class="ew-tag red">你勾過</span>' : '') + (x.wait ? '<span class="ew-tag">' + i.open + ' 才開</span>' : '') + (i.tag ? '<span class="ew-tag">' + esc(i.tag) + '</span>' : '') + '</button><button type="button" class="inf" data-inf="' + i.id + '" data-gps="1">地圖 ›</button></div>'; }).join('') +
         '<button type="button" class="btn ghost" data-here="1">🧭 從這裡、從現在開始重排路線</button>';
     }
     window.krwNear = function () { if (nOn && Date.now() - nT > 5000) { nT = Date.now(); near(); } };
@@ -4385,7 +4404,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       if (e.target.closest('#epNearB')) { nOn = true; gActivate(); near(); return; }
       if (e.target.closest('[data-here]') && G.pos) {
         var z = Object.keys(ZN).filter(function (k) { return k !== 'bus'; }).map(function (k) { return [geo(G.pos.lat, G.pos.lon, GPT[k].lat, GPT[k].lon).d, k]; }).sort(function (a, c) { return a[0] - c[0]; })[0][1], n = seoulNow();
-        S.from = z; if (mins(n) < mins(S.tout)) S.tin = mins(n) < 600 ? '10:00' : n; fillF(); go(3);
+        S.from = z; S.fid = ''; if (mins(n) < mins(S.tout)) S.tin = mins(n) < 600 ? '10:00' : n; fillF(); go(3);
       }
     });
     function reorder(ids) { S.man = ids; up(); }
@@ -4439,14 +4458,14 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     // 目前這條路線的內容；同樣的內容一定得到同樣的字，拿來比有沒有改過
     function pack() {
       var p = S.sel.length, m = p && MD.indexOf(S.mode) > 0 ? MD.indexOf(S.mode) : 0;
-      return JSON.stringify([S.sel.join(''), m === 2 ? S.man.filter(function (k) { return has(IT, k); }).join('') : '', m, p ? 0 : Math.max(0, RM.indexOf(S.rmode)), Math.max(0, RN.indexOf(S.rain)), S.til, S.tin, S.tout, S.from, S.to, +S.q, S.h === '' ? '' : +S.h, kOf(S.off), kOf(S.open), kOf(done), S.gt, S.down ? 1 : 0, +S.bb, +S.rm, S.bp || 0]);
+      return JSON.stringify([S.sel.join(''), m === 2 ? S.man.filter(function (k) { return has(IT, k); }).join('') : '', m, p ? 0 : Math.max(0, RM.indexOf(S.rmode)), Math.max(0, RN.indexOf(S.rain)), S.til, S.tin, S.tout, S.down && S.fid && has(IT, S.fid) && IT[S.fid].z === S.from ? S.fid : S.from, S.to, +S.q, S.h === '' ? '' : +S.h, kOf(S.off), kOf(S.open), kOf(done), S.gt, S.down ? 1 : 0, +S.bb, +S.rm, S.bp || 0]);
     }
     function unpack(st) {
       var a; try { a = JSON.parse(st); } catch (e) { return null; }
       function tm(t) { return typeof t === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
-      if (!Array.isArray(a) || (a.length !== 15 && a.length !== 20) || !MD[a[2]] || !RM[a[3]] || !RN[a[4]] || !tm(a[5]) || !tm(a[6]) || !tm(a[7]) || !has(ZN, a[8]) || a[8] === 'bus' || ['bus', 'gate', 'tower'].indexOf(a[9]) < 0 || QS.indexOf(a[10]) < 0 || !(a[11] === '' || (typeof a[11] === 'number' && a[11] > 0 && a[11] < 260))) return null;
+      if (!Array.isArray(a) || (a.length !== 15 && a.length !== 20) || !MD[a[2]] || !RM[a[3]] || !RN[a[4]] || !tm(a[5]) || !tm(a[6]) || !tm(a[7]) || !(has(ZN, a[8]) || (has(IT, a[8]) && a[8] !== 'lunch')) || a[8] === 'bus' || ['bus', 'gate', 'tower'].indexOf(a[9]) < 0 || QS.indexOf(a[10]) < 0 || !(a[11] === '' || (typeof a[11] === 'number' && a[11] > 0 && a[11] < 260))) return null;
       var n5 = a.length === 20; if (n5 && (!tm(a[15]) || BBS.indexOf(a[17]) < 0 || RMS.indexOf(a[18]) < 0 || (a[19] && !okBp(a[19])))) return null;
-      var o = { sel: idsOf(a[0]).filter(function (k) { return k !== 'lunch'; }), man: idsOf(a[1]), mode: MD[a[2]], rmode: RM[a[3]], rain: RN[a[4]], til: a[5], tin: a[6], tout: a[7], from: a[8], to: a[9], q: a[10], h: a[11], off: mapOf(a[12]), open: mapOf(a[13]), done: mapOf(a[14]) };
+      var o = { sel: idsOf(a[0]).filter(function (k) { return k !== 'lunch'; }), man: idsOf(a[1]), mode: MD[a[2]], rmode: RM[a[3]], rain: RN[a[4]], til: a[5], tin: a[6], tout: a[7], from: has(IT, a[8]) ? IT[a[8]].z : a[8], fid: has(IT, a[8]) ? a[8] : '', to: a[9], q: a[10], h: a[11], off: mapOf(a[12]), open: mapOf(a[13]), done: mapOf(a[14]) };
       if (n5) { o.gt = a[15]; o.down = a[16] ? 1 : 0; o.bb = a[17]; o.rm = a[18]; if (a[19]) o.bp = a[19]; } else o.old = 1;
       return o;
     }
@@ -4544,7 +4563,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     /* ---------- 上車提醒：倒數、該往回走、下車處位置。時間和位置只存在這支手機（分享連結時才帶上） ---------- */
     function busWalk() {   // 走回下車處要幾分：有定位就照現在的位置，沒有就照最遠的一區算，寧可早到
       if (G.pos && geo(G.pos.lat, G.pos.lon, GPT.gate.lat, GPT.gate.lon).d < 2500) return { m: Math.ceil(geo(G.pos.lat, G.pos.lon, GPT.bus.lat, GPT.bus.lon).d * 1.3 / 50), me: 1 };
-      return { m: Math.max.apply(null, ['mag', 'fan', 'dyn', 'adv', 'tower'].map(function (z) { return WK[z].bus; })) };
+      return { m: Math.max.apply(null, Object.keys(GPX).concat('tower').map(function (z) { return W(z, 'bus'); })) };
     }
     function dur(m) { return m >= 60 ? Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + m % 60 + ' 分' : '') : m + ' 分'; }
     var bShown = '', bPick = null, bAu = null, bMsg = '';
@@ -4555,7 +4574,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
       $('epBusTop').innerHTML = '<div class="t">🚌 <b>' + S.tout + '</b> 在下車處上車</div>' +
         (n >= out + 90 || n < 360 ? '<div class="b">韓國現在 ' + seoulNow() + '</div>' : n >= out ? '<div class="b">上車時間到了</div>' : red ? '<div class="b">現在該往回走！還有 ' + dur(L) + '</div>' : '<div class="b">還有 ' + dur(L) + '</div>') +
         '<small>' + hm(at) + ' 提醒往回走。' + (w.me ? '從你現在的位置走回去約 ' + w.m + ' 分' : '從最遠的一區走回去約 ' + w.m + ' 分') + '，最晚 ' + hm(go) + ' 要動身。' + (S.bp ? '' : '還沒記住下車處，先照정문（正門）算。') + '</small>' +
-        '<div class="bt"><button type="button" data-bus="go" data-gps="1">📍 看地圖回下車處</button><button type="button" data-bus="set">⚙️ 改時間、設提醒</button></div>' + (guide === 'bus' ? '<div class="ep-guide">' + gpsRow('bus') + '</div>' : '');
+        '<div class="bt"><button type="button" data-bus="go" data-gps="1">🧭 帶我回下車處</button><button type="button" data-bus="set">⚙️ 改時間、設提醒</button></div>' + (guide === 'bus' ? '<div class="ep-guide">' + gpsRow('bus') + '</div>' : '');
       if (red && bShown !== S.tout + at && n >= at) { bShown = S.tout + at; beep(); }
       gTick();
     }
@@ -4564,7 +4583,7 @@ setInterval(function () { if (!document.hidden) loadRates(false, true); }, 10 * 
     }
     function drawBusSet() {
       $('epBusA').textContent = '⏰ ' + hm(remAt());
-      $('epBusP').innerHTML = S.bp ? '✓ 已記住下車處，按最上面的「看地圖回下車處」就會標出來。<button type="button" class="ep-use" data-bus="clr">清掉</button>' : '還沒記住下車處，現在先照정문（正門）算，可能差幾分鐘。';
+      $('epBusP').innerHTML = S.bp ? '✓ 已記住下車處，按最上面的「帶我回下車處」就會指回去。<button type="button" class="ep-use" data-bus="clr">清掉</button>' : '還沒記住下車處，現在先照정문（正門）算，可能差幾分鐘。';
       if (bMsg) $('epBusP').innerHTML += '<div class="ep-off">' + esc(bMsg) + '</div>';
     }
     function setBp(a) {
