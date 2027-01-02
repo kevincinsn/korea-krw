@@ -1,20 +1,20 @@
 {
- "saved_at": "2027-01-01T18:31:45Z",
+ "saved_at": "2027-01-02T00:31:53Z",
  "visa": {
   "ok": true,
   "twd_per_krw": 0.0250332216,
   "krw_per_twd": 39.94691598144124,
-  "rate_date": "01/01/2027",
+  "rate_date": "01/02/2027",
   "rate_time": "2026-12-31T23:50:23Z",
-  "checked_at": "2027-01-01T18:31:45Z",
+  "checked_at": "2027-01-02T00:31:53Z",
   "via": "claude"
  },
  "mastercard": {
   "ok": true,
   "twd_per_krw": 0.0250256,
   "krw_per_twd": 39.959081900134265,
-  "rate_date": "2026-12-31",
-  "checked_at": "2027-01-01T18:31:45Z",
+  "rate_date": "2027-01-01",
+  "checked_at": "2027-01-02T00:31:53Z",
   "via": "claude"
  }
 }
