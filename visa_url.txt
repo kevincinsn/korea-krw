@@ -1,0 +1,1 @@
+https://www.visa.com.tw/cmsapi/fx/rates?amount=1&fee=0&utcConvertedDate=01/02/2027&exchangedate=01/02/2027&fromCurr=TWD&toCurr=KRW
